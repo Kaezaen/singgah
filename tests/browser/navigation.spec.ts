@@ -6,9 +6,11 @@ const entries = [
   ['Jam Gadang', 'tempat/jam-gadang/'],
   ['Danau Maninjau', 'kawasan/danau-maninjau/'],
   ['Pantai Air Manis', 'tempat/pantai-air-manis/'],
+  ['Istano Basa Pagaruyung', 'tempat/istano-basa-pagaruyung/'],
+  ['Kepulauan Mentawai', 'kawasan/mentawai/'],
 ] as const;
 
-async function inspect(page: Page, name: string) {
+async function inspect(page: Page, name: string, scripts = 0) {
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(
@@ -16,7 +18,8 @@ async function inspect(page: Page, name: string) {
   ).toBe(true);
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
   await expect(page.locator('html')).toHaveAttribute('lang', 'id');
-  await expect(page.locator('script, astro-island')).toHaveCount(0);
+  await expect(page.locator('astro-island')).toHaveCount(scripts);
+  if (!scripts) await expect(page.locator('script')).toHaveCount(0);
   await page.screenshot({ path: `test-results/${name}.png`, fullPage: true });
 }
 
@@ -30,23 +33,20 @@ for (const [width, height] of [
     await page.setViewportSize({ width, height });
     await page.goto(home);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sumatera Barat');
-    await expect(page.locator('main li')).toHaveCount(3);
+    await expect(page.locator('.places a')).toHaveCount(entries.length);
     await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
     await expect(page.getByText('Demo', { exact: true })).toBeVisible();
-    for (const text of [page.getByRole('heading', { level: 1 }), page.locator('.map-note')]) {
-      // Visibility checks ignore paint order, so ask which element is actually on top.
-      const onTop = await text.evaluate((element) => {
-        const box = element.getBoundingClientRect();
-        const top = document.elementFromPoint(box.left + 30, box.top + box.height / 2);
-        return element.contains(top);
-      });
-      expect(onTop).toBe(true);
-    }
-    await inspect(page, 'province-' + width);
+    await expect(page.getByText('Peta ilustrasi · Tidak berskala')).toBeVisible();
+    await expect(page.locator('.card')).toHaveCount(0);
+    await inspect(page, 'province-' + width, 1);
+    // The list is the way in when a landmark lies outside the first view.
     for (const [name, path] of entries) {
-      const link = page.getByRole('link', { name: new RegExp(name) });
-      await expect(link).toHaveAttribute('href', home + path);
-      await link.click();
+      await expect(page.locator('.places a', { hasText: name })).toHaveAttribute(
+        'href',
+        home + path,
+      );
+      await page.getByRole('link', { name: 'Daftar', exact: true }).click();
+      await page.locator('.listing a', { hasText: name }).click();
       await expect(page).toHaveURL(home + path);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
       await expect(page.getByText('Demo', { exact: true })).toBeVisible();
@@ -55,8 +55,8 @@ for (const [width, height] of [
       if (path.startsWith('kawasan'))
         await expect(page.getByText(/Belum ada tempat/)).toBeVisible();
       await inspect(page, path.split('/')[1] + '-' + width);
-      await page.getByRole('link', { name: 'Kembali ke daftar' }).click();
-      await expect(page).toHaveURL(home + '#destinasi');
+      await page.getByRole('link', { name: 'Kembali ke peta' }).click();
+      await expect(page).toHaveURL(/\/sumatera-barat\/\?pilih=sumbar-[a-z-]+$/);
     }
   });
 }
@@ -68,79 +68,26 @@ test('root, skip link and keyboard navigation work without JavaScript', async ({
   await expect(page.getByRole('link', { name: 'Lewati ke konten' })).toBeFocused();
   await page.keyboard.press('Enter');
   await page.keyboard.press('Tab');
-  const clock = page.getByRole('link', { name: /Jam Gadang/ });
+  const clock = page.locator('.places a', { hasText: 'Jam Gadang' });
   await expect(clock).toBeFocused();
-  await expect(clock).toHaveCSS('outline-style', 'solid');
+  await expect(clock.locator('.label')).toHaveCSS('outline-style', 'solid');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(home + entries[0][1]);
   await page.goBack();
   await expect(page).toHaveURL(home + '#utama');
 });
 
-// Each layout asks for its own responsive sources, so both must survive without them.
-for (const [device, viewport, landing, story] of [
-  [
-    'phone',
-    { width: 390, height: 844 },
-    ['cover-phone', 'jam-gadang-tall', 'danau-maninjau-tall', 'pantai-air-manis-tall'],
-    'pantai-air-manis-wide',
-  ],
-  [
-    'desktop',
-    { width: 1440, height: 900 },
-    ['cover-wide', 'jam-gadang-wide', 'danau-maninjau-wide', 'pantai-air-manis-wide'],
-    'pantai-air-manis-tall',
-  ],
-] as const) {
-  test.describe(`touch navigation with scripting available on ${device}`, () => {
-    test.use({ viewport, hasTouch: true, javaScriptEnabled: true });
-    test('native anchors work with missing artwork and no script requests', async ({ page }) => {
-      const scripts: string[] = [];
-      const blocked: string[] = [];
-      page.on('request', (request) => {
-        if (request.resourceType() === 'script') scripts.push(request.url());
-      });
-      await page.route('**/*', (route) => {
-        if (route.request().resourceType() !== 'image') return route.continue();
-        blocked.push(new URL(route.request().url()).pathname.split('/').pop()!);
-        return route.abort('failed');
-      });
-      const missing = () => blocked.map((file) => file.replace(/-\d+\..*$/, ''));
-      await page.goto(home);
-      await expect.poll(() => missing().sort()).toEqual([...landing].sort());
-      const painted = () =>
-        page.evaluate(
-          () =>
-            Array.from(document.images).filter(
-              (img) => !img.currentSrc.startsWith('data:') && img.naturalWidth > 0,
-            ).length,
-        );
-      expect(await painted()).toBe(0);
-      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-      await page.getByRole('link', { name: 'Destinasi', exact: true }).tap();
-      await expect(page).toHaveURL(home + '#destinasi');
-      await page.getByRole('link', { name: /Pantai Air Manis/ }).tap();
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pantai Air Manis');
-      await expect.poll(missing).toContain(story);
-      expect(await painted()).toBe(0);
-      await page.getByRole('link', { name: 'Singgah', exact: true }).tap();
-      await expect(page).toHaveURL(home);
-      expect(scripts).toEqual([]);
-    });
-  });
-}
-
 test('the coastal palette reaches text, actions, notices and browser chrome', async ({ page }) => {
-  await page.goto(home);
+  await page.goto(publicOrigin + home);
   await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', '#faf8f1');
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(250, 248, 241)');
   await expect(page.getByRole('heading', { level: 1 })).toHaveCSS('color', 'rgb(25, 63, 56)');
-  await expect(page.locator('.caption p').first()).toHaveCSS('color', 'rgb(60, 86, 88)');
-  await expect(page.locator('.action').first()).toHaveCSS('color', 'rgb(28, 96, 133)');
-  await expect(page.locator('.demo')).toHaveCSS('background-color', 'rgb(227, 238, 230)');
+  await expect(page.locator('.empty p')).toHaveCSS('color', 'rgb(60, 86, 88)');
   await page.goto(home + entries[1][1]);
+  await expect(page.locator('.demo')).toHaveCSS('background-color', 'rgb(227, 238, 230)');
   await expect(page.locator('.members')).toHaveCSS('background-color', 'rgb(227, 238, 230)');
-  const back = page.getByRole('link', { name: 'Kembali ke daftar' });
+  const back = page.getByRole('link', { name: 'Kembali ke peta' });
+  await expect(back).toHaveCSS('color', 'rgb(28, 96, 133)');
   await back.focus();
   await expect(back).toHaveCSS('outline-color', 'rgb(28, 96, 133)');
 });
@@ -168,6 +115,19 @@ test('doubled text stays inside a small phone without splitting labels', async (
       }),
     );
     expect(labels.every(Boolean)).toBe(true);
+    // Short names must stay on one line in the map's header and view switch.
+    const split = await page
+      .locator('.brand, .views a, .bar h1')
+      .evaluateAll((all) =>
+        all
+          .filter(
+            (element) =>
+              element.scrollHeight > 2.2 * parseFloat(getComputedStyle(element).fontSize) &&
+              element.scrollHeight > 60,
+          )
+          .map((element) => element.textContent),
+      );
+    expect(split).toEqual([]);
   }
 });
 

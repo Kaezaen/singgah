@@ -2,6 +2,8 @@
 
 Read with the [product gates](product.md#phase-gates). These are layout sketches for the five-object concept. The [reference image](../../Singgah_%20Illustrated%20West%20Sumatra%20travel%20atlas.png) shows the middle desktop frame. In the three-object demo, omit the palace and Mentawai control, keep the islands, and defer search, categories and saves to Phase 04.
 
+**Built on 27 December 2026.** Phones use their own tall scene and show all five places at rest. The card on a phone is as tall as its content, up to 76% of the map. Selection uses a paper ring with a yellow halo and a yellow primary action, as in the prototype Adit approved. Where the sketches below differ, the built version leads.
+
 ## Three frames
 
 The sketches abbreviate full HTML names. J is Jam Gadang, D is Danau Maninjau, P is Istano Basa Pagaruyung, M is Kepulauan Mentawai and A is Pantai Air Manis. Waves mark still sea, dots mark islands and brackets mark selection. “⛶” represents fit and “catatan” stands for the full scale caption. The focus outline returns to J on keyboard dismissal.

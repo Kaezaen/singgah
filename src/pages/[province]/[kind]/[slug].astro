@@ -1,4 +1,5 @@
 ---
+import { maps } from 'virtual:province-map';
 import Shell from '../../../layouts/Shell.astro';
 import { loadCatalog } from '../../../catalog/load';
 import type { ProvinceCatalog } from '../../../catalog/validate';
@@ -25,11 +26,13 @@ interface Props {
   members: Entry[];
 }
 const { province, destination, members } = Astro.props;
+const onMap = Boolean(maps[province.id]?.landmarks[destination.id]);
+const back = provincePath(province) + (onMap ? `?pilih=${destination.id}` : '#destinasi');
 ---
 
 <Shell title={destination.name} province={province}>
   <div class="wrap story-page">
-    <a class="back" href={provincePath(province) + '#destinasi'}>
+    <a class="back" href={back}>
       <svg
         width="21"
         height="21"
@@ -43,7 +46,7 @@ const { province, destination, members } = Astro.props;
       >
         <path d="M21 12H4m7-7-7 7 7 7" />
       </svg>
-      Kembali ke daftar
+      {onMap ? 'Kembali ke peta' : 'Kembali ke daftar'}
     </a>
     <article class="story">
       <div class="picture">

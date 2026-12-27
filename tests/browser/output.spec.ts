@@ -37,7 +37,7 @@ test('demo paintings are emitted by the demo edition only', () => {
   const site = files('dist');
   const shipped = new Set(site.map(digest));
   const text = site.map((file) => file + '\n' + readFileSync(file, 'latin1')).join('\n');
-  expect(paintings).toHaveLength(12);
+  expect(paintings).toHaveLength(35);
   for (const painting of paintings) {
     // Finding each file in the demo build proves the comparison works.
     expect(demo.has(digest(painting)), `${painting} missing from demo`).toBe(true);

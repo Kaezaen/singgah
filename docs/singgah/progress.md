@@ -6,10 +6,10 @@ Use the [acceptance criteria](product.md#phase-gates) to judge each phase. **PAS
 | --- | --- | --- |
 | 00 · Planning | PASS | [Brief](product.md), [storyboard](storyboard.md), [manifest](assets.md), [architecture](architecture.md) and [repository guidance](../../AGENTS.md). See checks below. |
 | 01 · Foundation | PASS | [Setup and commands](../../README.md), [validation](../../src/catalog/validate.ts), [unit tests](../../tests/unit/catalog.test.ts) and [browser journeys](../../tests/browser/navigation.spec.ts). See Phase 01 evidence below. |
-| 01A · Illustration and colour | PARTIAL | Every functional check passed. Adit's visual review, the comparison with the missing concept image and a cultural review are open. See Phase 01A evidence below. |
-| 02 · Map | Not started | Three-object selection, alignment and recovery at all three viewport sizes. |
+| 01A · Illustration and colour | Closed | Adit found the first result short of the concept. The atlas style that followed was approved on 27 December and replaced its destination paintings. |
+| 02 · Map | PARTIAL | Every automated check passed. A physical phone, other browser engines and a cultural review are open. See Phase 02 evidence below. |
 | 03 · Response | Not started | Interaction captures, [idle traces](storyboard.md#idle-test), reduced-motion checks and a blank five-person study sheet. |
-| 04 · Visit | Not started | Five featured objects, shared results, saves after reload, sharing and route suppression. |
+| 04 · Visit | Started early | Five places, shared search and list results and saves came with the approved prototype. Categories, clusters, sharing and reviewed entrances remain. |
 | 05 · Beta | Not started | Coverage table for 12 verified places as a target, plus separate area counts and rights evidence. |
 | 06 · Readiness | Not started | Separate demo/public reports, transfer measurements and release recommendation. |
 
@@ -74,10 +74,39 @@ Paintings resolve by stable entry ID through [DestinationArt.tsx](../../src/comp
 
 **Open for this phase.** Adit has not reviewed the look. The corrected blue-ocean concept image was not supplied, so nothing was compared against it. The Rumah Gadang, Jam Gadang, boats and landscapes have had no cultural or site review. The [brief](product.md) and [AGENTS.md](../../AGENTS.md) still describe a turquoise sea, while Phase 01A asked for ocean blue.
 
+## Phase 02 evidence
+
+Adit chose the illustrated map as the landing page, with a card only after a place is picked, and approved the interactive prototype. This phase installs it in the demo edition. The public edition still shows its cover and empty directory. The previous state is the first commit in this repository.
+
+- **Map.** Drag, pinch, wheel, zoom buttons and a full view. Five landmarks with one card at a time. The camera moves only as far as needed and returns on closing.
+- **Address.** `?pilih=<id>` opens a place without motion. Back closes the card.
+- **List, search and saves.** All three lead to the same card. Saves stay on the device and tolerate blocked storage.
+- **Stories.** Added Istano Basa Pagaruyung and Kepulauan Mentawai as demo records, each supported by an Indonesia Travel page. The card expands to the story and links to the full page. Hours and fees read “Belum diverifikasi” until someone verifies them.
+- **Without scripts or pictures.** The map, labels, list and links still work.
+
+| Check | Observed result |
+| --- | --- |
+| `pnpm format:check`, `pnpm lint`, `pnpm typecheck` | Passed with zero errors, warnings or hints. |
+| `pnpm test` | 109 Vitest checks passed, including the camera at eight sizes, landmark layout, storage and evidence wording. |
+| `pnpm build:demo`, `pnpm build` | Seven demo pages and two public pages. No atlas painting or demo record in public output. |
+| `pnpm test:browser` | 30 Playwright checks passed at 360, 390, 768, 1024 and 1440 px. |
+| Idle test | No visible change in two 10-second windows, before and after a selection. No running animation. Reduced motion moves nothing. |
+| `pnpm art` | Destination and map files repeat byte for byte in the same browser. |
+
+These ran on Linux with Node 24.24.0 and Chromium from Playwright's cache rather than the pinned build. `cover-phone` came out slightly different there, so the existing cover files were kept.
+
+**Transfer.** Cold load of the demo map with uncompressed text: 1,137,950 B on a 390 px phone at 3x, 846,042 B at 2x, 650,612 B on a 1440 px desktop at 1x and 1,290,014 B at 2x. Below the 1.5 MB target. Opening a card adds 22 to 62 KB. Loading speed was not measured.
+
+**Fixed along the way.** The click area of Pantai Air Manis covered part of the Istano Basa Pagaruyung label. A test now checks what every visible label would open.
+
+**Captures from emulated Chromium.** [Landing 1440](evidence/phase-02/landing-1440.webp), [landing 390](evidence/phase-02/landing-390.webp), [landing 768](evidence/phase-02/landing-768.webp), [Jam Gadang 1440](evidence/phase-02/jam-gadang-1440.webp), [Istano 1440](evidence/phase-02/istano-1440.webp), [Pantai Air Manis 390](evidence/phase-02/pantai-air-manis-390.webp), [Mentawai 360](evidence/phase-02/mentawai-360.webp), [blocked art](evidence/phase-02/art-blocked-390.webp), [story page](evidence/phase-02/story-istano-1440.webp).
+
+**Known gaps.** On an upright tablet two landmarks start partly outside the first view. With text at 200% on a small phone, labels crowd each other. The public cover keeps the older style. `validWindow` in `src/catalog/schema.ts` accepts expired reviews and compares against the UTC date, so a check dated today is refused before 07:00 WIB.
+
 ## Open work
 
 - Who will supply original art, review cultural details and document permissions? Use labeled demo stand-ins while these are pending.
 - Which entrances and area members can an editor substantiate? Hold directions and unsupported claims until reviewed. Confirm beta coverage from evidence. Domain and trademark availability remain unchecked.
 - Validate proposed framing, anchors and drag threshold on small screens. Collect actual task observations after Phase 03 before expanding the art.
 
-**Next task, Phase 02 only when requested.** Recheck the foundation, then use the three-object [map prompt](../../Singgah-Codex.md). Keep the HTML links as the fallback and the public edition free of demo content.
+**Next task.** Fix the two date faults above, then start Phase 03 when requested: one short response per landmark, beginning with the clock hand. Before that, let two or three people try the map on their own phones.

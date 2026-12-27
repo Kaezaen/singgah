@@ -272,7 +272,7 @@ img {
 }
 .story .picture {
   border-radius: var(--radius-card);
-  aspect-ratio: 2.1;
+  aspect-ratio: 1.354;
   overflow: hidden;
 }
 .prose {
@@ -317,10 +317,7 @@ img {
 
 @media (min-width: 60rem) {
   .postcard .picture {
-    aspect-ratio: 2.25;
-  }
-  .story .picture {
-    aspect-ratio: 1.32;
+    aspect-ratio: 1.6;
   }
 }
 @media (max-width: 59.999rem) {
@@ -453,7 +450,7 @@ img {
   .story .art {
     position: static;
     height: auto;
-    aspect-ratio: 2.1;
+    aspect-ratio: 1.354;
     background: var(--mist);
     border-radius: var(--radius-card);
   }

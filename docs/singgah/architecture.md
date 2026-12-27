@@ -17,6 +17,15 @@ Validate local Astro Content Collections at build time.
 
 Review each practical fact independently with a source and dates. Omit unknown values and replace expired advice with a prompt to check with the operator. Publish only reviewed records and approved media. Filter before constructing routes, related entries, search indexes, sitemap, structured data or serialized client props. Keep demo input behind an explicit mode outside public builds. Scan outputs for leakage.
 
+## Decisions made while building the map
+
+- **Camera.** [camera.ts](../../src/features/explorer/camera.ts) holds pure functions for cover, bounds, zoom and framing. [useMapCamera.ts](../../src/features/explorer/useMapCamera.ts) is the only code that moves the map. This replaces the d3-zoom proposal below. The bounds depend on the open card and the first view belongs to CSS, so a library would have needed both overridden. Reconsider it if physical devices reveal gesture faults.
+- **First view.** `explorer.css` converts illustration units with container units. The map is framed before scripts arrive and nothing shifts on hydration.
+- **Two scenes.** One 1760×1000 painting serves widths from 700 px, one 780×1560 painting serves phones. Every landmark has a ground point in each. This replaces the single 1600×1000 scene, which left a phone map about 229 px tall.
+- **Placement.** Scenes and landmarks live in `src/catalog/map.demo.ts` beside the artwork registry, since they describe the painting. The `anchors` field in the content schema is unused so far.
+- **Links first.** Every landmark, list row and search result is a real link to its story. Scripts intercept plain activation and open the card.
+- **No motion library.** CSS transitions cover the camera and card. Decide again when Phase 03 adds landmark responses.
+
 ## Camera and motion
 
 Use layered SVG in one 1600×1000 logical space. Compose responsive fit with the sole d3-zoom camera. Project the same anchor through both transforms for scenery and HTML controls. Keep hit areas in CSS pixels. Recompute fit, pan limits and collisions after layout changes. Clamp translation to keep the scene reachable. A pinch or drag past a provisional 6 CSS px cancels activation. Preserve page zoom and native controls.

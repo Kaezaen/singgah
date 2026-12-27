@@ -1,6 +1,6 @@
 # Singgah
 
-Singgah is an Indonesian-language travel atlas for West Sumatra. Phase 01 delivers a static province directory and separate place and area stories. Phase 01A repaints it in ocean blue and forest green. The painted cover reserves space for a future map. It has no controls or animation. All navigation works without JavaScript.
+Singgah is an Indonesian-language travel atlas for West Sumatra. The demo opens on an illustrated map. Picking a place opens its card, and every place has its own story page. Places, list and stories work without JavaScript.
 
 ## Run locally
 
@@ -23,13 +23,15 @@ Open the URL printed by Astro, normally [Sumatera Barat](http://localhost:4321/s
 | Public, the default | `pnpm dev`      | `pnpm build` → `dist/`           | `pnpm preview`                  |
 | Explicit demo       | `pnpm dev:demo` | `pnpm build:demo` → `dist-demo/` | `pnpm preview:demo`             |
 
-Public pages currently show an empty directory. No destination has publication evidence. Demo mode adds three examples, a visible Demo notice and a noindex directive. Never publish the demo directory. Both modes exclude drafts. Rebuild after editing content and before using preview. Serve builds over HTTP.
+Public pages currently show an empty directory. No destination has publication evidence. Demo mode adds the map with five examples, a visible Demo notice and a noindex directive. Never publish the demo directory. Both modes exclude drafts. Rebuild after editing content and before using preview. Serve builds over HTTP.
 
-| Demo story       | Static URL                                 |
-| ---------------- | ------------------------------------------ |
-| Jam Gadang       | `/sumatera-barat/tempat/jam-gadang/`       |
-| Danau Maninjau   | `/sumatera-barat/kawasan/danau-maninjau/`  |
-| Pantai Air Manis | `/sumatera-barat/tempat/pantai-air-manis/` |
+| Demo story             | Static URL                                       |
+| ---------------------- | ------------------------------------------------ |
+| Jam Gadang             | `/sumatera-barat/tempat/jam-gadang/`             |
+| Danau Maninjau         | `/sumatera-barat/kawasan/danau-maninjau/`        |
+| Pantai Air Manis       | `/sumatera-barat/tempat/pantai-air-manis/`       |
+| Istano Basa Pagaruyung | `/sumatera-barat/tempat/istano-basa-pagaruyung/` |
+| Kepulauan Mentawai     | `/sumatera-barat/kawasan/mentawai/`              |
 
 ## Verify changes
 
@@ -52,25 +54,26 @@ pnpm check
 | `pnpm art`          | Repaint the artwork in headless Chromium and overwrite its WebP exports. Add scene names, such as `cover-wide`, to repaint only those. |
 | `pnpm test:browser` | Test existing builds with Chromium and scan files in both output directories for hidden records. Run both builds first.                |
 
-For a manual check, disable JavaScript, open the demo, press Tab and Enter on the skip link and open a story. Use **Kembali ke daftar** and open Danau Maninjau. Its member section explains that there are no individual places yet. Switch to public preview and confirm the three detail URLs return 404.
+For a manual check, disable JavaScript, open the demo, press Tab and Enter on the skip link and open a story. Use **Kembali ke peta** and open Danau Maninjau from **Daftar**. Its member section explains that there are no individual places yet. Switch to public preview and confirm the five detail URLs return 404.
 
 ## Stack and structure
 
-[Astro](https://docs.astro.build/en/install-and-setup/) generates static pages. The [React integration](https://docs.astro.build/en/guides/integrations-guide/react/) renders the list at build time without client hydration. [Astro Content Collections](https://docs.astro.build/en/guides/content-collections/) use Zod through `astro/zod`. TypeScript extends Astro’s strict preset. Local CSS, original painted WebP and SVG artwork and a bundled Nunito Latin font require no third-party requests. The [font notice](public/licenses/nunito.txt) ships with both builds.
+[Astro](https://docs.astro.build/en/install-and-setup/) generates static pages. The [React integration](https://docs.astro.build/en/guides/integrations-guide/react/) renders the map at build time and hydrates it as one island. Story pages ship no script. [Astro Content Collections](https://docs.astro.build/en/guides/content-collections/) use Zod through `astro/zod`. TypeScript extends Astro’s strict preset. Local CSS, original painted WebP and SVG artwork and a bundled Nunito Latin font require no third-party requests. The [font notice](public/licenses/nunito.txt) ships with both builds.
 
 The project uses TypeScript 6 to satisfy [Astro Check](https://www.npmjs.com/package/@astrojs/check) and [typescript-eslint](https://typescript-eslint.io/users/dependency-versions/). See [package.json](package.json) for direct versions and [pnpm-lock.yaml](pnpm-lock.yaml) for exact resolutions.
 
 ```text
 art/                   Source code of the paintings and their WebP export
+  atlas/               Map, landmarks and place scenes
 src/
   assets/cover/        Province cover in three compositions, both editions
-  assets/demo/         Destination paintings, demo edition only
+  assets/demo/         Map, landmark and place paintings, demo edition only
   assets/              Logo and neutral fallback SVGs
-  catalog/             Record schemas, relationship checks and edition selection
+  catalog/             Record schemas, relationship checks, artwork and map registries
   components/          Reusable region label and destination artwork
   content/             Province, category and destination JSON records
   content.config.ts    Astro collection loaders
-  features/explorer/   Province cover and server-rendered directory
+  features/explorer/   Map, camera, search, list and card, plus the public cover and directory
   layouts/             Shared Indonesian shell and navigation
   pages/               Root, province and localized detail routes
   styles/              Tokens and responsive styles
@@ -85,7 +88,7 @@ docs/singgah/          Product decisions, storyboard, asset plan and evidence
 
 `art/` paints every scene from code with a seeded brush engine, so a scene can be edited and exported again. Scene names, delivery widths and folders are listed in `art/scenes.js`. The [asset manifest](docs/singgah/assets.md#phase-01a-paintings) records sizes and status.
 
-`src/components/DestinationArt.tsx` looks artwork up by entry ID, never by category. An entry without its own artwork gets `neutral.svg`. Demo paintings are registered in `src/catalog/art.demo.ts`. An alias in `astro.config.mjs` resolves that file in demo mode only, so the public build never loads or emits them. Register approved artwork for published entries in `src/catalog/art.public.ts`.
+`src/components/DestinationArt.tsx` looks artwork up by entry ID, never by category. An entry without its own artwork gets `neutral.svg`. Demo paintings are registered in `src/catalog/art.demo.ts`, and the map with its landmark positions in `src/catalog/map.demo.ts`. Aliases in `astro.config.mjs` resolve both files in demo mode only, so the public build never loads or emits them. Register approved artwork for published entries in `art.public.ts` and `map.public.ts`.
 
 ## Content rules
 

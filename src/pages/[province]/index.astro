@@ -1,9 +1,13 @@
 ---
 import Shell from '../../layouts/Shell.astro';
-import { loadCatalog } from '../../catalog/load';
+import { maps } from 'virtual:province-map';
+import { isDemo, loadCatalog } from '../../catalog/load';
+import mark from '../../assets/mark.svg?url';
 import type { ProvinceCatalog } from '../../catalog/validate';
 import ProvinceCover from '../../features/explorer/ProvinceCover.astro';
 import { DestinationList } from '../../features/explorer/DestinationList';
+import { Explorer } from '../../features/explorer/Explorer';
+import { explorerPlaces } from '../../features/explorer/places';
 
 export async function getStaticPaths() {
   return (await loadCatalog()).map((catalog) => ({
@@ -13,23 +17,41 @@ export async function getStaticPaths() {
 }
 type Props = ProvinceCatalog;
 const { province, destinations } = Astro.props;
+const map = maps[province.id];
+const places = map ? explorerPlaces({ province, destinations }, map.landmarks) : [];
+// Without anything standing on the map, the directory is the more useful page.
+const explore = map && places.some((place) => place.landmark);
 ---
 
-<Shell title={province.name} province={province}>
-  <ProvinceCover name={province.name} />
-  <section class="wrap directory" id="destinasi" aria-labelledby="daftar">
-    {destinations.length ? (
-      <>
-        <h2 id="daftar">Mau singgah ke mana?</h2>
-        <DestinationList province={province} destinations={destinations} />
-      </>
-    ) : (
-      <div class="empty">
-        <h2 id="daftar">Destinasi sedang kami siapkan</h2>
-        <p>
-          Belum ada cerita perjalanan yang terbit untuk {province.name}. Silakan kembali lagi nanti.
-        </p>
-      </div>
-    )}
-  </section>
-</Shell>
+{explore ? (
+  <Shell title={province.name} province={province} map>
+    <Explorer
+      client:load
+      province={province.name}
+      mark={mark}
+      scenes={map.scenes}
+      places={places}
+      demo={isDemo}
+    />
+  </Shell>
+) : (
+  <Shell title={province.name} province={province}>
+    <ProvinceCover name={province.name} />
+    <section class="wrap directory" id="destinasi" aria-labelledby="daftar">
+      {destinations.length ? (
+        <>
+          <h2 id="daftar">Mau singgah ke mana?</h2>
+          <DestinationList province={province} destinations={destinations} />
+        </>
+      ) : (
+        <div class="empty">
+          <h2 id="daftar">Destinasi sedang kami siapkan</h2>
+          <p>
+            Belum ada cerita perjalanan yang terbit untuk {province.name}. Silakan kembali lagi
+            nanti.
+          </p>
+        </div>
+      )}
+    </section>
+  </Shell>
+)}

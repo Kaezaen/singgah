@@ -9,7 +9,10 @@
   --mist: #e2f0f5;
   --leaf: #e3eee6;
   --line: #dde3d9;
-  /* Paint only, never text. The artwork in art/brush.js uses the same values. */
+  --sandstone: #efebdc;
+  /* Primary action and selection. Always with ink on top. */
+  --sun: #ffc857;
+  /* Paint only, never text. The artwork in art/ starts from the same values. */
   --ocean: #4c92b8;
   --forest: #28614d;
   --sage: #85ac91;
@@ -35,6 +38,7 @@
   --radius-label: 99rem;
   --shadow-card: 0 1px 2px #193f3812, 0 6px 16px #193f380d;
   --shadow-label: 0 1px 4px #193f381f;
+  --shadow-float: 0 14px 34px #0f3a3345;
   --focus: 3px solid var(--action);
   --focus-offset: 4px;
   --duration-instant: 0ms;

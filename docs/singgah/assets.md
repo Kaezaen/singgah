@@ -19,6 +19,8 @@ Keep editable groups in the source. Use a three-quarter view, warm upper-left li
 
 **Original record.** Painted for Singgah on 27 December 2026 by code in [art/](../../art/), written by Claude Code from the Phase 01A brief. No image generator, photograph, traced reference or third-party file was used. The seeded scripts are the editable source. Run `pnpm art` to export again. The corrected blue-ocean concept image named in the brief was not supplied, so the written direction was followed and that comparison is still open.
 
+**Superseded.** The six destination paintings from this phase were replaced by the atlas paintings below. They are kept in [evidence/phase-01a/artwork](evidence/phase-01a/artwork/). The public cover still uses this phase.
+
 **Status.** Illustrations, not photographs. Decorative, with empty alt text. Destination paintings are demo stand-ins. The forms of the Rumah Gadang, Jam Gadang, boats and landscapes are simplified and have had **no cultural or site review**. Adit's visual review is pending.
 
 | Scene | Used by | Source | Small file | Large file | Edition |
@@ -26,16 +28,37 @@ Keep editable groups in the source. Use a three-quarter view, warm upper-left li
 | `cover-wide` | Province cover, 60rem and wider | [cover.js](../../art/cover.js) | 1440×351, 59,426 B | 2400×585, 133,552 B | Both |
 | `cover-mid` | Province cover, 40 to 60rem | [cover.js](../../art/cover.js) | 960×351, 45,818 B | 1920×702, 155,200 B | Both |
 | `cover-phone` | Province cover, below 40rem | [cover.js](../../art/cover.js) | 640×492, 40,020 B | 1170×900, 114,304 B | Both |
-| `jam-gadang-wide` | Desktop card, small-screen story | [places.js](../../art/places.js) | 640×291, 22,860 B | 1280×582, 67,952 B | Demo only |
-| `jam-gadang-tall` | Desktop story, compact card | [places.js](../../art/places.js) | 480×364, 20,280 B | 960×728, 64,790 B | Demo only |
-| `danau-maninjau-wide` | Desktop card, small-screen story | [places.js](../../art/places.js) | 640×291, 18,352 B | 1280×582, 59,990 B | Demo only |
-| `danau-maninjau-tall` | Desktop story, compact card | [places.js](../../art/places.js) | 480×364, 17,356 B | 960×728, 60,126 B | Demo only |
-| `pantai-air-manis-wide` | Desktop card, small-screen story | [places.js](../../art/places.js) | 640×291, 22,732 B | 1280×582, 75,852 B | Demo only |
-| `pantai-air-manis-tall` | Desktop story, compact card | [places.js](../../art/places.js) | 480×364, 21,510 B | 960×728, 73,164 B | Demo only |
 
 [mark.svg](../../src/assets/mark.svg) keeps its Phase 01 shape in the new palette. [neutral.svg](../../src/assets/neutral.svg) (535 B) is a landscape without a landmark for entries that have no artwork of their own. The five Phase 01 vectors and the component that chose them by category are kept unchanged for comparison in [evidence/phase-01/artwork](evidence/phase-01/artwork/).
 
-Phase 02 miniatures, their anchors and the map scenery are still **missing**. These paintings are flat and cannot replace them.
+
+## Atlas paintings
+
+**Original record.** Painted for Singgah on 27 December 2026 by code in [art/atlas/](../../art/atlas/), written by Claude. No image generator, photograph, traced reference or third-party file was used. The supplied [map concept](../../Singgah_%20Illustrated%20West%20Sumatra%20travel%20atlas.png) guided composition only. Adit approved the style and the map as landing page the same day.
+
+**Status.** Demo edition only, decorative, with empty alt text. Building forms, carvings, boats, landscapes and relative placement are simplified and have had **no cultural or site review**. The palace shows seven roof points, while published descriptions of the real building count eleven.
+
+Landmarks are separate from the scenery, so each can be highlighted now and animated later. Clock hands, ripples and foam are still painted into their miniatures. Phase 03 needs them as separate parts.
+
+| Scene | Used by | Files |
+| --- | --- | --- |
+| `map-wide` | Map from 700 px | 1760×1000 (235,662 B), 3080×1750 (727,950 B) |
+| `map-tall` | Map on phones | 780×1560 (157,820 B), 1170×2340 (283,978 B), 1560×3120 (575,886 B) |
+| `jam-gadang-mark` | Miniature on the map | 250×300 (13,784 B), 500×600 (33,516 B) |
+| `jam-gadang-card` | Place card and list | 420×310 (22,302 B), 840×620 (62,484 B) |
+| `jam-gadang-story` | Story page | 480×354 (24,262 B), 960×709 (74,552 B) |
+| `danau-maninjau-mark` | Miniature on the map | 460×250 (20,804 B), 920×500 (61,058 B) |
+| `danau-maninjau-card` | Place card and list | 420×310 (22,382 B), 840×620 (66,714 B) |
+| `danau-maninjau-story` | Story page | 480×354 (23,938 B), 960×709 (73,576 B) |
+| `pantai-air-manis-mark` | Miniature on the map | 370×240 (24,670 B), 740×480 (64,480 B) |
+| `pantai-air-manis-card` | Place card and list | 420×310 (24,192 B), 840×620 (72,066 B) |
+| `pantai-air-manis-story` | Story page | 480×354 (25,282 B), 960×709 (83,256 B) |
+| `istano-basa-pagaruyung-mark` | Miniature on the map | 360×300 (21,488 B), 720×600 (53,642 B) |
+| `istano-basa-pagaruyung-card` | Place card and list | 420×310 (24,080 B), 840×620 (69,008 B) |
+| `istano-basa-pagaruyung-story` | Story page | 480×354 (26,706 B), 960×709 (83,322 B) |
+| `mentawai-mark` | Miniature on the map | 300×170 (11,342 B), 600×340 (26,506 B) |
+| `mentawai-card` | Place card and list | 420×310 (22,538 B), 840×620 (67,994 B) |
+| `mentawai-story` | Story page | 480×354 (23,680 B), 960×709 (79,608 B) |
 
 ## Demo
 

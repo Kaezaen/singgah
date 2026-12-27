@@ -8,8 +8,10 @@ import mark from '../assets/mark.svg?url';
 interface Props {
   title: string;
   province: Province;
+  /** The map fills the screen and brings its own header and main landmark. */
+  map?: boolean;
 }
-const { title, province } = Astro.props;
+const { title, province, map = false } = Astro.props;
 const home = provincePath(province);
 ---
 
@@ -27,38 +29,44 @@ const home = provincePath(province);
     <a class="skip" href="#utama">
       Lewati ke konten
     </a>
-    <header class="masthead">
-      <nav class="wrap nav" aria-label="Navigasi utama">
-        <a class="brand" href={home}>
-          <img src={mark} width="52" height="42" alt="" />
-          Singgah
-        </a>
-        <a class="nav-list" href={home + '#destinasi'}>
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.2"
-            stroke-linecap="round"
-            aria-hidden="true"
-          >
-            <path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1" />
-          </svg>
-          <span>Destinasi</span>
-        </a>
-        {isDemo && <span class="demo">Demo</span>}
-      </nav>
-    </header>
-    <main id="utama">
+    {map ? (
       <slot />
-    </main>
-    <footer class="wrap colophon">
-      <span>
-        Singgah <span aria-hidden="true">·</span> {province.name}
-      </span>
-      {isDemo && <span>Konten demo untuk pratinjau.</span>}
-    </footer>
+    ) : (
+      <>
+        <header class="masthead">
+          <nav class="wrap nav" aria-label="Navigasi utama">
+            <a class="brand" href={home}>
+              <img src={mark} width="52" height="42" alt="" />
+              Singgah
+            </a>
+            <a class="nav-list" href={home + '#destinasi'}>
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1" />
+              </svg>
+              <span>Destinasi</span>
+            </a>
+            {isDemo && <span class="demo">Demo</span>}
+          </nav>
+        </header>
+        <main id="utama">
+          <slot />
+        </main>
+        <footer class="wrap colophon">
+          <span>
+            Singgah <span aria-hidden="true">·</span> {province.name}
+          </span>
+          {isDemo && <span>Konten demo untuk pratinjau.</span>}
+        </footer>
+      </>
+    )}
   </body>
 </html>

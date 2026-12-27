@@ -5,6 +5,7 @@ import { DestinationList } from '../../src/features/explorer/DestinationList';
 import { categorySchema, destinationSchema, provinceSchema } from '../../src/catalog/schema';
 import { buildCatalog } from '../../src/catalog/validate';
 import { artwork as published } from '../../src/catalog/art.public';
+import { maps as publishedMaps } from '../../src/catalog/map.public';
 import provinceData from '../../src/content/provinces/sumatera-barat.json';
 import heritage from '../../src/content/categories/heritage.json';
 import clock from '../../src/content/destinations/demo/jam-gadang.json';
@@ -29,24 +30,25 @@ describe('destination artwork', () => {
     const all = cards();
     const own = all.find((card) => card.includes('/jam-gadang/'))!;
     const other = all.find((card) => card.includes('/other-heritage/'))!;
-    expect(own).toMatch(/jam-gadang-wide-1280[^"]*\.webp/);
-    expect(own).toMatch(/jam-gadang-tall-480[^"]*\.webp/);
+    expect(own).toMatch(/jam-gadang-story-480[^"]*\.webp 480w/);
+    expect(own).toMatch(/jam-gadang-story-960[^"]*\.webp 960w/);
     expect(other).not.toMatch(/\.webp/);
     expect(other).toMatch(/<img[^>]*src="[^"]*(neutral|image\/svg)/);
   });
 
-  it('swaps the composition between cards and stories', () => {
+  it('reserves space and asks for a size that suits each layout', () => {
     const card = renderToStaticMarkup(<DestinationArt entryId={place.id} layout="card" />);
     const story = renderToStaticMarkup(<DestinationArt entryId={place.id} layout="story" />);
-    expect(card).toMatch(/<source[^>]*jam-gadang-wide[^>]*>.*<img[^>]*jam-gadang-tall/);
-    expect(story).toMatch(/<source[^>]*jam-gadang-tall[^>]*>.*<img[^>]*jam-gadang-wide/);
+    const sizes = (html: string) => /sizes="([^"]+)"/.exec(html)?.[1];
+    expect(sizes(card)).not.toBe(sizes(story));
     for (const html of [card, story]) {
       expect(html).toContain('alt=""');
-      expect(html.match(/width="\d+" height="\d+"/g)).toHaveLength(2);
+      expect(html).toContain('width="960" height="709"');
     }
   });
 
   it('ships no unapproved artwork in the public registry', () => {
     expect(Object.keys(published)).toEqual([]);
+    expect(Object.keys(publishedMaps)).toEqual([]);
   });
 });

@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-mentawai",
+  "slug": "mentawai",
+  "name": "Kepulauan Mentawai",
+  "kind": "area",
+  "region": "Samudra Hindia",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 5,
+  "categoryId": "coast",
+  "summary": "Gugus pulau dengan ombak yang dicari para peselancar.",
+  "story": "Ada empat pulau utama di sini, yaitu Siberut, Sipora, Pagai Utara, dan Pagai Selatan. Karakter dan aksesnya berbeda, jadi pilih pulaunya dulu sebelum merencanakan perjalanan.",
+  "sources": [
+    {
+      "publisher": "Indonesia Travel",
+      "url": "https://www.indonesia.travel/id-id/travel-ideas/marine/guide-to-planning-a-trip-to-the-mentawai-islands-indonesias-surf-paradise/",
+      "supports": "Letak di Samudra Hindia, empat pulau utama, dan reputasi selancar"
+    }
+  ],
+  "media": []
+}

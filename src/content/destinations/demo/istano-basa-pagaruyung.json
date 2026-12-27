@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-istano-basa-pagaruyung",
+  "slug": "istano-basa-pagaruyung",
+  "name": "Istano Basa Pagaruyung",
+  "kind": "place",
+  "region": "Kabupaten Tanah Datar",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 4,
+  "categoryId": "heritage",
+  "summary": "Istana beratap gonjong, jejak Kerajaan Pagaruyung.",
+  "story": "Perhatikan atapnya. Ujung-ujung gonjong menjulang di atas bangunan bergaya rumah gadang ini. Yang kamu lihat sekarang adalah replika istana Kerajaan Pagaruyung, lengkap dengan ukiran khas di dindingnya.",
+  "sources": [
+    {
+      "publisher": "Indonesia Travel",
+      "url": "https://www.indonesia.travel/id/id/destination/sumatra/west-sumatra/istano-basa-pagaruyung/",
+      "supports": "Replika istana di Tanah Datar, gaya rumah gadang, ukiran, dan atap gonjong"
+    }
+  ],
+  "media": []
+}
