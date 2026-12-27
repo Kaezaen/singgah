@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-air-terjun-nyarai",
+  "slug": "air-terjun-nyarai",
+  "name": "Air Terjun Nyarai",
+  "kind": "place",
+  "region": "Kabupaten Padang Pariaman",
+  "provinceId": "sumbar",
+  "status": "draft",
+  "order": 10,
+  "categoryId": "waterfall",
+  "summary": "Kolam batu di Hutan Gamaran, dicapai dengan berjalan kaki.",
+  "story": "Perjalanannya bagian dari cerita. Kamu menyusuri Hutan Gamaran kira-kira 5,5 kilometer sebelum bertemu air terjun dan kolam yang terbentuk dari batu. Tanyakan pemandu setempat sebelum berangkat.",
+  "sources": [
+    {
+      "publisher": "Jadesta",
+      "url": "https://jadesta.com/atraksi/trekking_1",
+      "supports": "Letak di Korong Gamaran, jalur sekitar 5,5 km, dan kolam batu"
+    }
+  ],
+  "media": []
+}

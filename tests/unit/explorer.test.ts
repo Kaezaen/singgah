@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { maps } from '../../src/catalog/map.demo';
 import { destinationSchema, provinceSchema } from '../../src/catalog/schema';
+import { OVERDUE } from '../../src/catalog/validate';
 import { explorerPlaces } from '../../src/features/explorer/places';
 import { readSaved, writeSaved } from '../../src/features/explorer/saved';
 import provinceData from '../../src/content/provinces/sumatera-barat.json';
@@ -33,6 +34,18 @@ describe('explorer places', () => {
       expect(facts[2]!.value).toMatch(kind === 'Tempat' ? /Menunggu/ : /Pilih tempat/);
       expect(href).toMatch(/^\/sumatera-barat\/(tempat|kawasan)\/[a-z-]+\/$/);
     }
+  });
+
+  it('replaces overdue advice with a prompt to ask the operator', () => {
+    const [entry] = entries;
+    const [stale] = explorerPlaces(
+      {
+        province: provinceSchema.parse(provinceData),
+        destinations: [{ ...entry!, practical: { hours: OVERDUE } }],
+      },
+      landmarks,
+    );
+    expect(stale!.facts[0]!.value).toBe('Tanyakan ke pengelola');
   });
 
   it('cites a source for each story', () => {

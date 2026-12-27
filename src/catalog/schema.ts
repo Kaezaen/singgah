@@ -1,4 +1,5 @@
 import { z } from 'astro/zod';
+import { today } from '../utils/today';
 
 const text = z.string().trim().min(1);
 const key = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use lowercase URL segments');
@@ -22,8 +23,9 @@ const credit = z.strictObject({
 });
 
 const dates = { checkedOn: z.iso.date(), reviewBy: z.iso.date() };
+// An overdue record stays valid. `buildCatalog` decides what an edition may still show.
 function validWindow({ checkedOn, reviewBy }: { checkedOn: string; reviewBy: string }) {
-  return checkedOn < reviewBy && checkedOn <= new Date().toISOString().slice(0, 10);
+  return checkedOn < reviewBy && checkedOn <= today();
 }
 const dateError = 'Expected a completed check and a later review deadline';
 const review = z.strictObject({ ...dates, reviewer: text }).refine(validWindow, dateError);
@@ -89,3 +91,4 @@ export const destinationSchema = z
 export type Province = z.infer<typeof provinceSchema>;
 export type Category = z.infer<typeof categorySchema>;
 export type Destination = z.infer<typeof destinationSchema>;
+export type Fact = z.infer<typeof fact>;

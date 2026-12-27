@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-menhir-maek",
+  "slug": "menhir-maek",
+  "name": "Menhir Maek",
+  "kind": "area",
+  "region": "Kabupaten Lima Puluh Kota",
+  "provinceId": "sumbar",
+  "status": "draft",
+  "order": 21,
+  "categoryId": "heritage",
+  "summary": "Nagari seribu menhir di antara perbukitan.",
+  "story": "Batu-batu tegak ini peninggalan tradisi megalitik. Kelompok terbesarnya ada di Situs Bawah Parit, Koto Tinggi, dengan sekitar 354 menhir. Perhatikan ukiran pucuk pakis pada sebagian batunya.",
+  "sources": [
+    {
+      "publisher": "ANTARA Sumbar",
+      "url": "https://sumbar.antaranews.com/berita/316627/village-with-a-thousand-menhirs-never-give-up-waiting-for-visitors",
+      "supports": "Lebih dari 1.000 menhir, 354 di Situs Bawah Parit"
+    },
+    {
+      "publisher": "Universitas Negeri Padang",
+      "url": "https://ejournal.unp.ac.id/index.php/serupa/article/view/8219",
+      "supports": "Motif ukiran, termasuk kaluak paku"
+    }
+  ],
+  "media": []
+}

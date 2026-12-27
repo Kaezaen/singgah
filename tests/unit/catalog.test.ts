@@ -1,11 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   provinceSchema,
   categorySchema,
   destinationSchema,
   type Destination,
 } from '../../src/catalog/schema';
-import { buildCatalog } from '../../src/catalog/validate';
+import { buildCatalog, OVERDUE } from '../../src/catalog/validate';
+import { today } from '../../src/utils/today';
 import { destinationPath } from '../../src/utils/routes';
 import provinceData from '../../src/content/provinces/sumatera-barat.json';
 import heritage from '../../src/content/categories/heritage.json';
@@ -173,5 +174,39 @@ describe('catalog integrity', () => {
       '/sumatera-barat/kawasan/danau-maninjau/',
       '/sumatera-barat/tempat/pantai-air-manis/',
     ]);
+  });
+});
+
+describe('review dates', () => {
+  afterEach(() => void vi.useRealTimers());
+
+  it('follows the date in West Sumatra', () => {
+    expect(today(new Date('2026-12-26T16:59:59Z'))).toBe('2026-12-26');
+    expect(today(new Date('2026-12-26T17:00:00Z'))).toBe('2026-12-27');
+  });
+  it('accepts a check made today before 07:00 WIB and refuses one from tomorrow', () => {
+    vi.useFakeTimers({ now: new Date('2026-12-26T18:00:00Z') });
+    const checked = (checkedOn: string) =>
+      destinationSchema.safeParse({
+        ...published,
+        review: { checkedOn, reviewBy: '2027-06-27', reviewer: 'Fixture' },
+      }).success;
+    expect(checked('2026-12-27')).toBe(true);
+    expect(checked('2026-12-28')).toBe(false);
+  });
+  it('withholds directions and advice the day after their review date', () => {
+    const entry = destinationSchema.parse({
+      ...published,
+      entrance,
+      practical: { hours: { value: 'Old hours', source, ...dates } },
+    });
+    const listed = (on: string) =>
+      buildCatalog([province], categories, [entry], 'public', on)[0]!.destinations[0]!;
+    const before = listed(dates.reviewBy);
+    expect(before).toMatchObject({ entrance, practical: { hours: { value: 'Old hours' } } });
+    const after = listed('2030-01-02');
+    expect(after).toMatchObject({ name: place.name, practical: { hours: OVERDUE } });
+    expect(after).toHaveProperty('entrance', undefined);
+    expect(JSON.stringify(after)).not.toContain('Old hours');
   });
 });

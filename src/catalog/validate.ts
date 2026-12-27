@@ -1,4 +1,11 @@
-import type { Category, Destination, Province } from './schema';
+import { today } from '../utils/today';
+import type { Category, Destination, Fact, Province } from './schema';
+
+/** A fact past its review date. Its old value never reaches a page. */
+export const OVERDUE = 'overdue' as const;
+type Practical = NonNullable<Destination['practical']>;
+type Advice = { [K in keyof Practical]: Fact | typeof OVERDUE };
+type Listed<T> = T extends unknown ? Omit<T, 'practical'> & { practical?: Advice } : never;
 
 function unique<T>(items: T[], key: (item: T) => string, label: string) {
   const index = new Map<string, T>();
@@ -10,11 +17,28 @@ function unique<T>(items: T[], key: (item: T) => string, label: string) {
   return index;
 }
 
+/** Drops overdue directions and marks overdue advice, so neither can be shown as current. */
+function current(entry: Destination, on: string): Listed<Destination> {
+  const fresh = ({ reviewBy }: { reviewBy: string }) => reviewBy >= on;
+  const fact = (value?: Fact) => value && (fresh(value) ? value : OVERDUE);
+  const { hours, fees, facilities, accessibility } = entry.practical ?? {};
+  const practical: Advice = {
+    hours: fact(hours),
+    fees: fact(fees),
+    facilities: fact(facilities),
+    accessibility: fact(accessibility),
+  };
+  if (entry.kind === 'area') return { ...entry, practical };
+  const entrance = entry.entrance && fresh(entry.entrance) ? entry.entrance : undefined;
+  return { ...entry, practical, entrance };
+}
+
 export function buildCatalog(
   provinces: Province[],
   categories: Category[],
   destinations: Destination[],
   mode: 'public' | 'demo',
+  on = today(),
 ) {
   const provincesById = unique(provinces, (p) => p.id, 'province ID');
   unique(provinces, (p) => p.slug, 'province slug');
@@ -48,7 +72,7 @@ export function buildCatalog(
     destinations: visible
       .filter((d) => d.provinceId === province.id)
       .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id))
-      .map((d) => ({ ...d, category: categoriesById.get(d.categoryId)!.name })),
+      .map((d) => ({ ...current(d, on), category: categoriesById.get(d.categoryId)!.name })),
   }));
 }
 

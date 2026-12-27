@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-danau-kembar-alahan-panjang",
+  "slug": "danau-kembar-alahan-panjang",
+  "name": "Danau Kembar Alahan Panjang",
+  "kind": "area",
+  "region": "Kabupaten Solok",
+  "provinceId": "sumbar",
+  "status": "draft",
+  "order": 22,
+  "categoryId": "lake",
+  "summary": "Dua danau bersebelahan di dataran tinggi yang sejuk.",
+  "story": "Namanya Danau Diatas dan Danau Dibawah, dan jaraknya kira-kira 300 meter saja. Kebun teh dan Gunung Talang menemani perjalanan di sekitarnya.",
+  "sources": [
+    {
+      "publisher": "Good News From Indonesia",
+      "url": "https://www.goodnewsfromindonesia.id/2023/12/15/5-danau-di-sumatra-barat-yang-bisa-kamu-kunjungi-saat-liburan-nanti",
+      "supports": "Jarak kedua danau, Gunung Talang, dan kebun teh"
+    },
+    {
+      "publisher": "RRI Padang",
+      "url": "https://rri.co.id/padang/wisata/2590353/alahan-panjang-pesona-negeri-dingin-tanpa-salju-yang-selalu-memikat-wisatawan",
+      "supports": "Sebutan Danau Kembar dan dataran tinggi Alahan Panjang"
+    }
+  ],
+  "media": []
+}

@@ -1,7 +1,8 @@
 import { artwork } from 'virtual:destination-art';
 import type { Picture } from '../../catalog/art';
 import type { Landmark } from '../../catalog/map';
-import type { ProvinceCatalog } from '../../catalog/validate';
+import type { Fact } from '../../catalog/schema';
+import { OVERDUE, type ProvinceCatalog } from '../../catalog/validate';
 import { destinationPath } from '../../utils/routes';
 
 /** What the explorer needs to know about one entry. Everything here is sent to the browser. */
@@ -19,7 +20,10 @@ export interface Place {
   sources: { publisher: string; url: string }[];
 }
 
-const UNKNOWN = 'Belum diverifikasi';
+function advice(fact?: Fact | typeof OVERDUE) {
+  if (!fact) return 'Belum diverifikasi';
+  return fact === OVERDUE ? 'Tanyakan ke pengelola' : fact.value;
+}
 
 /** Runs at build time only, on records already filtered for the edition. */
 export function explorerPlaces(
@@ -37,8 +41,8 @@ export function explorerPlaces(
     picture: artwork[entry.id]?.card,
     landmark: landmarks[entry.id],
     facts: [
-      { label: 'Jam buka', value: entry.practical?.hours?.value ?? UNKNOWN },
-      { label: 'Tiket masuk', value: entry.practical?.fees?.value ?? UNKNOWN },
+      { label: 'Jam buka', value: advice(entry.practical?.hours) },
+      { label: 'Tiket masuk', value: advice(entry.practical?.fees) },
       {
         label: 'Petunjuk arah',
         value:

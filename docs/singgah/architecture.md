@@ -26,6 +26,8 @@ Review each practical fact independently with a source and dates. Omit unknown v
 - **Links first.** Every landmark, list row and search result is a real link to its story. Scripts intercept plain activation and open the card.
 - **No motion library.** CSS transitions cover the camera and card. Decide again when Phase 03 adds landmark responses.
 
+- **Review dates.** Checks use the date in West Sumatra. On its review date a record is still current. The day after, [buildCatalog](../../src/catalog/validate.ts) drops an entrance and swaps practical advice for “Tanyakan ke pengelola”, so the old value never reaches the page. An overdue editorial review keeps its story. Pages are static, so expiry takes effect at the next build. A public site needs a scheduled rebuild.
+
 ## Camera and motion
 
 Use layered SVG in one 1600×1000 logical space. Compose responsive fit with the sole d3-zoom camera. Project the same anchor through both transforms for scenery and HTML controls. Keep hit areas in CSS pixels. Recompute fit, pan limits and collisions after layout changes. Clamp translation to keep the scene reachable. A pinch or drag past a provisional 6 CSS px cancels activation. Preserve page zoom and native controls.

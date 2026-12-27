@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-nagari-sumpu",
+  "slug": "nagari-sumpu",
+  "name": "Nagari Sumpu",
+  "kind": "area",
+  "region": "Kabupaten Tanah Datar",
+  "provinceId": "sumbar",
+  "status": "draft",
+  "order": 12,
+  "categoryId": "village",
+  "summary": "Sekitar 70 rumah gadang di dekat Danau Singkarak.",
+  "story": "Di kampung ini beberapa rumah gadang menerima tamu menginap. Naiklah ke bukitnya untuk melihat Danau Singkarak terbentang di bawah. Danau itu juga rumah bagi ikan bilih.",
+  "sources": [
+    {
+      "publisher": "Indonesia Travel",
+      "url": "https://www.indonesia.travel/au-en/travel-ideas/adventure/5-aktivitas-seru-di-desa-wisata-kampuang-minang-nagari-sumpu-sumatera-barat",
+      "supports": "Sekitar 70 rumah gadang, tiga homestay, pemandangan Singkarak, dan ikan bilih"
+    }
+  ],
+  "media": []
+}

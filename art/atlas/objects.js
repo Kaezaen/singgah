@@ -390,9 +390,12 @@ export function rumahGadang(
       dab(g, b0[0], b0[1], 3.1 * u, 2.2 * u, 0, '#E9B863');
     }
   };
+  // The palace carries eleven gonjong: five nested roofs with two points each, plus the porch.
   tier(2.78, 2.12, 3.62, 2.62, 1.42, 1.12, 3.4);
-  tier(1.72, 2.42, 3.78, 1.62, 1.92, 0.86, 3.4);
+  if (palace) tier(2.26, 2.27, 3.76, 2.12, 1.67, 0.99, 3.4);
+  tier(1.72, 2.42, palace ? 3.9 : 3.78, 1.62, 1.92, 0.86, 3.4);
   if (palace) {
+    tier(1.22, 2.66, 3.94, 1.14, 2.16, 0.72, 3.2);
     const w = 0.86,
       d = 0.5,
       y0 = 2.02,

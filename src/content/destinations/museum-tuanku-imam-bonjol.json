@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-museum-tuanku-imam-bonjol",
+  "slug": "museum-tuanku-imam-bonjol",
+  "name": "Museum Tuanku Imam Bonjol",
+  "kind": "place",
+  "region": "Kabupaten Pasaman",
+  "provinceId": "sumbar",
+  "status": "draft",
+  "order": 23,
+  "categoryId": "museum",
+  "summary": "Museum pahlawan di sebelah Tugu Khatulistiwa.",
+  "story": "Di dalamnya ada benda pribadi, senjata, dan dokumen tentang Tuanku Imam Bonjol serta Perang Padri. Tugu Khatulistiwa berdiri di sebelahnya, jadi sekalian saja berfoto di garis khatulistiwa.",
+  "sources": [
+    {
+      "publisher": "RRI Voice of Indonesia",
+      "url": "https://rri.co.id/voice-of-indonesia/tourism/2777539/tuanku-imam-bonjol-museum-honors-the-heros-legacy",
+      "supports": "Koleksi museum dan letak di sebelah Tugu Khatulistiwa"
+    },
+    {
+      "publisher": "Indonesia Travel",
+      "url": "https://www.indonesia.travel/cn-en/destination/sumatra/west-sumatra/museum-tuanku-imam-bonjol",
+      "supports": "Senjata, benda pribadi, dan dokumen"
+    }
+  ],
+  "media": []
+}

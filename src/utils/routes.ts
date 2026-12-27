@@ -4,7 +4,10 @@ export function provincePath(province: Province) {
   return `/${province.slug}/`;
 }
 
-export function destinationParams(province: Province, destination: Destination) {
+export function destinationParams(
+  province: Province,
+  destination: Pick<Destination, 'kind' | 'slug'>,
+) {
   return {
     province: province.slug,
     kind: destination.kind === 'place' ? 'tempat' : 'kawasan',
@@ -12,7 +15,10 @@ export function destinationParams(province: Province, destination: Destination) 
   };
 }
 
-export function destinationPath(province: Province, destination: Destination) {
+export function destinationPath(
+  province: Province,
+  destination: Pick<Destination, 'kind' | 'slug'>,
+) {
   const { kind, slug } = destinationParams(province, destination);
   return `${provincePath(province)}${kind}/${slug}/`;
 }

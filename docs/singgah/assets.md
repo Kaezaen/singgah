@@ -36,7 +36,7 @@ Keep editable groups in the source. Use a three-quarter view, warm upper-left li
 
 **Original record.** Painted for Singgah on 27 December 2026 by code in [art/atlas/](../../art/atlas/), written by Claude. No image generator, photograph, traced reference or third-party file was used. The supplied [map concept](../../Singgah_%20Illustrated%20West%20Sumatra%20travel%20atlas.png) guided composition only. Adit approved the style and the map as landing page the same day.
 
-**Status.** Demo edition only, decorative, with empty alt text. Building forms, carvings, boats, landscapes and relative placement are simplified and have had **no cultural or site review**. The palace shows seven roof points, while published descriptions of the real building count eleven.
+**Status.** Demo edition only, decorative, with empty alt text. Building forms, carvings, boats, landscapes and relative placement are simplified and have had **no cultural or site review**. The palace shows eleven roof points, matching the count in a [published study](https://journal.isi-padangpanjang.ac.id/index.php/artchive/article/download/1733/723). Their arrangement is simplified.
 
 Landmarks are separate from the scenery, so each can be highlighted now and animated later. Clock hands, ripples and foam are still painted into their miniatures. Phase 03 needs them as separate parts.
 
@@ -53,9 +53,9 @@ Landmarks are separate from the scenery, so each can be highlighted now and anim
 | `pantai-air-manis-mark` | Miniature on the map | 370×240 (24,670 B), 740×480 (64,480 B) |
 | `pantai-air-manis-card` | Place card and list | 420×310 (24,192 B), 840×620 (72,066 B) |
 | `pantai-air-manis-story` | Story page | 480×354 (25,282 B), 960×709 (83,256 B) |
-| `istano-basa-pagaruyung-mark` | Miniature on the map | 360×300 (21,488 B), 720×600 (53,642 B) |
-| `istano-basa-pagaruyung-card` | Place card and list | 420×310 (24,080 B), 840×620 (69,008 B) |
-| `istano-basa-pagaruyung-story` | Story page | 480×354 (26,706 B), 960×709 (83,322 B) |
+| `istano-basa-pagaruyung-mark` | Miniature on the map | 360×300 (23,206 B), 720×600 (57,736 B) |
+| `istano-basa-pagaruyung-card` | Place card and list | 420×310 (25,458 B), 840×620 (71,912 B) |
+| `istano-basa-pagaruyung-story` | Story page | 480×354 (28,526 B), 960×709 (88,296 B) |
 | `mentawai-mark` | Miniature on the map | 300×170 (11,342 B), 600×340 (26,506 B) |
 | `mentawai-card` | Place card and list | 420×310 (22,538 B), 840×620 (67,994 B) |
 | `mentawai-story` | Story page | 480×354 (23,680 B), 960×709 (79,608 B) |

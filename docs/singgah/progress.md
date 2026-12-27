@@ -10,7 +10,7 @@ Use the [acceptance criteria](product.md#phase-gates) to judge each phase. **PAS
 | 02 · Map | PARTIAL | Every automated check passed. A physical phone, other browser engines and a cultural review are open. See Phase 02 evidence below. |
 | 03 · Response | Not started | Interaction captures, [idle traces](storyboard.md#idle-test), reduced-motion checks and a blank five-person study sheet. |
 | 04 · Visit | Started early | Five places, shared search and list results and saves came with the approved prototype. Categories, clusters, sharing and reviewed entrances remain. |
-| 05 · Beta | Not started | Coverage table for 12 verified places as a target, plus separate area counts and rights evidence. |
+| 05 · Beta | Research started | [Twenty drafts](research/sumatera-barat-places.md) from search excerpts. None is verified. |
 | 06 · Readiness | Not started | Separate demo/public reports, transfer measurements and release recommendation. |
 
 ## Phase 00 inspection
@@ -101,7 +101,22 @@ These ran on Linux with Node 24.24.0 and Chromium from Playwright's cache rather
 
 **Captures from emulated Chromium.** [Landing 1440](evidence/phase-02/landing-1440.webp), [landing 390](evidence/phase-02/landing-390.webp), [landing 768](evidence/phase-02/landing-768.webp), [Jam Gadang 1440](evidence/phase-02/jam-gadang-1440.webp), [Istano 1440](evidence/phase-02/istano-1440.webp), [Pantai Air Manis 390](evidence/phase-02/pantai-air-manis-390.webp), [Mentawai 360](evidence/phase-02/mentawai-360.webp), [blocked art](evidence/phase-02/art-blocked-390.webp), [story page](evidence/phase-02/story-istano-1440.webp).
 
-**Known gaps.** On an upright tablet two landmarks start partly outside the first view. With text at 200% on a small phone, labels crowd each other. The public cover keeps the older style. `validWindow` in `src/catalog/schema.ts` accepts expired reviews and compares against the UTC date, so a check dated today is refused before 07:00 WIB.
+**Known gaps.** On an upright tablet two landmarks start partly outside the first view. With text at 200% on a small phone, labels crowd each other. The public cover keeps the older style.
+
+## After Phase 02 · Corrections and research
+
+- **Palace.** Istano Basa Pagaruyung now has eleven gonjong instead of seven, on the map, card and story page.
+- **Dates.** A check dated today is accepted from midnight WIB. Overdue directions and advice are withheld. See [review dates](architecture.md#decisions-made-while-building-the-map).
+- **Places.** Adit found the five places too familiar. Twenty less familiar ones are stored as drafts with six new categories. They are not visible anywhere yet.
+
+| Check | Observed result |
+| --- | --- |
+| `pnpm format:check`, `pnpm lint`, `pnpm typecheck` | Passed with zero errors, warnings or hints. |
+| `pnpm test` | 134 Vitest checks passed. New ones cover both date faults and every draft. |
+| `pnpm build:demo`, `pnpm build` | Seven demo pages and two public pages, unchanged. |
+| `pnpm test:browser` | 30 Playwright checks passed. The output scan searched both editions for all twenty drafts and found none. |
+
+Same Linux setup as Phase 02. Not run on Adit's Windows machine.
 
 ## Open work
 
@@ -109,4 +124,4 @@ These ran on Linux with Node 24.24.0 and Chromium from Playwright's cache rather
 - Which entrances and area members can an editor substantiate? Hold directions and unsupported claims until reviewed. Confirm beta coverage from evidence. Domain and trademark availability remain unchecked.
 - Validate proposed framing, anchors and drag threshold on small screens. Collect actual task observations after Phase 03 before expanding the art.
 
-**Next task.** Fix the two date faults above, then start Phase 03 when requested: one short response per landmark, beginning with the clock hand. Before that, let two or three people try the map on their own phones.
+**Next task.** [Phase 04A](prompts/phase-04a.md): bring six of the drafts onto the demo map. Phase 03 follows, so landmark responses are designed once for the full set. Meanwhile, let two or three people try the map on their own phones.

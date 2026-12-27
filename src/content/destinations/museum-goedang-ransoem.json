@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-museum-goedang-ransoem",
+  "slug": "museum-goedang-ransoem",
+  "name": "Museum Goedang Ransoem",
+  "kind": "place",
+  "region": "Kota Sawahlunto",
+  "provinceId": "sumbar",
+  "status": "draft",
+  "order": 19,
+  "categoryId": "museum",
+  "summary": "Bekas dapur umum pekerja tambang yang kini menjadi museum.",
+  "story": "Dapur ini dibangun pada 1918 untuk memberi makan pekerja tambang. Peralatan masak aslinya masih bisa dilihat. Sambung kunjunganmu ke Lubang Mbah Soero di kota yang sama.",
+  "sources": [
+    {
+      "publisher": "The Jakarta Post",
+      "url": "https://www.thejakartapost.com/news/2012/06/03/a-warm-surprise-sawahlunto",
+      "supports": "Tahun pembangunan 1918 dan fungsi dapur umum"
+    },
+    {
+      "publisher": "Indonesia Travel",
+      "url": "https://www.indonesia.travel/en/destination/area/sawahlunto",
+      "supports": "Peralatan masak asli yang dipamerkan"
+    }
+  ],
+  "media": []
+}

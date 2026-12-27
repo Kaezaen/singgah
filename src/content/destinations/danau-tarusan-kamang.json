@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-danau-tarusan-kamang",
+  "slug": "danau-tarusan-kamang",
+  "name": "Danau Tarusan Kamang",
+  "kind": "area",
+  "region": "Kabupaten Agam",
+  "provinceId": "sumbar",
+  "status": "draft",
+  "order": 20,
+  "categoryId": "lake",
+  "summary": "Danau yang kadang berubah menjadi padang rumput.",
+  "story": "Datang di waktu berbeda, kamu bisa menemukan tempat yang berbeda. Danau karst ini hanya terisi air pada masa tertentu. Saat surut, dasarnya menjadi hamparan rumput hijau. Peneliti menduga ada sungai bawah tanah di baliknya.",
+  "sources": [
+    {
+      "publisher": "Universitas Negeri Padang",
+      "url": "https://ejournal.unp.ac.id/index.php/mining/article/download/103301/101280",
+      "supports": "Danau karst musiman di Kamang Mudiak dan dugaan sungai bawah tanah"
+    }
+  ],
+  "media": []
+}
