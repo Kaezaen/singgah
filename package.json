@@ -1,0 +1,52 @@
+{
+  "name": "singgah",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.11.0",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "24.24.0",
+      "onFail": "download"
+    }
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "dev:demo": "astro dev --mode demo",
+    "build": "astro build",
+    "build:demo": "astro build --mode demo --outDir dist-demo",
+    "preview": "astro preview",
+    "preview:demo": "astro preview --outDir dist-demo",
+    "typecheck": "astro check",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "art": "node art/paint.mjs",
+    "test": "vitest run tests/unit",
+    "test:browser": "playwright test",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build:demo && pnpm build && pnpm test:browser"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.10",
+    "@fontsource-variable/nunito": "5.3.1",
+    "astro": "7.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  }
+}

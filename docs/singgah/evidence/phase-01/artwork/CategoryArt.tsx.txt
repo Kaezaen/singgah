@@ -1,0 +1,18 @@
+import heritage from '../assets/heritage.svg?url';
+import lake from '../assets/lake.svg?url';
+import coast from '../assets/coast.svg?url';
+import landscape from '../assets/pesisir.svg?url';
+
+const artwork: Record<string, string> = { heritage, lake, coast };
+
+export function CategoryArt({ categoryId }: { categoryId: string }) {
+  return (
+    <img
+      className="category-art"
+      width="420"
+      height="200"
+      src={artwork[categoryId] ?? landscape}
+      alt=""
+    />
+  );
+}

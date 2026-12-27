@@ -1,0 +1,8 @@
+# Singgah
+
+- Read [the plan](Singgah-Plan.md), the requested block in [the prompt pack](Singgah-Codex.md) and [the phase log](docs/singgah/progress.md). Follow the linked [brief](docs/singgah/product.md), [storyboard](docs/singgah/storyboard.md), [asset manifest](docs/singgah/assets.md) and [architecture](docs/singgah/architecture.md).
+- Speak to Adit and write visitor copy in Indonesian. Use English for code, technical documentation and commit messages.
+- Work only on the requested phase. Inspect the working tree and preserve existing changes. Use the existing package manager or pnpm for a new project. Do not commit, push, deploy, use paid services or modify accounts without explicit authorization.
+- Keep the name **Singgah**. Use original, simplified West Sumatra artwork with turquoise sea to the left, offshore Mentawai and layered green mainland to the right. Keep HTML labels, accessible controls, a usable list and real links. The non-scale illustration and verified entrance coordinates are independent. The reference PNG shows a selection and must stay out of the interface.
+- Start the explorer still and zoomable, with no selection or panel. Hover and focus emphasize instantly. Only click, tap, Enter or Space may trigger one interruptible landmark response. Camera gestures move only the camera. No ambient motion or autoplay. Respect reduced motion and never replay on reload, history or tab return.
+- Keep demo and draft data out of public output. Never guess facts, coordinates, dates, rights or tests. Record checks, outcomes, gaps and the next task in the phase log. Report PASS, PARTIAL or BLOCKED and stop before the next phase.

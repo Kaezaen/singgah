@@ -1,0 +1,79 @@
+:root {
+  /* Text and controls. Contrast is checked against paper, card and leaf. */
+  --ink: #193f38;
+  --text: #3c5658;
+  --action: #1c6085;
+  /* Surfaces */
+  --paper: #faf8f1;
+  --card: #fffefa;
+  --mist: #e2f0f5;
+  --leaf: #e3eee6;
+  --line: #dde3d9;
+  /* Paint only, never text. The artwork in art/brush.js uses the same values. */
+  --ocean: #4c92b8;
+  --forest: #28614d;
+  --sage: #85ac91;
+  --terracotta: #c67959;
+  --sans: 'Nunito Variable', 'Trebuchet MS', sans-serif;
+  --weight-body: 525;
+  --weight-action: 750;
+  --weight-display: 800;
+  --weight-brand: 850;
+  --small: 0.9rem;
+  --body: 1.0625rem;
+  --title: clamp(2.4rem, 5vw, 4.25rem);
+  --section: clamp(1.6rem, 3vw, 2.3rem);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --radius-card: 1.5rem;
+  --radius-small: 0.85rem;
+  --radius-label: 99rem;
+  --shadow-card: 0 1px 2px #193f3812, 0 6px 16px #193f380d;
+  --shadow-label: 0 1px 4px #193f381f;
+  --focus: 3px solid var(--action);
+  --focus-offset: 4px;
+  --duration-instant: 0ms;
+  --duration-panel: 220ms;
+  --duration-camera: 420ms;
+  --duration-response: 850ms;
+  --layer-art: 0;
+  --layer-label: 1;
+  --layer-skip: 2;
+  --max-width: 73rem;
+  --gutter: 1rem;
+  --columns: 1;
+  --list-gap: var(--space-4);
+  --card-layout: 30% 1fr;
+  --story-layout: 1fr;
+  --nav-height: 4rem;
+}
+
+/* Compact, reading and wide layout breakpoints control all shared sizing. */
+@media (min-width: 40rem) {
+  :root {
+    --gutter: 2rem;
+    --nav-height: 4.75rem;
+    --card-layout: 35% 1fr;
+    --list-gap: var(--space-5);
+  }
+}
+@media (min-width: 60rem) {
+  :root {
+    --gutter: 3rem;
+    --columns: 3;
+    --card-layout: 1fr;
+    --story-layout: 42% 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-panel: 0ms;
+    --duration-camera: 0ms;
+    --duration-response: 0ms;
+  }
+}

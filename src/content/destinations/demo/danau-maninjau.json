@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-danau-maninjau",
+  "slug": "danau-maninjau",
+  "name": "Danau Maninjau",
+  "kind": "area",
+  "region": "Kabupaten Agam",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 2,
+  "categoryId": "lake",
+  "summary": "Lekuk perbukitan yang membingkai danau vulkanik di Agam.",
+  "story": "Coba ikuti garis bukit di sekeliling danau. Lengkungannya memberi petunjuk tentang asal Maninjau. Air danau ini mengisi kaldera, cekungan besar yang terbentuk akibat letusan gunung api di Tanjung Raya.",
+  "sources": [
+    {
+      "publisher": "Indonesia Travel",
+      "url": "https://www.indonesia.travel/id/id/destination/sumatra/west-sumatra",
+      "supports": "Danau kaldera di Agam dan perbukitan di sekitarnya"
+    }
+  ],
+  "media": []
+}

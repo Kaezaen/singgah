@@ -1,0 +1,35 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import { loadCatalog } from '../../catalog/load';
+import type { ProvinceCatalog } from '../../catalog/validate';
+import ProvinceCover from '../../features/explorer/ProvinceCover.astro';
+import { DestinationList } from '../../features/explorer/DestinationList';
+
+export async function getStaticPaths() {
+  return (await loadCatalog()).map((catalog) => ({
+    params: { province: catalog.province.slug },
+    props: catalog,
+  }));
+}
+type Props = ProvinceCatalog;
+const { province, destinations } = Astro.props;
+---
+
+<Shell title={province.name} province={province}>
+  <ProvinceCover name={province.name} />
+  <section class="wrap directory" id="destinasi" aria-labelledby="daftar">
+    {destinations.length ? (
+      <>
+        <h2 id="daftar">Mau singgah ke mana?</h2>
+        <DestinationList province={province} destinations={destinations} />
+      </>
+    ) : (
+      <div class="empty">
+        <h2 id="daftar">Destinasi sedang kami siapkan</h2>
+        <p>
+          Belum ada cerita perjalanan yang terbit untuk {province.name}. Silakan kembali lagi nanti.
+        </p>
+      </div>
+    )}
+  </section>
+</Shell>

@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-pantai-air-manis",
+  "slug": "pantai-air-manis",
+  "name": "Pantai Air Manis",
+  "kind": "place",
+  "region": "Kota Padang",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 3,
+  "categoryId": "coast",
+  "summary": "Hamparan pasir dan jejak legenda Malin Kundang di pesisir Padang.",
+  "story": "Di antara batu-batu di tepi pantai, ada satu yang bentuknya menyerupai orang bersujud. Menurut legenda Malin Kundang, sosok itu adalah seorang anak yang dikutuk menjadi batu. Dalam dialek Minang, pantai ini disebut Aia Manih.",
+  "sources": [
+    {
+      "publisher": "Indonesia Travel",
+      "url": "https://www.indonesia.travel/id/id/travel-ideas/heritage/wisata-one-day-trip-di-kota-padang-yuk-coba",
+      "supports": "Pesisir Kota Padang, nama Aia Manih, dan legenda Malin Kundang"
+    }
+  ],
+  "media": []
+}

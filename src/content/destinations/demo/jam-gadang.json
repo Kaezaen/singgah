@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-jam-gadang",
+  "slug": "jam-gadang",
+  "name": "Jam Gadang",
+  "kind": "place",
+  "region": "Kota Bukittinggi",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 1,
+  "categoryId": "heritage",
+  "summary": "Empat muka jam, satu penanda di jantung Bukittinggi.",
+  "story": "Coba kelilingi menara ini. Dari sisi mana pun kamu berdiri, ada muka jam yang menghadap ke arahmu. Dalam bahasa Minangkabau, “gadang” berarti besar. Nama itu merujuk pada ukuran jam di keempat sisi menara.",
+  "sources": [
+    {
+      "publisher": "Indonesia Travel",
+      "url": "https://www.indonesia.travel/id/id/destination/sumatra/west-sumatra/jam-gadang",
+      "supports": "Letak menara, empat muka jam, dan arti kata gadang"
+    }
+  ],
+  "media": []
+}

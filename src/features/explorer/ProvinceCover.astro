@@ -1,0 +1,60 @@
+---
+import phone640 from '../../assets/cover/cover-phone-640.webp?url';
+import phone1170 from '../../assets/cover/cover-phone-1170.webp?url';
+import mid960 from '../../assets/cover/cover-mid-960.webp?url';
+import mid1920 from '../../assets/cover/cover-mid-1920.webp?url';
+import wide1440 from '../../assets/cover/cover-wide-1440.webp?url';
+import wide2400 from '../../assets/cover/cover-wide-2400.webp?url';
+
+interface Props {
+  name: string;
+}
+const { name } = Astro.props;
+---
+
+<section class="cover" aria-labelledby="provinsi" id="peta">
+  <picture>
+    <source
+      media="(min-width: 60rem)"
+      srcset={`${wide1440} 1440w, ${wide2400} 2400w`}
+      sizes="100vw"
+      width="2400"
+      height="585"
+    />
+    <source
+      media="(min-width: 40rem)"
+      srcset={`${mid960} 960w, ${mid1920} 1920w`}
+      sizes="100vw"
+      width="1920"
+      height="702"
+    />
+    <img
+      class="art"
+      src={phone640}
+      srcset={`${phone640} 640w, ${phone1170} 1170w`}
+      sizes="100vw"
+      width="1170"
+      height="900"
+      alt=""
+      fetchpriority="high"
+    />
+  </picture>
+  <div class="wrap">
+    <h1 id="provinsi">{name}</h1>
+    <p class="map-note">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="1.9"
+        fill="none"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15" />
+      </svg>
+      Peta ilustrasi sedang disiapkan
+    </p>
+  </div>
+</section>

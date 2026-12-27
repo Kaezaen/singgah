@@ -1,0 +1,36 @@
+# Singgah · Architecture decision
+
+**Proposed for Phase 01 onward.** No existing application or package manager constrains the choice. Start with pnpm, check compatible stable versions at setup and keep a lockfile. Follow the [product gates](product.md#phase-gates). No dependency is selected by version in Phase 00.
+
+## Static pages and one explorer
+
+Use Astro and strict TypeScript for static province, place and area routes. Render real list and detail anchors in HTML. Hydrate a single React explorer for map, list, filters, selection and preview. Keep the HTML fallback usable until the map is ready and on art failure. One shared result set avoids divergent views. Static publishing keeps hosting simple and requires a rebuild for corrections.
+
+## Content boundary
+
+Validate local Astro Content Collections at build time.
+
+- **Province** owns a stable ID, localized slug, display name, scene, bounds and featured IDs.
+- **Entry** owns an immutable ID, unique localized slug within its province, place/area kind, region, categories, optional parent area, story, sources, review status and media credits. Reject duplicate IDs, broken or cross-province relationships, invalid kinds and missing publication evidence.
+- **Anchor** links an entry and scale to a bottom-center x/y and [art variant](assets.md). Validate bounds and references. Illustration units cannot produce latitude or longitude.
+- **Entrance** is optional, place-only and separately reviewed. Require finite, in-range latitude and longitude, source, check date and review deadline. Suppress missing, invalid or stale directions. Build `https://www.google.com/maps/dir/` with `URLSearchParams`, `api=1` and `destination=lat,lng`. Never use an area centroid or request location on entry.
+
+Review each practical fact independently with a source and dates. Omit unknown values and replace expired advice with a prompt to check with the operator. Publish only reviewed records and approved media. Filter before constructing routes, related entries, search indexes, sitemap, structured data or serialized client props. Keep demo input behind an explicit mode outside public builds. Scan outputs for leakage.
+
+## Camera and motion
+
+Use layered SVG in one 1600×1000 logical space. Compose responsive fit with the sole d3-zoom camera. Project the same anchor through both transforms for scenery and HTML controls. Keep hit areas in CSS pixels. Recompute fit, pan limits and collisions after layout changes. Clamp translation to keep the scene reachable. A pinch or drag past a provisional 6 CSS px cancels activation. Preserve page zoom and native controls.
+
+Use Motion for React for the panel and inner SVG groups only. Delegate camera moves to d3-zoom. Each explicit selection invalidates the previous response, including completion callbacks. Interrupt on dismissal, tab hide or reduced motion. Apply the still state synchronously on entry, history restoration and reload. Use instant CSS emphasis for hover and focus. See [timings and idle test](storyboard.md#first-jam-gadang-selection).
+
+## Navigation and state
+
+Store view, query, filters and selected ID in the URL. Keep camera and focus snapshots in history state. Replace search edits. Push once when opening a preview, replace on switching, and unwind that entry on close or Escape. Back restores the saved view. A fresh selection URL has no owned predecessor. Close it by clearing the selection in place. Leave browser Back native. Ignore unknown IDs and invalid filters safely. Share canonical detail URLs with a selectable link if copy fails.
+
+Save only stable IDs in versioned localStorage. Validate reads and catch blocked, malformed or full storage. Fall back to session memory with an honest Indonesian notice. Explain device-only persistence.
+
+## Cost, checks and extension
+
+Detailed SVG paths, large textures, hydration and repeated label measurements risk slow mobile use. Flatten static paint where useful, batch geometry reads and defer detail media. Measure against the [cold-load target](product.md#phase-gates). Use Vitest for schema, publication, coordinates, transforms, history and storage. Use Playwright for both build modes, touch, keyboard, fallback, navigation and idle checks. Review contrast and silhouettes by eye.
+
+Add a second province through its own record, scene, anchors and reviewed entries. Generate the same localized route patterns and reuse the explorer. Keep province-specific art and geography out of interaction logic.

@@ -1,0 +1,87 @@
+---
+import Shell from '../../../layouts/Shell.astro';
+import { loadCatalog } from '../../../catalog/load';
+import type { ProvinceCatalog } from '../../../catalog/validate';
+import { destinationParams, destinationPath, provincePath } from '../../../utils/routes';
+import { DestinationArt } from '../../../components/DestinationArt';
+import { Region } from '../../../components/Region';
+
+export async function getStaticPaths() {
+  return (await loadCatalog()).flatMap(({ province, destinations }) =>
+    destinations.map((destination) => ({
+      params: destinationParams(province, destination),
+      props: {
+        province,
+        destination,
+        members: destinations.filter((d) => d.kind === 'place' && d.areaId === destination.id),
+      },
+    })),
+  );
+}
+type Entry = ProvinceCatalog['destinations'][number];
+interface Props {
+  province: ProvinceCatalog['province'];
+  destination: Entry;
+  members: Entry[];
+}
+const { province, destination, members } = Astro.props;
+---
+
+<Shell title={destination.name} province={province}>
+  <div class="wrap story-page">
+    <a class="back" href={provincePath(province) + '#destinasi'}>
+      <svg
+        width="21"
+        height="21"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M21 12H4m7-7-7 7 7 7" />
+      </svg>
+      Kembali ke daftar
+    </a>
+    <article class="story">
+      <div class="picture">
+        <DestinationArt entryId={destination.id} layout="story" />
+        <span class="kind">{destination.kind === 'place' ? 'Tempat' : 'Kawasan'}</span>
+      </div>
+      <div class="prose">
+        <Region name={destination.region} />
+        <h1>{destination.name}</h1>
+        <p class="lead">{destination.summary}</p>
+        <p>{destination.story}</p>
+        {destination.kind === 'area' && (
+          <section class="members">
+            <h2>Tempat di kawasan ini</h2>
+            {members.length ? (
+              <ul>
+                {members.map((member) => (
+                  <li>
+                    <a href={destinationPath(province, member)}>{member.name}</a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>Belum ada tempat yang terdaftar di kawasan ini.</p>
+            )}
+          </section>
+        )}
+        <section class="sources">
+          <h2>Sumber cerita</h2>
+          <ul>
+            {destination.sources.map((source) => (
+              <li>
+                <a href={source.url}>{source.publisher}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </article>
+  </div>
+</Shell>

@@ -1,0 +1,11 @@
+node_modules
+.astro
+dist
+dist-demo
+coverage
+test-results
+playwright-report
+pnpm-lock.yaml
+AGENTS.md
+Singgah-*.md
+docs/singgah/
