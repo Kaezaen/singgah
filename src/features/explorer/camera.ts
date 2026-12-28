@@ -16,25 +16,30 @@ type SceneSize = Pick<Scene, 'width' | 'height' | 'centre'>;
 export const COMPACT_WIDTH = 700;
 export const MAX_ZOOM = 3;
 
-/** Where the card opens. */
-export type Side = 'left' | 'right' | 'bottom';
-/** Space the open card may take from the map. The picked place stays outside it. */
-const CARD = {
-  left: { left: 404, right: 0, bottom: 0 },
-  right: { left: 0, right: 404, bottom: 0 },
-  bottom: { left: 0, right: 0, bottom: 280 },
-};
-/** How far the painting may end before the screen does. Less than the shortest card hides. */
-const HIDDEN = {
-  left: { right: 0, bottom: 0 },
-  right: { right: 404, bottom: 0 },
-  bottom: { right: 0, bottom: 190 },
-};
+/** An open card. On a phone it rises from the bottom and `tall` is how much of the view it takes. */
+export interface Card {
+  side: 'left' | 'right' | 'bottom';
+  tall: number;
+}
+/** Stands in for `tall` until the page has measured the card. No card is shorter. */
+export const SHORT_CARD = 215;
+/** Width of a card at the side, with its margin. */
+const BESIDE = 404;
+/** The painting may end behind the card, but not as high as its round corners. */
+const CORNER = 32;
+
+/** Space the open card takes from the map. The picked place stays outside it. */
+const taken = (card?: Card) => ({
+  left: card?.side === 'left' ? BESIDE : 0,
+  right: card?.side === 'right' ? BESIDE : 0,
+  bottom: card?.side === 'bottom' ? card.tall : 0,
+});
 /** Past this x in the wide scene, too little painting remains to slide a place clear of the right. */
 const FAR_EAST = 1100;
 const MARGIN = {
   wide: { left: 24, top: 16, right: 24, bottom: 20 },
-  tall: { left: 10, top: 118, right: 10, bottom: 16 },
+  // The bottom leaves room for a name below its point, and for a card picture above its frame.
+  tall: { left: 10, top: 118, right: 10, bottom: 52 },
 };
 /** The largest name of each kind. Names keep their size at every zoom. */
 const LABEL = { landmark: { width: 212, height: 42 }, point: { width: 228, height: 56 } };
@@ -52,9 +57,9 @@ export const sceneName = (view: Size): SceneName => (view.width < COMPACT_WIDTH 
 
 /** The card takes the side away from the place. On a phone it always rises from the bottom. */
 export const eastern = (spot: Spot) => spot.at.wide[0] > FAR_EAST;
-export function cardSide(spot: Spot, view: Size): Side {
-  if (sceneName(view) === 'tall') return 'bottom';
-  return eastern(spot) ? 'left' : 'right';
+export function cardAt(spot: Spot, view: Size, tall = SHORT_CARD): Card {
+  const beside = eastern(spot) ? 'left' : 'right';
+  return { side: sceneName(view) === 'tall' ? 'bottom' : beside, tall };
 }
 
 /** The smallest scale at which the painting still fills the view. */
@@ -62,12 +67,13 @@ export const coverScale = (scene: SceneSize, view: Size) =>
   Math.max(view.width / scene.width, view.height / scene.height);
 
 /** Holds the scene over the view. An open card lets it slide on, because the card hides the gap. */
-export function bound(camera: Camera, scene: SceneSize, view: Size, side?: Side): Camera {
-  const card = side ? HIDDEN[side] : { right: 0, bottom: 0 };
+export function bound(camera: Camera, scene: SceneSize, view: Size, card?: Card): Camera {
+  const right = card?.side === 'right' ? BESIDE : 0;
+  const bottom = card?.side === 'bottom' ? card.tall - CORNER : 0;
   return {
     k: camera.k,
-    x: clamp(camera.x, Math.min(0, view.width - card.right - scene.width * camera.k), 0),
-    y: clamp(camera.y, Math.min(0, view.height - card.bottom - scene.height * camera.k), 0),
+    x: clamp(camera.x, Math.min(0, view.width - right - scene.width * camera.k), 0),
+    y: clamp(camera.y, Math.min(0, view.height - bottom - scene.height * camera.k), 0),
   };
 }
 
@@ -85,14 +91,14 @@ export function zoomAt(
   point: readonly [number, number],
   scene: SceneSize,
   view: Size,
-  side?: Side,
+  card?: Card,
 ): Camera {
   const low = coverScale(scene, view);
   const k = clamp(camera.k * factor, low, low * MAX_ZOOM);
   const ratio = k / camera.k;
   const [px, py] = point;
   const x = px - (px - camera.x) * ratio;
-  return bound({ k, x, y: py - (py - camera.y) * ratio }, scene, view, side);
+  return bound({ k, x, y: py - (py - camera.y) * ratio }, scene, view, card);
 }
 
 /** How far to move a span so that it fits between two limits. Centres it when it cannot fit. */
@@ -135,14 +141,9 @@ export function extent(spot: Spot, k: number, zoom: number) {
 }
 
 /** The part of the view that an open card leaves free. */
-export function openView(view: Size, side?: Side) {
-  const card = side ? CARD[side] : { left: 0, right: 0, bottom: 0 };
-  return {
-    left: card.left,
-    top: 0,
-    right: view.width - card.right,
-    bottom: view.height - card.bottom,
-  };
+export function openView(view: Size, card?: Card) {
+  const { left, right, bottom } = taken(card);
+  return { left, top: 0, right: view.width - right, bottom: view.height - bottom };
 }
 
 /** Puts a few points in the middle of the free part of the view, at a scale of its own. */
@@ -158,25 +159,20 @@ export function gather(points: readonly Point[], k: number, scene: SceneSize, vi
   return bound({ k, x, y }, scene, view);
 }
 
-function reveal(spot: Spot, camera: Camera, scene: SceneSize, view: Size, side?: Side) {
+function reveal(spot: Spot, camera: Camera, scene: SceneSize, view: Size, card?: Card) {
   const name = sceneName(view);
   const { left, top, width, height } = extent(spot, camera.k, camera.k / coverScale(scene, view));
   const [x, y] = spot.at[name];
   const margin = MARGIN[name];
-  const card = side ? CARD[side] : { left: 0, right: 0, bottom: 0 };
+  const open = openView(view, card);
   const dx = shift(
     camera.x + x * camera.k + left,
     width,
-    card.left + margin.left,
-    view.width - card.right - margin.right,
+    open.left + margin.left,
+    open.right - margin.right,
   );
-  const dy = shift(
-    camera.y + y * camera.k + top,
-    height,
-    margin.top,
-    view.height - card.bottom - margin.bottom,
-  );
-  return bound({ k: camera.k, x: camera.x + dx, y: camera.y + dy }, scene, view, side);
+  const dy = shift(camera.y + y * camera.k + top, height, margin.top, open.bottom - margin.bottom);
+  return bound({ k: camera.k, x: camera.x + dx, y: camera.y + dy }, scene, view, card);
 }
 
 /** Moves only as far as needed to show a place clear of the controls and the open card. */
@@ -185,11 +181,10 @@ export function frame(
   camera: Camera,
   scene: SceneSize,
   view: Size,
-  open = true,
+  card?: Card,
 ): Camera {
-  const side = open ? cardSide(spot, view) : undefined;
-  let next = reveal(spot, camera, scene, view, side);
-  if (side !== 'right') return next;
+  let next = reveal(spot, camera, scene, view, card);
+  if (card?.side !== 'right') return next;
   // The side card floats, so the map must reach the screen edge behind it. Zoom in to cover a gap.
   const [x, y] = spot.at.wide;
   for (let i = 0; i < 6; i++) {
@@ -197,7 +192,7 @@ export function frame(
     if (gap <= 0.5) break;
     const k = next.k + gap / scene.width + 0.004;
     const closer = { k, x: next.x + x * (next.k - k), y: next.y + y * (next.k - k) };
-    next = reveal(spot, closer, scene, view, side);
+    next = reveal(spot, closer, scene, view, card);
   }
   return next;
 }

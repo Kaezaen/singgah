@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, useState, type RefObject } from 'react';
 import type { Point, Spot } from '../../catalog/map';
-import { cardSide, openView, pressArea, spotOf, TAP, type Size } from './camera';
+import { openView, pressArea, TAP, type Size } from './camera';
 import { groupPoints } from './groups';
 import { PIN, place, placeAsked, placeFree, sized, type Offset, type Rect } from './names';
 import type { Place } from './places';
@@ -15,7 +15,8 @@ export interface Shared {
 
 /** From this zoom, points show their names wherever there is room. */
 const NAMES_FROM = 1.25;
-const OVER_MAP = '.views, .controls, .scale-note, .search-field';
+const EDGE = 6;
+const OVER_MAP = '.views, .filters, .controls, .scale-note, .search-field';
 
 /**
  * Decides which places share a marker and where each point's name goes. `asked` holds the places
@@ -28,13 +29,13 @@ export function useMapLayout(
   selected: Place | undefined,
   ...asked: [string | null, string | null]
 ) {
-  const [sizes, setSizes] = useState<ReadonlyMap<string, Size>>();
+  const [sizes, setSizes] = useState<Record<'usual' | 'narrow', ReadonlyMap<string, Size>>>();
   const [covers, setCovers] = useState<Rect[]>([]);
   const [hovered, focused] = asked;
   const { width, height } = rest?.view ?? {};
   const scene = rest?.scene;
   const scale = rest?.camera.k;
-  const side = rest && selected && cardSide(spotOf(selected)!, rest.view);
+  const side = rest?.card?.side;
 
   const points = useMemo(() => {
     const found: Record<string, Point> = {};
@@ -62,13 +63,16 @@ export function useMapLayout(
       const list = map.current?.querySelector<HTMLElement>('.places');
       if (!current || !list) return;
       const items = list.querySelectorAll<HTMLElement>('[data-place]');
-      list.dataset.reading = '';
-      const next = Array.from(items, (item): [string, Size] => {
-        const label = item.querySelector<HTMLElement>('.label')!;
-        return [item.dataset.place!, { width: label.offsetWidth, height: label.offsetHeight }];
-      });
-      delete list.dataset.reading;
-      setSizes(new Map(next));
+      const measure = (shape: 'usual' | 'narrow') => {
+        list.dataset.reading = shape;
+        const next = Array.from(items, (item): [string, Size] => {
+          const label = item.querySelector<HTMLElement>('.label')!;
+          return [item.dataset.place!, { width: label.offsetWidth, height: label.offsetHeight }];
+        });
+        delete list.dataset.reading;
+        return new Map(next);
+      };
+      setSizes({ usual: measure('usual'), narrow: measure('narrow') });
     };
     read();
     void document.fonts.ready.then(read);
@@ -89,7 +93,8 @@ export function useMapLayout(
   const names = useMemo(() => {
     const offsets = new Map<string, Offset>();
     if (!rest || !sizes) return offsets;
-    const { camera, view, zoom, painting } = rest;
+    const { camera, view, zoom, painting, card } = rest;
+    const { usual, narrow } = sizes;
     const { k } = camera;
     const at = (spot: Spot): [number, number] => {
       const [x, y] = spot.at[rest.scene];
@@ -106,7 +111,7 @@ export function useMapLayout(
     for (const { id, landmark } of places) {
       if (!landmark) continue;
       const press = pressArea(landmark, k, zoom);
-      const label = sizes.get(id)!;
+      const label = usual.get(id)!;
       const under = {
         left: press.left + (press.width - label.width) / 2,
         top: press.top + press.height,
@@ -115,21 +120,29 @@ export function useMapLayout(
       around.names.push(place(sized(under, label), ...at(landmark)));
     }
 
-    const open = place(openView(view, side || undefined), -camera.x, -camera.y);
+    const seen = openView(view, card);
+    // Names keep a little distance from both sides of the screen.
+    const roomy = { ...seen, left: seen.left + EDGE, right: seen.right - EDGE };
+    const open = place(roomy, -camera.x, -camera.y);
     const over = covers.map((box) => place(box, -camera.x, -camera.y));
     /** Later names keep off the ones that are already there. */
     const add = ({ id, point }: Place, offset: Offset) => {
       offsets.set(id, offset);
-      around.names.push(place(sized(offset, sizes.get(id)!), ...at(point!)));
+      around.names.push(
+        place(sized(offset, (offset.narrow ? narrow : usual).get(id)!), ...at(point!)),
+      );
     };
     const ask = (item: Place) =>
-      add(item, placeAsked(sizes.get(item.id)!, at(item.point!), around, open, over));
+      add(
+        item,
+        placeAsked(usual.get(item.id)!, at(item.point!), around, open, over, narrow.get(item.id)!),
+      );
 
     if (selected?.point) ask(selected);
     if (zoom >= NAMES_FROM) {
       const waiting = alone.filter(({ id }) => id !== selected?.id);
       const free = placeFree(
-        waiting.map(({ id, point }) => ({ id, size: sizes.get(id)!, at: at(point!) })),
+        waiting.map(({ id, point }) => ({ id, size: usual.get(id)!, at: at(point!) })),
         around,
         painting,
       );
@@ -140,7 +153,7 @@ export function useMapLayout(
       if (item && !offsets.has(item.id)) ask(item);
     }
     return offsets;
-  }, [covers, focused, hovered, places, rest, selected, shared, side, sizes]);
+  }, [covers, focused, hovered, places, rest, selected, shared, sizes]);
 
   return { points, shared, names };
 }

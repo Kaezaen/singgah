@@ -10,7 +10,11 @@ export function DestinationList({ province, destinations }: ProvinceCatalog) {
         <li key={destination.id}>
           <a className="postcard" href={destinationPath(province, destination)}>
             <div className="picture">
-              <DestinationArt entryId={destination.id} layout="card" />
+              <DestinationArt
+                entryId={destination.id}
+                categoryId={destination.categoryId}
+                layout="card"
+              />
               <span className="kind">{destination.kind === 'place' ? 'Tempat' : 'Kawasan'}</span>
             </div>
             <div className="caption">

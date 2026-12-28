@@ -150,6 +150,27 @@ describe('names', () => {
     expect(box.top).toBeGreaterThanOrEqual(0);
   });
 
+  it('breaks into short lines when one line would leave the screen', () => {
+    const long = { width: 220, height: 28 };
+    const short = { width: 110, height: 47 };
+    const phone = { left: 0, top: 0, right: 360, bottom: 700 };
+    // Names above and below leave only the narrow space on the left.
+    const names = [
+      { left: 0, top: 380, right: 360, bottom: 448 },
+      { left: 0, top: 502, right: 360, bottom: 560 },
+    ];
+    const at = [150, 500] as const;
+    const offset = placeAsked(long, at, { names, markers: [] }, phone, [], short);
+    expect(offset.narrow).toBe(true);
+    const box = place(sized(offset, short), ...at);
+    expect(box.left).toBeGreaterThanOrEqual(0);
+    for (const name of names) expect(touches(box, name)).toBe(false);
+    // With room to spare it stays in one line.
+    expect(placeAsked(long, [180, 300], { names: [], markers: [] }, phone, [], short).narrow).toBe(
+      false,
+    );
+  });
+
   it('adds a free name only where it touches nothing', () => {
     const at = (x: number, y: number) => ({ id: `${x}`, size, at: [x, y] as const });
     const painting = { width: 1000, height: 1000 };

@@ -3,7 +3,7 @@ import { maps } from '../../src/catalog/map.demo';
 import type { Landmark, MapPoint, SceneName } from '../../src/catalog/map';
 import {
   bound,
-  cardSide,
+  cardAt,
   coverScale,
   extent,
   frame,
@@ -66,7 +66,7 @@ describe.each(views)('camera at $width×$height', (view) => {
   });
 
   it.each(standing)('shows %s clear of the card', (_id, landmark) => {
-    const camera = frame(landmark, start, scene, view);
+    const camera = frame(landmark, start, scene, view, cardAt(landmark, view, 254));
     covers(camera, view);
     const name = sceneName(view);
     const [left, top, width, height] = landmark.hit;
@@ -86,11 +86,13 @@ describe.each(views)('camera at $width×$height', (view) => {
     expect(box.bottom).toBeGreaterThan(box.top);
   });
 
-  it('shows every point and its name clear of the card', () => {
+  // The shortest and the tallest card on a phone, as measured in the browser.
+  it.each([219, 307])('shows every point and its name clear of a card %i px tall', (tall) => {
     for (const [id, point] of small) {
-      const camera = frame(point, start, scene, view);
+      const card = cardAt(point, view, tall);
+      const camera = frame(point, start, scene, view, card);
       covers(camera, view);
-      const side = cardSide(point, view);
+      const { side } = card;
       const area = extent(point, camera.k, camera.k / start.k);
       const [x, y] = point.at[sceneName(view)];
       // Near an edge the name slides over its point, so only the point needs the room.
@@ -100,8 +102,7 @@ describe.each(views)('camera at $width×$height', (view) => {
       expect(left + TAP, id).toBeLessThanOrEqual(view.width - (side === 'right' ? 404 : 0));
       expect(top, id).toBeGreaterThanOrEqual(0);
       expect(top + area.height, id).toBeLessThanOrEqual(
-        // The far south of the phone map can rise only this far. A taller card would cover it.
-        view.height - (side === 'bottom' ? 190 : 0),
+        view.height - (side === 'bottom' ? tall : 0),
       );
       // Picking a place must not throw the visitor far into the map.
       expect(camera.k / start.k, id).toBeLessThan(1.35);

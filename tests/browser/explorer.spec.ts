@@ -122,7 +122,7 @@ test('every point stands alone at 1440x900, clear of names and controls', async 
   const faults = await points.evaluateAll((all) => {
     const kept = [
       ...document.querySelectorAll(
-        '.places > li:not(.point) .label, .views, .controls, .scale-note',
+        '.places > li:not(.point) .label, .views, .filters, .controls, .scale-note',
       ),
     ].map((element) => element.getBoundingClientRect());
     return all.flatMap((point) => {

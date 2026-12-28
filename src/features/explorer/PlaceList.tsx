@@ -7,6 +7,8 @@ interface Props {
   /** Sorted by region. */
   places: Place[];
   pins: ProvinceMap['pins'];
+  /** How many places there are, and which filter applies. */
+  summary?: string;
   note?: string;
   open: boolean;
   listRef: Ref<HTMLElement>;
@@ -15,7 +17,7 @@ interface Props {
 
 /** Always in the page, so its links work through the #destinasi target before scripts arrive. */
 export const PlaceList = memo(function PlaceList(props: Props) {
-  const { title, places, pins, note, open, listRef, onChoose } = props;
+  const { title, places, pins, summary, note, open, listRef, onChoose } = props;
   const regions = [...new Set(places.map(({ region }) => region))];
   return (
     <section
@@ -26,6 +28,7 @@ export const PlaceList = memo(function PlaceList(props: Props) {
       ref={listRef}
     >
       <h2 id="judul-daftar">{title}</h2>
+      {summary && <p>{summary}</p>}
       {regions.map((region) => (
         <div key={region}>
           <h3>{region}</h3>

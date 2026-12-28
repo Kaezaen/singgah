@@ -7,6 +7,7 @@ const paths = {
   fit: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
   save: 'M5.5 3h13v18L12 16.2 5.5 21z',
   arrow: 'M3 12h17m-7-7 7 7-7 7',
+  down: 'M5 9l7 7 7-7',
 } as const;
 
 interface Props {

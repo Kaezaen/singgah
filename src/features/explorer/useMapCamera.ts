@@ -9,14 +9,16 @@ import {
 import type { ProvinceMap, SceneName, Spot } from '../../catalog/map';
 import {
   bound,
-  cardSide,
+  cardAt,
   coverScale,
   frame,
   gather,
   home,
   sceneName,
+  SHORT_CARD,
   zoomAt,
   type Camera,
+  type Card,
   type Size,
 } from './camera';
 
@@ -33,6 +35,8 @@ export interface Rest {
   zoom: number;
   /** The painting at this scale, in screen pixels. */
   painting: Size;
+  /** The open card. */
+  card?: Card;
 }
 
 /**
@@ -44,6 +48,7 @@ export function useMapCamera(scenes: ProvinceMap['scenes'], selected: Spot | und
   const live = useRef<Camera | null>(null);
   const before = useRef<{ camera: Camera | null } | null>(null);
   const chosen = useRef(selected);
+  const tall = useRef(SHORT_CARD);
   const pointers = useRef(new Map<number, [number, number]>());
   const travelled = useRef(0);
   const [camera, setCamera] = useState<Camera | null>(null);
@@ -59,21 +64,22 @@ export function useMapCamera(scenes: ProvinceMap['scenes'], selected: Spot | und
   const measure = useCallback(() => {
     const view = { width: map.current!.clientWidth, height: map.current!.clientHeight };
     const scene = scenes[sceneName(view)];
-    const side = chosen.current && cardSide(chosen.current, view);
-    return { view, scene, side, now: live.current ?? home(scene, view) };
+    const card = chosen.current && cardAt(chosen.current, view, tall.current);
+    return { view, scene, card, now: live.current ?? home(scene, view) };
   }, [scenes]);
 
   /** True while `rest` lags behind a drag, a pinch or the wheel. */
   const moving = useRef(false);
   const settle = useCallback(() => {
     moving.current = false;
-    const { view, scene, now } = measure();
+    const { view, scene, card, now } = measure();
     setRest({
       scene: sceneName(view),
       view,
       camera: now,
       zoom: now.k / coverScale(scene, view),
       painting: { width: scene.width * now.k, height: scene.height * now.k },
+      card,
     });
   }, [measure]);
 
@@ -95,15 +101,31 @@ export function useMapCamera(scenes: ProvinceMap['scenes'], selected: Spot | und
     (spot: Spot, smooth: boolean) => {
       if (!chosen.current) before.current = { camera: live.current };
       chosen.current = spot;
-      const { view, scene, now } = measure();
-      apply(frame(spot, now, scene, view), smooth);
+      tall.current = SHORT_CARD;
+      const { view, scene, card, now } = measure();
+      apply(frame(spot, now, scene, view, card), smooth);
     },
     [apply, measure],
   );
 
-  /** Returns to the remembered view, unless the visitor has moved the map since. */
+  /** Takes the real height of the open card on a phone, before the browser paints it. */
+  const fitCard = useCallback(
+    (height: number, smooth: boolean) => {
+      if (!chosen.current || height === tall.current) return;
+      tall.current = height;
+      const { view, scene, card, now } = measure();
+      if (card?.side === 'bottom') apply(frame(chosen.current, now, scene, view, card), smooth);
+    },
+    [apply, measure],
+  );
+
+  /**
+   * Returns to the remembered view, unless the visitor has moved the map since. With `stay` the
+   * map keeps still and only covers the space that the card leaves empty.
+   */
   const close = useCallback(
-    (smooth: boolean) => {
+    (smooth: boolean, stay = false) => {
+      if (stay) before.current = null;
       chosen.current = undefined;
       const { view, scene, now } = measure();
       apply(before.current ? before.current.camera : bound(now, scene, view), smooth);
@@ -114,10 +136,10 @@ export function useMapCamera(scenes: ProvinceMap['scenes'], selected: Spot | und
 
   const zoomBy = useCallback(
     (factor: number, point: [number, number] | null, gesture = false) => {
-      const { view, scene, side, now } = measure();
+      const { view, scene, card, now } = measure();
       const middle: [number, number] = [view.width / 2, view.height / 2];
       before.current = null;
-      apply(zoomAt(now, factor, point ?? middle, scene, view, side), !gesture, gesture);
+      apply(zoomAt(now, factor, point ?? middle, scene, view, card), !gesture, gesture);
     },
     [apply, measure],
   );
@@ -134,9 +156,12 @@ export function useMapCamera(scenes: ProvinceMap['scenes'], selected: Spot | und
   );
 
   const fit = useCallback(() => {
-    const { view, scene } = measure();
+    const { view, scene, card } = measure();
     before.current = null;
-    apply(chosen.current ? frame(chosen.current, home(scene, view), scene, view) : null, true);
+    apply(
+      chosen.current ? frame(chosen.current, home(scene, view), scene, view, card) : null,
+      true,
+    );
   }, [apply, measure]);
 
   /** Keyboard focus may reach a place outside the view. Bring it back at once, without motion. */
@@ -144,7 +169,7 @@ export function useMapCamera(scenes: ProvinceMap['scenes'], selected: Spot | und
     (spot: Spot) => {
       if (!live.current || chosen.current) return;
       const { view, scene, now } = measure();
-      apply(frame(spot, now, scene, view, false), false);
+      apply(frame(spot, now, scene, view), false);
     },
     [apply, measure],
   );
@@ -178,8 +203,8 @@ export function useMapCamera(scenes: ProvinceMap['scenes'], selected: Spot | und
       height = element.clientHeight;
       before.current = chosen.current ? { camera: null } : null;
       live.current = null;
-      const { view, scene, now } = measure();
-      apply(chosen.current ? frame(chosen.current, now, scene, view) : null, false);
+      const { view, scene, card, now } = measure();
+      apply(chosen.current ? frame(chosen.current, now, scene, view, card) : null, false);
     });
     watch.observe(element);
     return () => {
@@ -222,10 +247,10 @@ export function useMapCamera(scenes: ProvinceMap['scenes'], selected: Spot | und
         map.current!.setPointerCapture(event.pointerId);
         setDragging(true);
       }
-      const { view, scene, side, now } = measure();
+      const { view, scene, card, now } = measure();
       before.current = null;
       const moved = { k: now.k, x: now.x + dx, y: now.y + dy };
-      apply(bound(moved, scene, view, side), false, true);
+      apply(bound(moved, scene, view, card), false, true);
     },
     onPointerUp: release,
     onPointerCancel: release,
@@ -247,6 +272,7 @@ export function useMapCamera(scenes: ProvinceMap['scenes'], selected: Spot | und
     handlers,
     open,
     close,
+    fitCard,
     zoomBy,
     visit,
     fit,

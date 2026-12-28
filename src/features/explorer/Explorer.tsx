@@ -8,9 +8,12 @@ import {
   type CSSProperties,
   type MouseEvent,
 } from 'react';
+import type { Picture } from '../../catalog/art';
 import type { ProvinceMap } from '../../catalog/map';
 import { eastern, MAX_ZOOM, spotOf, TAP } from './camera';
 import './explorer.css';
+import { FilterBar } from './FilterBar';
+import { passes, readAddress, writeAddress, type Filter } from './filters';
 import { splitScale } from './groups';
 import { Icon } from './Icon';
 import { MapMarkers } from './MapMarkers';
@@ -28,17 +31,19 @@ interface Props {
   mark: string;
   map: Pick<ProvinceMap, 'scenes' | 'pins' | 'ring'>;
   places: Place[];
+  /** Card scenes for places without a painting of their own, keyed by category ID. */
+  general: Record<string, Picture | undefined>;
   demo: boolean;
 }
 
-const PARAM = 'pilih';
 const COMPACT = '(max-width: 699.98px)';
 
 type Panel = 'list' | 'saved' | 'near' | null;
 
-export function Explorer({ province, mark, map, places, demo }: Props) {
+export function Explorer({ province, mark, map, places, general, demo }: Props) {
   const { scenes, pins } = map;
   const [selected, setSelected] = useState<string | null>(null);
+  const [filter, setFilter] = useState<Filter>();
   const [entering, setEntering] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [panel, setPanel] = useState<Panel>(null);
@@ -52,13 +57,16 @@ export function Explorer({ province, mark, map, places, demo }: Props) {
   const [focused, setFocused] = useState<string | null>(null);
 
   const standing = useMemo(() => places.filter(spotOf), [places]);
+  const passing = useMemo(() => places.filter((place) => passes(place, filter)), [filter, places]);
+  const shownOnMap = useMemo(() => passing.filter(spotOf), [passing]);
+  const shown = useMemo(() => new Set(shownOnMap.map(({ id }) => id)), [shownOnMap]);
   const current = standing.find(({ id }) => id === selected);
   const spot = current && spotOf(current);
   const view = useMapCamera(scenes, spot);
-  const { open: openView, close: closeView, show: showSpot, visit, rest } = view;
+  const { open: openView, close: closeView, show: showSpot, fitCard, visit, rest } = view;
   const { points, shared, names } = useMapLayout(
     view.map,
-    standing,
+    shownOnMap,
     rest,
     current,
     hovered,
@@ -68,21 +76,23 @@ export function Explorer({ province, mark, map, places, demo }: Props) {
   const painting = useRef<HTMLImageElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLElement>(null);
+  const main = useRef<HTMLElement>(null);
   const markers = useRef(new Map<string, HTMLElement>());
   /** The place whose marker has the focus. The focus follows it into and out of a group. */
   const held = useRef<string | null>(null);
   const handing = useRef(false);
   const live = useRef<string | null>(null);
+  const sieve = useRef<Filter>(undefined);
   const focusCard = useRef(false);
 
   /** Shows a place, or none. `active` is false for direct links and history, which never animate. */
   const show = useCallback(
-    (id: string | null, active: boolean) => {
+    (id: string | null, active: boolean, stay = false) => {
       const place = standing.find((item) => item.id === id);
       if ((place?.id ?? null) === live.current) return;
       const spot = place && spotOf(place);
       if (spot) openView(spot, active);
-      else closeView(active);
+      else closeView(active, stay);
       live.current = place?.id ?? null;
       focusCard.current = active && Boolean(place);
       setSelected(live.current);
@@ -93,8 +103,19 @@ export function Explorer({ province, mark, map, places, demo }: Props) {
     [standing, openView, closeView],
   );
 
+  const sift = useCallback((next?: Filter) => {
+    sieve.current = next;
+    setFilter(next);
+  }, []);
+
   useEffect(() => {
-    const fromAddress = () => show(new URLSearchParams(location.search).get(PARAM), false);
+    const fromAddress = () => {
+      const { id, filter } = readAddress(location.search);
+      const place = standing.find((item) => item.id === id);
+      // A picked place is always on the map, so it wins over a filter that leaves it out.
+      sift(!place || passes(place, filter) ? filter : undefined);
+      show(id, false);
+    };
     fromAddress();
     if (location.hash === '#destinasi') {
       setPanel('list');
@@ -106,7 +127,7 @@ export function Explorer({ province, mark, map, places, demo }: Props) {
     setReady(true);
     addEventListener('popstate', fromAddress);
     return () => removeEventListener('popstate', fromAddress);
-  }, [show]);
+  }, [show, sift, standing]);
 
   useEffect(() => {
     if (!focusCard.current) return;
@@ -125,27 +146,61 @@ export function Explorer({ province, mark, map, places, demo }: Props) {
     handing.current = false;
   }, [panel, selected, shared]);
 
+  // Points and names keep their size while the map scales. Each gets its own value, because one
+  // that the map hands down would restyle everything on it at every step of the wheel.
+  useLayoutEffect(() => {
+    const keeping = '.point > a, .group > button, .places > li:not(.point) .label';
+    for (const element of view.map.current!.querySelectorAll<HTMLElement>(keeping))
+      element.style.scale = String(1 / view.zoom);
+  }, [shared, view.map, view.zoom]);
+
+  // Offsets ignore the opening animation, so the card counts at its full height from the start.
+  const { width, height } = rest?.view ?? {};
+  useLayoutEffect(() => {
+    const card = main.current?.querySelector<HTMLElement>('.card');
+    if (card && !expanded) fitCard(main.current!.clientHeight - card.offsetTop, entering);
+  }, [entering, expanded, fitCard, height, selected, width]);
+
   useEffect(() => {
     if (panel === 'near') list.current?.querySelector('a')?.focus();
   }, [panel, near]);
 
   const select = useCallback(
     (id: string) => {
-      const address = `${location.pathname}?${PARAM}=${id}`;
+      // Saved places may lie outside the filter. Picking one lifts it, and Back brings it back.
+      const place = standing.find((item) => item.id === id)!;
+      if (!passes(place, sieve.current)) sift();
+      const address = location.pathname + writeAddress(id, sieve.current);
       // One history step per open card, so Back closes it.
       if (live.current) history.replaceState(history.state, '', address);
       else history.pushState({ card: true }, '', address);
       show(id, true);
     },
-    [show],
+    [show, sift, standing],
   );
 
   const dismiss = useCallback(() => {
     held.current = live.current;
     show(null, true);
     if (history.state?.card) history.back();
-    else history.replaceState(null, '', location.pathname);
+    else history.replaceState(null, '', location.pathname + writeAddress(null, sieve.current));
   }, [show]);
+
+  /** One history step per filter, so Back undoes it. The map itself stays where it is. */
+  const changeFilter = useCallback(
+    (next?: Filter) => {
+      if (next === sieve.current) return;
+      const open = standing.find(({ id }) => id === live.current);
+      const keeps = open && passes(open, next);
+      sift(next);
+      if (open && !keeps) show(null, true, true);
+      const address = location.pathname + writeAddress(live.current, next);
+      history.pushState(null, '', address);
+      setPanel((panel) => (panel === 'near' ? null : panel));
+    },
+    [show, sift, standing],
+  );
+  const clearFilter = useCallback(() => changeFilter(), [changeFilter]);
 
   useEffect(() => {
     const escape = (event: KeyboardEvent) => {
@@ -242,7 +297,6 @@ export function Explorer({ province, mark, map, places, demo }: Props) {
     '--tall-w': tall.width,
     '--tall-h': tall.height,
     '--tall-c': tall.centre,
-    '--zoom': view.zoom,
     transform: camera ? `translate(${camera.x}px, ${camera.y}px) scale(${view.zoom})` : undefined,
   } as CSSProperties;
 
@@ -259,7 +313,7 @@ export function Explorer({ province, mark, map, places, demo }: Props) {
           Singgah
         </span>
         <h1>{province}</h1>
-        <SearchBox places={places} onChoose={choose} />
+        <SearchBox places={passing} filter={filter} onClearFilter={clearFilter} onChoose={choose} />
         <button
           type="button"
           className="bar-saved needs-script"
@@ -272,7 +326,7 @@ export function Explorer({ province, mark, map, places, demo }: Props) {
         </button>
       </header>
 
-      <main id="utama">
+      <main id="utama" ref={main}>
         <div
           className="map"
           id="peta"
@@ -307,6 +361,7 @@ export function Explorer({ province, mark, map, places, demo }: Props) {
               map={map}
               compact={COMPACT}
               places={standing}
+              shown={shown}
               shared={shared}
               names={names}
               selected={selected}
@@ -321,18 +376,21 @@ export function Explorer({ province, mark, map, places, demo }: Props) {
           </div>
         </div>
 
-        <div className="views" role="group" aria-label="Tampilan">
-          <a href="#peta" aria-current={panel ? undefined : true} onClick={openPanel(null)}>
-            Peta
-          </a>
-          <a
-            href="#destinasi"
-            aria-current={panel === 'list' || undefined}
-            onClick={openPanel('list')}
-          >
-            <Icon name="list" size={19} />
-            Daftar
-          </a>
+        <div className="tools">
+          <div className="views" role="group" aria-label="Tampilan">
+            <a href="#peta" aria-current={panel ? undefined : true} onClick={openPanel(null)}>
+              Peta
+            </a>
+            <a
+              href="#destinasi"
+              aria-current={panel === 'list' || undefined}
+              onClick={openPanel('list')}
+            >
+              <Icon name="list" size={19} />
+              Daftar
+            </a>
+          </div>
+          <FilterBar places={places} active={filter} onChange={changeFilter} />
         </div>
 
         <PlaceList
@@ -343,7 +401,14 @@ export function Explorer({ province, mark, map, places, demo }: Props) {
                 ? `${near.length} tempat berdekatan`
                 : 'Daftar tempat'
           }
-          places={panel === 'saved' ? kept : panel === 'near' ? near : places}
+          places={panel === 'saved' ? kept : panel === 'near' ? near : passing}
+          summary={
+            panel === 'saved' || panel === 'near'
+              ? undefined
+              : filter
+                ? `${filter.name}: ${passing.length} dari ${places.length} tempat`
+                : `${places.length} tempat`
+          }
           pins={pins}
           listRef={list}
           note={panel === 'saved' ? savedNote : undefined}
@@ -379,6 +444,7 @@ export function Explorer({ province, mark, map, places, demo }: Props) {
         {current && (
           <PlaceCard
             place={current}
+            general={general[current.categoryId]}
             entering={entering}
             expanded={expanded}
             saved={saved.includes(current.id)}

@@ -1,9 +1,11 @@
 /* global document, btoa */
 import { phoneCover, wideCover } from './cover.js';
 import * as cards from './atlas/cards.js';
+import * as general from './atlas/general.js';
 import * as landmarks from './atlas/landmarks.js';
 import { mapTall, mapWide } from './atlas/map.js';
 import { pins } from './atlas/pins.js';
+import { places } from './atlas/places.js';
 
 const cover = { folder: 'src/assets/cover', quality: 0.82 };
 // Demo paintings stay in their own folder, which the public build never imports.
@@ -17,10 +19,29 @@ const atlas = (paint) => () => ({ page: { canvas: paint().c } });
 function destination(name, key, width) {
   return {
     [`${name}-mark`]: { ...demo, paint: atlas(landmarks[key]), widths: [width, width * 2] },
-    [`${name}-card`]: { ...demo, paint: atlas(() => cards[key](true)), widths: [420, 840] },
-    [`${name}-story`]: { ...demo, paint: atlas(() => cards[key](false)), widths: [480, 960] },
+    ...views(name, cards[key]),
   };
 }
+
+/** The framed scene of a card and the full scene of a story page. */
+function views(name, paint) {
+  return {
+    [`${name}-card`]: { ...demo, paint: atlas(() => paint(true)), widths: [420, 840] },
+    [`${name}-story`]: { ...demo, paint: atlas(() => paint(false)), widths: [480, 960] },
+  };
+}
+
+/** One scene per category, for places without a painting of their own. */
+const categories = Object.assign(
+  {},
+  ...Object.entries(general).map(([category, paint]) => views(`scene-${category}`, paint)),
+);
+
+/** Own scenes for places that keep their small point on the map. */
+const pointed = Object.assign(
+  {},
+  ...Object.entries(places).map(([slug, paint]) => views(slug, paint)),
+);
 
 // Location points stay 44 CSS pixels wide at every zoom, on screens of up to three pixels each.
 const points = Object.fromEntries(
@@ -42,6 +63,8 @@ export const scenes = {
   ...destination('istano-basa-pagaruyung', 'istanoPagaruyung', 360),
   ...destination('mentawai', 'mentawai', 300),
   ...points,
+  ...categories,
+  ...pointed,
 };
 
 /** Paints a scene once, then halves it down to each delivery width as WebP. */

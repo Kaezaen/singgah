@@ -1,5 +1,6 @@
 ---
 import Shell from '../../layouts/Shell.astro';
+import { general } from 'virtual:destination-art';
 import { maps } from 'virtual:province-map';
 import { isDemo, loadCatalog } from '../../catalog/load';
 import mark from '../../assets/mark.svg?url';
@@ -19,6 +20,9 @@ type Props = ProvinceCatalog;
 const { province, destinations } = Astro.props;
 const map = maps[province.id];
 const places = map ? explorerPlaces({ province, destinations }, map) : [];
+const scenes = Object.fromEntries(
+  Object.entries(general).map(([category, pictures]) => [category, pictures?.card]),
+);
 // Without anything standing on the map, the directory is the more useful page.
 const explore = map && places.some((place) => place.landmark ?? place.point);
 ---
@@ -31,6 +35,7 @@ const explore = map && places.some((place) => place.landmark ?? place.point);
       mark={mark}
       map={{ scenes: map.scenes, pins: map.pins, ring: map.ring }}
       places={places}
+      general={scenes}
       demo={isDemo}
     />
   </Shell>

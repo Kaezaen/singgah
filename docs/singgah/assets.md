@@ -64,7 +64,7 @@ Landmarks are separate from the scenery, so each can be highlighted now and anim
 
 ## Category points
 
-[pins.js](../../art/atlas/pins.js) paints 15 location points, one per category, and a songket ring for groups. Painted by code for Singgah on 27 and 28 December 2026 by Claude, with no third-party file. Demo edition only, decorative, with empty alt text. [On the map](evidence/phase-04a/points-closeup.webp). Adit approved the size and look of the first 13 on 28 December. [Turtle and colonial facade](evidence/phase-04a/new-points.webp) came after that and await his eye. The mosque roof, rumah gadang, carved stone, facade and songket ring have had no cultural review.
+[pins.js](../../art/atlas/pins.js) paints 15 location points, one per category, and a songket ring for groups. Painted by code for Singgah on 27 and 28 December 2026 by Claude, with no third-party file. Demo edition only, decorative, with empty alt text. [On the map](evidence/phase-04a/points-closeup.webp). Adit approved the size and look of the first 13 on 28 December. He approved the [turtle and colonial facade](evidence/phase-04a/new-points.webp) the same day. The mosque roof, rumah gadang, carved stone, facade and songket ring have had no cultural review.
 
 A point stands for a category, never for the place itself. Some pairs are loose. The turtle also marks Pulau Belibis, a park known for its birds. The facade also marks a bridge and a fort.
 
@@ -86,6 +86,52 @@ A point stands for a category, never for the place itself. Some pairs are loose.
 | `pin-waterfall` | 44×50 (2,090 B), 88×100 (4,278 B), 132×150 (6,374 B) |
 | `pin-wildlife` | 44×50 (2,342 B), 88×100 (4,814 B), 132×150 (7,594 B) |
 | `pin-worship` | 44×50 (2,198 B), 88×100 (4,116 B), 132×150 (6,124 B) |
+
+## Category scenes
+
+[general.js](../../art/atlas/general.js) paints [one scene per category](evidence/phase-04a/category-scenes.webp) for the places without a painting of their own, 68 since Phase 04B. Painted by code for Singgah on 28 December 2026 by Claude, with no third-party file. Demo edition only, decorative, with empty alt text. A visible caption always reads “Ilustrasi umum”. No scene repeats the painting of a landmark. Adit approved all 15 on 28 December. Buildings, carvings, dress, plants and animals have had no cultural or expert review.
+
+The turtle scene also shows whistling ducks, because the category holds a turtle centre and a park known for its ducks.
+
+| Scene | Shows | Card, 420×310 and 840×620 | Story, 480×354 and 960×709 |
+| --- | --- | --- | --- |
+| `scene-building` | Three old trading houses on a street | 18,868 B, 50,554 B | 20,484 B, 58,720 B |
+| `scene-cave` | Limestone cave with a lantern inside | 19,012 B, 53,926 B | 19,932 B, 62,636 B |
+| `scene-coast` | Beach with an umbrella and a boat | 21,520 B, 63,220 B | 21,600 B, 69,944 B |
+| `scene-farm` | Tea rows with a picker | 26,422 B, 74,408 B | 29,076 B, 87,762 B |
+| `scene-forest` | Rafflesia on the forest floor | 20,280 B, 54,620 B | 23,920 B, 70,144 B |
+| `scene-heritage` | Standing stones with fern curls | 17,878 B, 50,790 B | 19,652 B, 62,304 B |
+| `scene-island` | Small island with palms | 24,104 B, 76,812 B | 26,072 B, 89,796 B |
+| `scene-lake` | Jetty and canoe | 17,834 B, 51,776 B | 19,330 B, 60,614 B |
+| `scene-landscape` | Valley between cliffs | 22,722 B, 65,882 B | 24,612 B, 73,774 B |
+| `scene-museum` | Hall with columns and a flag | 15,428 B, 42,870 B | 16,604 B, 52,276 B |
+| `scene-spring` | Stone pool with steam | 21,582 B, 63,170 B | 23,560 B, 75,532 B |
+| `scene-village` | Two rumah gadang by a rice field | 26,894 B, 83,102 B | 29,020 B, 96,430 B |
+| `scene-waterfall` | Fall between dark rocks | 22,942 B, 66,172 B | 23,756 B, 75,484 B |
+| `scene-wildlife` | Sea turtle and whistling ducks | 20,460 B, 60,828 B | 21,126 B, 69,122 B |
+| `scene-worship` | Mosque with stacked roofs | 21,066 B, 62,600 B | 22,720 B, 72,600 B |
+
+## Places with their own scene
+
+[places.js](../../art/atlas/places.js) paints a card and a story scene for [four places that keep their small point on the map](evidence/phase-04b/own-scenes.webp). Painted by code for Singgah on 28 December 2026 by Claude, with no third-party file. Public photographs were looked at for the shape only. None was stored, traced or copied. Demo edition only, decorative, with empty alt text and without the caption “Ilustrasi umum”. Adit has not judged them yet.
+
+| Scene | Card, 420×310 and 840×620 | Story, 480×354 and 960×709 |
+| --- | --- | --- |
+| `masjid-raya-sumatera-barat` | 22,938 B, 61,708 B | 24,302 B, 74,810 B |
+| `jembatan-siti-nurbaya` | 24,070 B, 67,204 B | 26,264 B, 81,600 B |
+| `candi-padang-roco` | 24,460 B, 72,476 B | 26,854 B, 86,066 B |
+| `kelok-sembilan` | 28,210 B, 84,778 B | 32,036 B, 100,220 B |
+
+### Waiting for a cultural review
+
+All four are simplified. Someone who knows the place should answer these questions before any of them is published.
+
+| Place | What the painting keeps | What it simplifies or invents | Ask the reviewer |
+| --- | --- | --- | --- |
+| Masjid Raya Sumatera Barat | A roof edge that sags between tall corners, a patterned brown wall and a separate tower, as in the photograph on [Wikipedia](https://en.wikipedia.org/wiki/Grand_Mosque_of_West_Sumatra) | The wall pattern is plain rows of triangles. The lower floor, steps, tower and garden are free. No calligraphy is painted. | Is the triangle pattern acceptable, or does it misread a motif with a name and meaning? May the calligraphy be left out? Is the clothing of the visitors fitting? |
+| Jembatan Siti Nurbaya | A low yellow girder, a red railing with gilded posts, dark street lamps, boats and the green hill, as in photographs on [Wikimedia Commons](https://commons.wikimedia.org/w/index.php?search=Jembatan+Siti+Nurbaya+Padang&title=Special:MediaSearch&type=image) | Two piers, the lamp heads, the houses and the boat type are free. | Do boats of this kind belong on the Batang Arau? Is the hill in the right place seen from this bank? |
+| Candi Padang Roco | Low brick remains with a moulding under a metal shelter on blue posts, as in photographs on [Wikimedia Commons](https://commons.wikimedia.org/w/index.php?search=Candi+Padang+Roco&title=Special:MediaSearch&type=image) | One structure only, since sources disagree on their number. Its height, the single stair and the roof shape are free. The river stands closer than it may be. | Does it stand for the right structure? Is the stair on a true side? Is it respectful to show visitors this close? |
+| Kelok Sembilan | A looping road on concrete piers between steep green hills, as in photographs on [Wikimedia Commons](https://commons.wikimedia.org/w/index.php?search=Kelok+Sembilan&title=Special:MediaSearch&type=image) | One loop instead of all bends and bridges. The old road below is left out. | Does a single loop still read as Kelok Sembilan? Should the old road appear? |
 
 ## Demo
 

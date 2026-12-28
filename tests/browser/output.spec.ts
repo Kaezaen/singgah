@@ -30,6 +30,32 @@ test('unpublished records never reach public paths, HTML, indexes or client payl
   }
 });
 
+test('every story shows its own painting or the captioned scene of its category', () => {
+  const own = [
+    'danau-maninjau',
+    'istano-basa-pagaruyung',
+    'jam-gadang',
+    'mentawai',
+    'pantai-air-manis',
+    'candi-padang-roco',
+    'jembatan-siti-nurbaya',
+    'kelok-sembilan',
+    'masjid-raya-sumatera-barat',
+  ];
+  const records = files('src/content/destinations/demo').map(
+    (file) => JSON.parse(readFileSync(file, 'utf8')) as Destination,
+  );
+  expect(records).toHaveLength(77);
+  for (const { slug, kind, categoryId } of records) {
+    const folder = kind === 'place' ? 'tempat' : 'kawasan';
+    const html = readFileSync(join('dist-demo/sumatera-barat', folder, slug, 'index.html'), 'utf8');
+    const painted = own.includes(slug);
+    const pictures = [...html.matchAll(/\/([a-z-]+)-story-\d+/g)].map(([, name]) => name);
+    expect(new Set(pictures), slug).toEqual(new Set([painted ? slug : 'scene-' + categoryId]));
+    expect(html.includes('Ilustrasi umum'), slug).toBe(!painted);
+  }
+});
+
 test('demo paintings are emitted by the demo edition only', () => {
   const digest = (file: string) => createHash('sha256').update(readFileSync(file)).digest('hex');
   const paintings = files('src/assets/demo');
@@ -37,7 +63,7 @@ test('demo paintings are emitted by the demo edition only', () => {
   const site = files('dist');
   const shipped = new Set(site.map(digest));
   const text = site.map((file) => file + '\n' + readFileSync(file, 'latin1')).join('\n');
-  expect(paintings).toHaveLength(83);
+  expect(paintings).toHaveLength(159);
   for (const painting of paintings) {
     // Finding each file in the demo build proves the comparison works.
     expect(demo.has(digest(painting)), `${painting} missing from demo`).toBe(true);

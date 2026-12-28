@@ -51,7 +51,11 @@ const back = provincePath(province) + (onMap ? `?pilih=${destination.id}` : '#de
     </a>
     <article class="story">
       <div class="picture">
-        <DestinationArt entryId={destination.id} layout="story" />
+        <DestinationArt
+          entryId={destination.id}
+          categoryId={destination.categoryId}
+          layout="story"
+        />
         <span class="kind">{destination.kind === 'place' ? 'Tempat' : 'Kawasan'}</span>
       </div>
       <div class="prose">

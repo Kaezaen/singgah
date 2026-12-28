@@ -201,6 +201,17 @@ img {
   inset: 0;
   z-index: var(--layer-art);
 }
+.general {
+  position: absolute;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  padding: 0.1rem 0.7rem;
+  border-radius: var(--radius-label);
+  background: var(--paper);
+  color: var(--text);
+  font-size: 0.85rem;
+  z-index: var(--layer-label);
+}
 .kind {
   white-space: nowrap;
   position: absolute;
@@ -453,6 +464,13 @@ img {
     aspect-ratio: 1.354;
     background: var(--mist);
     border-radius: var(--radius-card);
+  }
+  .story .general {
+    position: static;
+    display: block;
+    margin-top: var(--space-1);
+    padding: 0;
+    background: none;
   }
   .story .kind {
     position: static;

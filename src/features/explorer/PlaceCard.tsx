@@ -1,10 +1,14 @@
 import type { Ref } from 'react';
+import type { Picture } from '../../catalog/art';
+import { GENERAL } from '../../components/general';
 import { Region } from '../../components/Region';
 import { Icon } from './Icon';
 import type { Place } from './places';
 
 interface Props {
   place: Place;
+  /** Stands in when the place has no painting of its own. The caption says so. */
+  general?: Picture;
   /** Animates only when the visitor just opened it. */
   entering: boolean;
   expanded: boolean;
@@ -15,21 +19,32 @@ interface Props {
   onSave: () => void;
 }
 
-export function PlaceCard({ place, entering, expanded, saved, closeRef, ...actions }: Props) {
-  const { picture } = place;
+export function PlaceCard({
+  place,
+  general,
+  entering,
+  expanded,
+  saved,
+  closeRef,
+  ...actions
+}: Props) {
+  const picture = place.picture ?? general;
   return (
     <aside className="card" aria-label={place.name} data-entering={entering || undefined}>
       <div className="card-top">
         {picture && (
-          <img
-            key={place.id}
-            src={picture.src}
-            srcSet={picture.srcSet}
-            sizes="(min-width: 700px) 356px, 140px"
-            width={picture.width}
-            height={picture.height}
-            alt=""
-          />
+          <figure>
+            <img
+              key={picture.src}
+              src={picture.src}
+              srcSet={picture.srcSet}
+              sizes="(min-width: 700px) 356px, 140px"
+              width={picture.width}
+              height={picture.height}
+              alt=""
+            />
+            {!place.picture && <figcaption>{GENERAL}</figcaption>}
+          </figure>
         )}
         <div className="card-title">
           <div className="card-meta">

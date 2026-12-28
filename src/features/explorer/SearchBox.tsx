@@ -1,14 +1,20 @@
-import { memo, useState, type MouseEvent } from 'react';
+import { memo, useRef, useState, type MouseEvent } from 'react';
+import type { Filter } from './filters';
 import { Icon } from './Icon';
 import type { Place } from './places';
 
 interface Props {
+  /** Places that pass the filter. */
   places: Place[];
+  filter?: Filter;
+  onClearFilter: () => void;
   /** Opens a place on the map. Leaves the event alone when the link should be followed. */
   onChoose: (place: Place, event: MouseEvent) => void;
 }
 
-export const SearchBox = memo(function SearchBox({ places, onChoose }: Props) {
+export const SearchBox = memo(function SearchBox(props: Props) {
+  const { places, filter, onClearFilter, onChoose } = props;
+  const input = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const word = query.trim().toLocaleLowerCase('id');
@@ -41,6 +47,7 @@ export const SearchBox = memo(function SearchBox({ places, onChoose }: Props) {
         <Icon name="search" />
         <input
           type="search"
+          ref={input}
           name="cari"
           autoComplete="off"
           aria-label="Cari tempat wisata"
@@ -55,7 +62,12 @@ export const SearchBox = memo(function SearchBox({ places, onChoose }: Props) {
       </label>
       {open && (
         <div className="results">
-          {found.length ? (
+          <p role="status">
+            {found.length ? `${found.length} tempat` : 'Tidak ada tempat yang cocok'}
+            {filter && ` di ${filter.name}`}
+            {!found.length && '.'}
+          </p>
+          {found.length > 0 && (
             <ul role="list">
               {found.map((place) => (
                 <li key={place.id}>
@@ -72,8 +84,18 @@ export const SearchBox = memo(function SearchBox({ places, onChoose }: Props) {
                 </li>
               ))}
             </ul>
-          ) : (
-            <p>Tidak ada tempat yang cocok.</p>
+          )}
+          {!found.length && filter && (
+            <button
+              type="button"
+              className="clear-filter"
+              onClick={() => {
+                onClearFilter();
+                input.current?.focus();
+              }}
+            >
+              Hapus filter
+            </button>
           )}
         </div>
       )}

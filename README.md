@@ -64,7 +64,7 @@ The project uses TypeScript 6 to satisfy [Astro Check](https://www.npmjs.com/pac
 
 ```text
 art/                   Source code of the paintings and their WebP export
-  atlas/               Map, landmarks and place scenes
+  atlas/               Map, landmarks, points, place scenes and general scenes
 src/
   assets/cover/        Province cover in three compositions, both editions
   assets/demo/         Map, landmark and place paintings, demo edition only
@@ -88,7 +88,7 @@ docs/singgah/          Product decisions, storyboard, asset plan and evidence
 
 `art/` paints every scene from code with a seeded brush engine, so a scene can be edited and exported again. Scene names, delivery widths and folders are listed in `art/scenes.js`. The [asset manifest](docs/singgah/assets.md#phase-01a-paintings) records sizes and status.
 
-`src/components/DestinationArt.tsx` looks artwork up by entry ID, never by category. An entry without its own artwork gets `neutral.svg`. Only the small points on the map follow the category. A new category needs a painter in `art/atlas/pins.js`, an export with `pnpm art pin-<category>` and a line in `src/catalog/map.demo.ts`. Demo paintings are registered in `src/catalog/art.demo.ts`, and the map with its landmark positions in `src/catalog/map.demo.ts`. Aliases in `astro.config.mjs` resolve both files in demo mode only, so the public build never loads or emits them. Register approved artwork for published entries in `art.public.ts` and `map.public.ts`.
+`src/components/DestinationArt.tsx` looks artwork up by entry ID first. An entry without its own artwork gets the general scene of its category with the caption “Ilustrasi umum”, and never the painting of another place. Without either it gets `neutral.svg`. A new category needs a point in `art/atlas/pins.js`, a scene in `art/atlas/general.js`, an export with `pnpm art pin-<category> scene-<category>-card scene-<category>-story` and a line each in `src/catalog/map.demo.ts` and `art.demo.ts`. A unit test names what is missing. Demo paintings are registered in `src/catalog/art.demo.ts`, and the map with its landmark positions in `src/catalog/map.demo.ts`. Aliases in `astro.config.mjs` resolve both files in demo mode only, so the public build never loads or emits them. Register approved artwork for published entries in `art.public.ts` and `map.public.ts`.
 
 ## Content rules
 

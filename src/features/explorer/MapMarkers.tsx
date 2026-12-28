@@ -38,6 +38,8 @@ interface Props {
   compact: string;
   /** In the order of the list, which is also the Tab order. */
   places: Place[];
+  /** IDs that pass the filter. The others leave the map, except the pictures of landmarks. */
+  shown: ReadonlySet<string>;
   shared: Shared[];
   names: ReadonlyMap<string, Offset>;
   selected: string | null;
@@ -54,7 +56,7 @@ interface Props {
 
 /** Everything that stands on the painting. Dragging moves the world around it and skips this. */
 export const MapMarkers = memo(function MapMarkers(props: Props) {
-  const { map, compact, places, shared, names, selected, close, keep } = props;
+  const { map, compact, places, shown, shared, names, selected, close, keep } = props;
   const { scenes, pins, ring } = map;
   const sharing = new Set(shared.flatMap(({ places }) => places.map(({ id }) => id)));
   const groups = new Map(shared.map((group) => [group.places[0]!.id, group]));
@@ -71,6 +73,7 @@ export const MapMarkers = memo(function MapMarkers(props: Props) {
             className="landmark"
             style={units(landmark)}
             data-selected={id === selected || undefined}
+            data-out={!shown.has(id) || undefined}
           >
             {id === selected && <span className="ring" data-top={ringOnTop || undefined} />}
             <img
@@ -99,7 +102,9 @@ export const MapMarkers = memo(function MapMarkers(props: Props) {
               style={landmark ? units(landmark) : { ...ground(spot), ...named(offset) }}
               data-place={id}
               data-named={offset && true}
+              data-narrow={offset?.narrow || undefined}
               data-shared={sharing.has(id) || undefined}
+              data-out={!shown.has(id) || undefined}
             >
               <a
                 href={href}

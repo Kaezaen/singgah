@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Locator, type Page } from '@playwright/test';
 
 // Groups, names and the list. The camera and the card are covered in explorer.spec.ts.
 test.use({ javaScriptEnabled: true, reducedMotion: 'reduce' });
@@ -13,7 +13,7 @@ const sizes = [
 ] as const;
 const markers = '.places > li:not([data-shared]) > a, .group button';
 const landmarkNames = '.places > li:not(.point) .label';
-const controls = '.views, .controls, .scale-note, .search-field';
+const controls = '.views, .filters, .controls, .scale-note, .search-field';
 
 async function start(page: Page, [width, height]: readonly [number, number], address = home) {
   await page.setViewportSize({ width, height });
@@ -142,6 +142,29 @@ test('Air Terjun Proklamator keeps off Jam Gadang at 1440x900', async ({ page })
   expect(await overlaps(page, '[data-named] .label', landmarkNames)).toEqual([]);
 });
 
+test('a long name stays on the screen from a direct link and after a new size', async ({
+  page,
+}) => {
+  const name = 'Masjid Raya Sumatera Barat';
+  await start(page, [390, 844], home + '?pilih=sumbar-masjid-raya-sumatera-barat');
+  await expect(card(page).getByRole('heading')).toHaveText(name);
+  for (const width of [390, 360, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    // Both readings of the names, before and after the font, must agree.
+    await page.evaluate(() => document.fonts.ready);
+    await expect
+      .poll(async () => {
+        const { x, width: wide } = (await point(page, name).locator('.label').boundingBox())!;
+        return x >= 0 && x + wide <= width;
+      })
+      .toBe(true);
+    await page.waitForTimeout(100);
+    const { x, width: wide } = (await point(page, name).locator('.label').boundingBox())!;
+    expect(x + wide).toBeLessThanOrEqual(width);
+    expect(await overlaps(page, '[data-named] .label', landmarkNames)).toEqual([]);
+  }
+});
+
 test('Kebun Teh Alahan Panjang keeps off Istano Basa Pagaruyung at 390x844', async ({ page }) => {
   await start(page, [390, 844], home + '?pilih=sumbar-kebun-teh-alahan-panjang');
   await expect(card(page).getByRole('heading')).toHaveText('Kebun Teh Alahan Panjang');
@@ -153,7 +176,8 @@ for (const size of [
   [390, 844],
   [1440, 900],
 ] as const) {
-  test(`no name of a picked place covers a landmark name at ${size[0]}`, async ({ page }) => {
+  test(`every picked place stays clear of names and its card at ${size[0]}`, async ({ page }) => {
+    test.slow();
     await start(page, size);
     const names = await page.locator('.point a').allTextContents();
     expect(names).toHaveLength(72);
@@ -166,8 +190,44 @@ for (const size of [
       await expect(card(page).getByRole('heading')).toHaveText(name);
       await expect(point(page, name).locator('.label')).toHaveCSS('opacity', '1');
       expect(await overlaps(page, '[data-named] .label', landmarkNames), name).toEqual([]);
+      const picked = '.point [aria-current], [data-named] .label';
+      expect(await overlaps(page, picked, '.card'), name).toEqual([]);
+      const label = (await point(page, name).locator('.label').boundingBox())!;
+      expect(label.x, name).toBeGreaterThanOrEqual(0);
+      expect(label.x + label.width, name).toBeLessThanOrEqual(size[0]);
       await page.keyboard.press('Escape');
+      await expect(page).toHaveURL(home);
     }
+  });
+
+  test(`a general picture says what it is at ${size[0]}`, async ({ page }) => {
+    /** The caption must be the thing a visitor sees, not something behind the picture. */
+    const onTop = (caption: Locator) =>
+      caption.evaluate((element) => {
+        const { left, right, top, bottom } = element.getBoundingClientRect();
+        return document.elementFromPoint((left + right) / 2, (top + bottom) / 2) === element;
+      });
+    await start(page, size, home + '?pilih=sumbar-kota-tua-padang');
+    const picture = card(page).locator('figure img');
+    await expect(picture).toHaveAttribute('src', /scene-building-card/);
+    await expect
+      .poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
+    expect(await onTop(card(page).getByText('Ilustrasi umum', { exact: true }))).toBe(true);
+    await page.goto(home + 'kawasan/kota-tua-padang/');
+    await expect(page.locator('.story .art')).toHaveAttribute('src', /scene-building-story/);
+    expect(await onTop(page.getByText('Ilustrasi umum', { exact: true }))).toBe(true);
+    // A place with its own painting needs no such note.
+    await start(page, size, home + '?pilih=sumbar-jam-gadang');
+    await expect(picture).toHaveAttribute('src', /jam-gadang-card/);
+    await expect(page.getByText('Ilustrasi umum')).toHaveCount(0);
+    // The same goes for a point with a painting, here and on its story page.
+    await start(page, size, home + '?pilih=sumbar-jembatan-siti-nurbaya');
+    await expect(picture).toHaveAttribute('src', /jembatan-siti-nurbaya-card/);
+    await expect(page.getByText('Ilustrasi umum')).toHaveCount(0);
+    await page.goto(home + 'tempat/jembatan-siti-nurbaya/');
+    await expect(page.locator('.story .art')).toHaveAttribute('src', /siti-nurbaya-story/);
+    await expect(page.getByText('Ilustrasi umum')).toHaveCount(0);
   });
 
   test(`names that appear while zooming keep clear at ${size[0]}`, async ({ page }) => {
@@ -200,6 +260,51 @@ test('Tab follows the list and a group speaks for its first member', async ({ pa
   for (const [i, count] of (await groups.allTextContents()).entries())
     await expect(groups.nth(i)).toHaveAccessibleName(new RegExp(`^${count} tempat, termasuk .+`));
 });
+
+for (const size of [
+  [390, 844],
+  [1440, 900],
+] as const) {
+  test(`points and names keep their size at every zoom at ${size[0]}`, async ({ page }) => {
+    await start(page, size);
+    const read = () =>
+      page.evaluate((markers) => {
+        const box = (element: Element) => {
+          const { width, height } = element.getBoundingClientRect();
+          return [Math.round(width), Math.round(height)].join('×');
+        };
+        const all = (selector: string) => [...document.querySelectorAll(selector)];
+        const small = all(markers).filter((element) => element.closest('.point, .group'));
+        const world = document.querySelector<HTMLElement>('.world')!;
+        return {
+          points: [...new Set(small.map(box))].sort(),
+          names: all('.places > li:not(.point) .label').map(box),
+          // A value that changes here and is passed down restyles every marker at every step.
+          handedDown: [...world.style]
+            .filter((name) => name.startsWith('--'))
+            .map((name) => name + world.style.getPropertyValue(name)),
+          transform: world.style.transform,
+        };
+      }, markers);
+    const { transform, ...first } = await read();
+    const points = size[0] === 390 ? ['44×44', '44×50'] : ['44×50'];
+    expect(first.points).toEqual(points);
+    await page.mouse.move(size[0] / 2, size[1] / 2);
+    let last = transform;
+    for (const turn of [-120, -120, -120, 240]) {
+      await page.mouse.wheel(0, turn);
+      await expect.poll(async () => (await read()).transform).not.toBe(last);
+      const now = await read();
+      last = now.transform;
+      expect(first.points).toEqual(expect.arrayContaining(now.points));
+      expect(now.names).toEqual(first.names);
+      expect(now.handedDown).toEqual(first.handedDown);
+    }
+    // New groups and freed points come with the right size too.
+    await page.getByRole('button', { name: 'Perbesar' }).click();
+    expect(first.points).toEqual(expect.arrayContaining((await read()).points));
+  });
+}
 
 test('groups wait until a drag or a wheel zoom is over', async ({ page }) => {
   await start(page, [390, 844]);

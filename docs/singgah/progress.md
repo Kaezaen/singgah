@@ -8,9 +8,10 @@ Use the [acceptance criteria](product.md#phase-gates) to judge each phase. **PAS
 | 01 · Foundation | PASS | [Setup and commands](../../README.md), [validation](../../src/catalog/validate.ts), [unit tests](../../tests/unit/catalog.test.ts) and [browser journeys](../../tests/browser/navigation.spec.ts). See Phase 01 evidence below. |
 | 01A · Illustration and colour | Closed | Adit found the first result short of the concept. The atlas style that followed was approved on 27 December and replaced its destination paintings. |
 | 02 · Map | PARTIAL | Every automated check passed. A physical phone, other browser engines and a cultural review are open. See Phase 02 evidence below. |
-| 04A · Points | PARTIAL | Steps 1 to 5 and 7 done: points, groups, names, grouped list. Step 6, the card pictures, waits for Adit's eye on two new points. See Phase 04A evidence below. |
+| 04A · Points | PASS, one exception | All seven steps are built, every automated check passes and Adit approved the points and the 15 scenes. He accepted that 21 hovered names cover part of a neighbouring point at 1440 px. See [the closing note](#phase-04a-closed) below. |
+| 04B · Filters | PARTIAL | All five steps are built. Open: Adit's eye on the four new scenes. See Phase 04B evidence below. |
 | 03 · Response | Not started | Interaction captures, [idle traces](storyboard.md#idle-test), reduced-motion checks and a blank five-person study sheet. |
-| 04 · Visit | Started early | Shared search and list results, saves and groups exist. Category filters, sharing and reviewed entrances remain. |
+| 04 · Visit | Started early | Shared search and list results, saves, groups and category filters exist. Sharing and reviewed entrances remain. |
 | 05 · Beta | Research started | [Seventy-two places](research/sumatera-barat-places.md) from search excerpts, demo only. None is verified. |
 | 06 · Readiness | Not started | Separate demo/public reports, transfer measurements and release recommendation. |
 
@@ -162,7 +163,7 @@ Adit approved the size and look of the points and miniatures on 28 December 2026
 | `pnpm test:browser` | 61 Playwright checks passed. Every marker in the first view opened its card or split at 360, 390, 768, 1024 and 1440 px, by touch or pointer and by keyboard. |
 | Both reported name overlaps | With the rule switched off, the new tests failed on exactly these two pairs. With it on, they pass. All 72 points were also picked at 390 and 1440 px without covering a landmark name. |
 | Drag on a 4x slowed CPU, 390 px at 3x and 1440 px | No long task. The 95th percentile frame took 16.8 ms. |
-| Wheel zoom on the same slowed CPU | Not fully smooth. Two tasks of 50 and 56 ms at 390 px, nine of 55 to 73 ms at 1440 px. |
+| Wheel zoom on the same slowed CPU | Not fully smooth. Nine tasks of 55 to 73 ms at 1440 px. The two tasks first noted at 390 px were a lucky run. See step 6 for the repeat. |
 
 **Expected counts changed with the scope.** Paintings went from 77 to 83. Tab now follows the regions, so its test expects Kota Bukittinggi first. The navigation test waits for lazy pictures, which the load event does not cover. Browser tests run fully in parallel.
 
@@ -172,12 +173,122 @@ Adit approved the size and look of the points and miniatures on 28 December 2026
 
 **Known gaps.**
 
-- Cards and story pages of the 72 places have no picture until step 6.
 - At 1440 px the name of 21 points covers part of a neighbouring point while it is hovered. The brief asks for none. The neighbour still takes the press.
 - Kepulauan Mentawai has the region “Samudra Hindia” and four other places have “Kabupaten Kepulauan Mentawai”, so the list shows them apart. The records were left as they are.
 - “Hutan dan satwa” now overlaps with “Satwa”. Category names are not shown yet. Settle it before the filters of Phase 04B.
-- Five points in the far south of the phone map can rise only 190 px above the bottom, so a taller card with a picture could cover them.
 - No physical phone, other browser engine or cultural review.
+
+## Phase 04A evidence, step 6
+
+Adit approved both new points on 28 December 2026 and asked for step 6 only.
+
+- **Scenes.** Fifteen [general scenes](evidence/phase-04a/category-scenes.webp), one per category, in the style of the landmark cards. The 83 earlier files kept their hashes.
+- **Where they show.** The cards and story pages of the 72 places without a painting, always with the caption “Ilustrasi umum”. The five landmarks keep their own paintings without it. List rows keep the small category point.
+- **Cards on a phone.** With a picture the cards measure 211 to 299 px. A fixed height then hid five southern points by up to 71 px. The map now uses the measured height. Five points moved up on the phone map: Saribu Rumah Gadang, Geyser Sapan Maluluang, Kawasan Mandeh, Pantai Carocok Painan and Bukit Langkisau.
+
+| Check | Observed result |
+| --- | --- |
+| `pnpm format:check`, `pnpm lint`, `pnpm typecheck` | Passed with zero errors, warnings or hints. |
+| `pnpm test` | 236 Vitest checks passed. New ones cover a scene and a point for every category, the fallback without a scene, and the shortest and tallest phone card. |
+| `pnpm build:demo`, `pnpm build` | 79 demo pages and two public pages. No demo record, painting or name in public output. |
+| `pnpm test:browser` | 64 Playwright checks passed. |
+| All 77 cards at 360, 390, 768, 1024 and 1440 px | Every card has a picture. No point or name lies under a card. |
+| All 77 story pages | Five show their own painting, 72 the captioned scene of their category. No sideways scroll at 360, 390 and 768 px. |
+| `pnpm art` for all 30 exports, twice | Byte for byte identical. |
+| Drag at 390 px on a 4x slowed CPU | The 95th percentile frame took 16.8 ms. Some runs show one task of 60 to 88 ms when the drag ends. |
+| Wheel zoom at 390 px on the same CPU | Five to 23 tasks of 50 to 121 ms for 24 steps. A build of the committed version gave 12 and 24, so step 6 did not slow it. |
+
+**Expected counts changed with the scope.** Paintings went from 83 to 143. The navigation test now waits for the page to load before it measures the width, because the address changes before the styles arrive.
+
+**Transfer.** Cold load with uncompressed text: 1,303,453 B on a 390 px phone at 3x, 975,336 B at 2x, 890,199 B on a 1440 px desktop at 1x and 1,564,271 B at 2x. The phone target holds. No scene loads with the map. Opening a card adds one of 15 to 27 KB, or 43 to 83 KB on a sharp desktop screen.
+
+**Captures from emulated Chromium.** Card at [390](evidence/phase-04a/general-card-390.webp) and [1440](evidence/phase-04a/general-card-1440.webp), [a southern place on a phone](evidence/phase-04a/general-card-south-390.webp), story at [390](evidence/phase-04a/general-story-390.webp) and [1440](evidence/phase-04a/general-story-1440.webp).
+
+**Known gaps.** The gaps listed under steps 4, 5 and 7 remain. Wheel zoom was fixed afterwards, see below. On a phone held sideways, at 844×390, the names of Danau Kembar and Kebun Teh Alahan Panjang slide partly under the card.
+
+## Phase 04A evidence, smoother zoom
+
+Adit approved the 15 scenes on 28 December 2026 and asked for the zoom to be fixed.
+
+**Cause.** The map handed its zoom down as a custom property, so the browser restyled every element on it at each step. **Fix.** Each point, group and landmark name now gets its own scale. The rest of the map is left alone.
+
+Measured on a 4x slowed CPU, before and after in turn, two rounds of 48 steps each. A long task takes over 50 ms.
+
+| Gesture | Before | After |
+| --- | --- | --- |
+| Pinch at 390 px, 3x | 27 long tasks in 96 steps, worst 67 ms. 95th percentile frame 50 ms. | None. 17 ms. |
+| Wheel at 1440 px | 6 long tasks in 96 steps, worst 59 ms. 95th percentile frame 33 ms. | None. 17 ms. |
+| Zoom button at 390 px | 7 long tasks in 8 presses, worst 72 ms. | 3, worst 60 ms. |
+| Zoom button at 1440 px | 6 long tasks in 8 presses, worst 86 ms. | 1, 53 ms. |
+
+| Check | Observed result |
+| --- | --- |
+| Same look | 22 captures of both builds at 390, 768 and 1440 px, with and without scripts. 21 match. One differs only in the smoothing of the group numbers. |
+| `pnpm format:check`, `pnpm lint`, `pnpm typecheck` | Passed with zero errors, warnings or hints. |
+| `pnpm test`, `pnpm build:demo`, `pnpm build` | 236 Vitest checks passed. Both editions built. |
+| `pnpm test:browser` | 66 Playwright checks passed. Two new ones hold every point and name to its size while zooming and fail if a changing value is handed down again. |
+
+## Phase 04A closed
+
+Adit closed the phase on 28 December 2026 as PASS with one exception to the [brief](prompts/phase-04a.md).
+
+**Accepted exception.** The brief says that names never cover another marker. At 1440×900 the name of 21 of the 72 points covers part of a neighbouring point while a visitor hovers or focuses it. The neighbour still takes the press, and no name covers a landmark name or a control. Moving these names further away would make them look like the name of another point.
+
+**Not part of this phase and still open.** A physical phone, other browser engines and a cultural review of the paintings. On a phone held sideways, at 844×390, two names slide partly under the card. Kepulauan Mentawai stands apart from four other Mentawai places in the list. “Hutan dan satwa” overlaps with “Satwa” and needs a decision before the filters of Phase 04B.
+
+## Phase 04B evidence, steps 1 to 4
+
+The [brief](prompts/phase-04b.md) asks Adit to see the filter bar before the four paintings of step 5, so work stopped there.
+
+- **Filters.** Semua 77, Pantai dan pulau 16, Danau dan air terjun 14, Alam 22, Budaya dan sejarah 25. Together the four hold every place once.
+- **Shape.** One row from 1330 px. Below that one button shows the current filter and its count and opens the same choices.
+- **Address.** `?kategori=pantai`, `air`, `alam` or `budaya`, also beside `?pilih=`. Back and Forward step through filters. An unknown filter counts as none.
+- **Landmarks outside the filter.** Their pictures stay at 45% with less colour, without a name, a link or a Tab stop.
+- **Search.** Without a match inside a filter it offers “Hapus filter” and keeps the words.
+- **Data.** “Hutan dan satwa” is now “Hutan”. Kepulauan Mentawai belongs to “Kabupaten Kepulauan Mentawai” and stands with its four neighbours in the list. Its story and sources are unchanged.
+- **Positions.** Eight points moved a little, so that no name or control covers a marker with any filter: two on the wide map and six on the phone map.
+
+| Check | Observed result |
+| --- | --- |
+| `pnpm format:check`, `pnpm lint`, `pnpm typecheck` | Passed with zero errors, warnings or hints. |
+| `pnpm test` | 240 Vitest checks passed. New ones cover the category split, the counts and the address format. |
+| `pnpm build:demo`, `pnpm build` | Both editions built. No demo record, painting or name in public output. |
+| `pnpm test:browser` | 91 Playwright checks passed. |
+| Two tests that failed now and then | The keyboard test without scripts pressed Tab while the page was still loading, and Chromium repeats the jump of the skip link when loading ends. It now waits for the page. Under heavy load it failed in 35 runs before that and in none of 96 after. The test that opens all 72 points ran past its 30 seconds on a busy computer and now has the longer limit of the similar tests. |
+| Each filter at 360, 390, 768, 1024 and 1440 px | By touch or pointer it gave the same count on the map, in the list, in the search and in the spoken status. By keyboard every state had the right name, pressed state and focus. The camera did not move. |
+| Text at 200% on 360 px | All filters fit. The first version cut them off, which this check found. |
+
+**Captures from emulated Chromium.** Bar at [390](evidence/phase-04b/filter-390.webp) and [1440](evidence/phase-04b/filter-1440.webp), [Alam](evidence/phase-04b/filter-1440-alam.webp), [with a card](evidence/phase-04b/filter-1440-card.webp), [list](evidence/phase-04b/filter-390-list.webp), [no match](evidence/phase-04b/filter-390-no-match.webp), [doubled text](evidence/phase-04b/filter-360-doubled-text.webp).
+
+**Known gaps.** Roles, names, states and announcements were checked in the browser, not by ear with a real screen reader. At 1440 px the bar leaves less room above the northern points, so 23 hovered names now cover part of a neighbour instead of 21. At 1024 px the zoom buttons cover part of Candi Padang Roco while its card is open, as before this phase. The browser tests now take about two minutes, and close to three when the computer is busy.
+
+## Phase 04B evidence, step 5
+
+Adit accepted the filter bar on 28 December 2026 and asked to continue.
+
+- **Scenes.** Masjid Raya Sumatera Barat, Jembatan Siti Nurbaya, Candi Padang Roco and Kelok Sembilan have [their own card and story scenes](evidence/phase-04b/own-scenes.webp). They keep their category point on the map. In the list they show the painting.
+- **Caption.** These four no longer say “Ilustrasi umum”. The other 68 places still do.
+- **Review.** What is simplified or invented, and what to ask, is listed in the [asset manifest](assets.md#waiting-for-a-cultural-review).
+- **Names cut off on a phone.** A capture showed the name of Masjid Raya Sumatera Barat running off the screen. A check of all 77 places then found four such names at 360 px, up to 60 px outside, and two at 390 px. They had been there since the names of Phase 04A, whose checks missed them. Long names may now break into two lines. A second capture then showed one still cut off from a direct link, because the size of a name in two lines was read as its usual size. That is fixed too, and all 77 places were opened from their own address at 360, 390 and 1440 px without a fault. The browser tests hold names inside the screen from the list, from a direct link and after a new size.
+- **Shared tools.** The helpers of the general scenes moved to [scenery.js](../../art/atlas/scenery.js). A new export left all 143 earlier files byte for byte the same.
+
+| Check | Observed result |
+| --- | --- |
+| `pnpm format:check`, `pnpm lint`, `pnpm typecheck` | Passed with zero errors, warnings or hints. |
+| `pnpm test` | 241 Vitest checks passed. |
+| `pnpm build:demo`, `pnpm build` | Both editions built. No demo record, painting or name in public output. |
+| `pnpm test:browser` | 92 Playwright checks passed. |
+| All 77 cards at 360, 390, 768, 1024 and 1440 px | Every card has a picture, nine of them their own. No point or name lies under a card and no name leaves the screen. |
+
+**Expected counts changed with the scope.** Paintings went from 143 to 159, and nine stories show their own painting instead of five.
+
+**Transfer.** Cold load of the map with uncompressed text: 1,311,340 B on a 390 px phone at 3x and 898,086 B on a 1440 px desktop at 1x, measured before the last name fix. The phone target holds. The new scenes load only with their card or story.
+
+**Captures from emulated Chromium.** [Four scenes](evidence/phase-04b/own-scenes.webp), card at [390](evidence/phase-04b/own-card-390.webp) and [1440](evidence/phase-04b/own-card-1440.webp), [story](evidence/phase-04b/own-story-1440.webp).
+
+**Known gaps.** On a phone held sideways, at 844×390, three names slide partly under the card. It was two before the filter bar took room at the top. That size is not in the brief.
+
+**Repository rules.** `.claude/settings.json` turns the attribution lines off, and `CLAUDE.md` forbids them.
 
 ## Open work
 
@@ -185,4 +296,4 @@ Adit approved the size and look of the points and miniatures on 28 December 2026
 - Which entrances and area members can an editor substantiate? Hold directions and unsupported claims until reviewed. Confirm beta coverage from evidence. Domain and trademark availability remain unchecked.
 - Validate proposed framing, anchors and drag threshold on small screens. Collect actual task observations after Phase 03 before expanding the art.
 
-**Next task.** Adit judges the turtle and the facade. Then step 6 of [Phase 04A](prompts/phase-04a.md): one wide scene per category for cards and story pages, captioned “Ilustrasi umum”. Phase 04B adds category filters. Phase 03 follows, so responses are designed once for the full set. Meanwhile, let two or three people try the map on their own phones.
+**Next task.** Adit judges the four new scenes, which settles [Phase 04B](prompts/phase-04b.md). Phase 03 follows, so responses are designed once for the full set. Meanwhile, let two or three people try the map on their own phones.

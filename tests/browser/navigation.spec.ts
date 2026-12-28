@@ -13,6 +13,8 @@ const entries = [
 const total = 77;
 
 async function inspect(page: Page, name: string, scripts = 0) {
+  // The address changes before the styles of the next page have arrived.
+  await page.waitForLoadState();
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   // Without scripts, browsers fetch lazy pictures too, but the load event does not wait for them.
@@ -72,6 +74,8 @@ for (const [width, height] of [
 test('root, skip link and keyboard navigation work without JavaScript', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveURL(home);
+  // Chromium repeats the jump of the skip link when loading ends, and that drops the focus.
+  await page.waitForLoadState();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Lewati ke konten' })).toBeFocused();
   await page.keyboard.press('Enter');

@@ -18,6 +18,7 @@ Act as engineer, designer, reviewer, tester and mentor. Adit is the product owne
 1. Run `git status --short --branch` and `git log --oneline -5`.
 2. Read the phase log and the prompt for the requested phase in `docs/singgah/prompts/`.
 3. Keep uncommitted and untracked work. Commits, pushes, deployments, spending, deletions and account changes each need Adit's yes.
+4. Never add Co-Authored-By or 'Generated with' lines to commits or pull requests.
 
 ## Commands
 

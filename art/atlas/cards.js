@@ -20,8 +20,8 @@ import {
 const { ramp, mix, rnd, smooth, curve, noise, fbm } = E;
 
 /** `framed` rounds the scene and lets one element break out. Otherwise the scene fills the canvas. */
-const T0 = 46;
-function card(seed, scene, over) {
+export const T0 = 46;
+export function card(seed, scene, over) {
   return (framed) => {
     const W = 420,
       H = 310,
