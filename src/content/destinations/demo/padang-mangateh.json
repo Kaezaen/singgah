@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-padang-mangateh",
+  "slug": "padang-mangateh",
+  "name": "Padang Mangateh",
+  "kind": "area",
+  "region": "Kabupaten Lima Puluh Kota",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 60,
+  "categoryId": "landscape",
+  "summary": "Padang rumput seluas 299 hektare.",
+  "story": "Rumputnya terhampar luas dan sapi merumput di atasnya. Pastikan pengunjung boleh masuk sebelum kamu datang.",
+  "sources": [
+    {
+      "publisher": "Orami",
+      "url": "https://www.orami.co.id/magazine/tempat-wisata-di-payakumbuh",
+      "supports": "Luas dan letak"
+    },
+    {
+      "publisher": "OYO",
+      "url": "https://www.oyorooms.com/travel-guide/id/wisata-payakumbuh/",
+      "supports": "Sapi di padang rumput"
+    }
+  ],
+  "media": []
+}

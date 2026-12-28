@@ -3,7 +3,8 @@ import type { Picture } from './art';
 // Imported by the demo registries only, so the public build never loads or emits these files.
 const files = import.meta.glob<string>('../assets/demo/*.webp', {
   eager: true,
-  query: '?url',
+  // Points are small enough for Vite to inline, which would repeat each one 72 times over.
+  query: '?url&no-inline',
   import: 'default',
 });
 

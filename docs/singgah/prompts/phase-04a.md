@@ -1,47 +1,51 @@
-# Claude Code prompt · Phase 04A, less familiar places
+# Claude Code prompt · Phase 04A, a map full of places
 
 Paste everything below the line into Claude Code, opened in `D:\Project\Singgah`.
 
 ---
 
-Work on **Phase 04A** of Singgah only. Read `CLAUDE.md`, `docs/singgah/progress.md`, `docs/singgah/research/sumatera-barat-places.md` and `docs/singgah/assets.md` first. Inspect `git status` and the last commits. Report anything that differs from this brief before you edit.
+Work on **Phase 04A** of Singgah only. Read `CLAUDE.md`, `docs/singgah/progress.md`, `docs/singgah/research/sumatera-barat-places.md`, `docs/singgah/research/point-placement.json` and `docs/singgah/assets.md` first. Look at the four concept images in `docs/singgah/evidence/phase-04a-concept/`. Inspect `git status` and the last commits. Report anything that differs from this brief before you edit.
 
 ## Outcome
 
-Adit approved the illustrated map but finds the five places too familiar. A visitor opening the demo should spot places they have not heard of and open a card for each one.
+Adit wants the map to hold both famous and little-known places. With this many, a large miniature for each would bury the map. The five existing landmarks become smaller anchors. Every other place is a small painted **point** in the same art style. Picking a point opens the same card as picking a landmark.
+
+The concept images were made by overlaying the real points on the running demo. They show the intended look and density. They are not a specification of pixels.
 
 ## Scope
 
-Add six researched drafts to the **demo** edition, keeping the five existing landmarks.
+1. **Data.** Move the 72 drafts into `src/content/destinations/demo/` with `status: "demo"`. Keep copy, sources and order. Do not add hours, fees, coordinates or photographs.
+2. **Landmarks.** Scale the five miniatures to about 62% of their present size around their ground points, including hit and ring boxes. Hit boxes stay at least 44×44 CSS px.
+3. **Points.** `art/atlas/pins.js` already paints 13 category points and a songket ring for groups. Register them in `art/scenes.js`, export them at 1x, 2x and 3x for a 44 px marker and resolve them by category. Repaint any that Adit rejects. Add a point type to `src/catalog/map.ts` beside `Landmark`, with one ground point per scene. Start from `point-placement.json` and adjust by eye. Coast points stay on the coast, island points in the sea and land points on land.
+4. **Groups.** When two markers would sit closer than one tap target, merge the closest pair and repeat. Show the count as HTML text inside the ring. Picking a group zooms until it splits. If it cannot split at the closest zoom, open the list filtered to its members. Write this as one pure function of positions, zoom and marker size, with unit tests for order independence, exact boundaries and the five viewport sizes. Recompute after zoom or resize, never during a drag.
+5. **Names.** At rest only the five landmarks show names. A point shows its name on hover, on keyboard focus, when selected and when zoomed in with free space. Names never cover another marker, name or control.
+6. **Card pictures.** Paint one wide scene per category for cards and story pages of places without their own painting. Caption it “Ilustrasi umum” so nobody takes it for the real place. Keep looking up specific art by entry ID first. This extends the rule in `DestinationArt.tsx`. Never show a specific landmark for another place.
+7. **List and search.** All 77 entries appear in **Daftar** and search. Group the list by region. Keep the list usable without JavaScript. Without JavaScript, points may be hidden below 700 px as long as the list is reachable.
 
-| Place | ID | Silhouette | Rough position, north up |
-| --- | --- | --- | --- |
-| Menhir Maek | `sumbar-menhir-maek` | Cluster of leaning standing stones, one with a fern-shoot carving | North-east |
-| Danau Tarusan Kamang | `sumbar-danau-tarusan-kamang` | Shallow lake, half water and half meadow | North, just north of Jam Gadang |
-| Air Terjun Nyarai | `sumbar-air-terjun-nyarai` | Low waterfall into a rock pool in forest | West, inland from the coast, south of Danau Maninjau |
-| Lubang Mbah Soero | `sumbar-lubang-mbah-soero` | Arched mine entrance in a hillside | East of centre |
-| Danau Kembar Alahan Panjang | `sumbar-danau-kembar-alahan-panjang` | Two lakes with tea rows between them | South of centre |
-| Candi Padang Roco | `sumbar-candi-padang-roco` | Low square brick temple base near a wide river | South-east |
+## Art direction
 
-1. Move each JSON file into `src/content/destinations/demo/` and set `status` to `demo`. Continue `order` after 5. Keep the copy and sources. Do not add hours, fees, coordinates or photographs.
-2. Paint a `mark`, `card` and `story` scene for each in `art/atlas/` with the existing brush kit, light direction and palette. Register them in `art/scenes.js`, `src/catalog/art.demo.ts` and `src/catalog/map.demo.ts`. Give each a ground point in both the wide and the tall scene.
-3. Repaint scenery where a landmark needs ground. Keep the shape of the coast and the positions of the five existing landmarks unless a collision forces a change. Explain any move.
-4. Eleven labels will not fit on a phone. Show a label only where it has room and prefer the less familiar places. Every landmark stays pickable, keeps its accessible name and appears in **Daftar**. Labels return as the visitor zooms in. Decide this in one pure, tested function.
+Adit named [EduSolo](https://edusolo.vercel.app/) as a reference for feeling. Take from it: one bold object per picture, clear silhouettes, strong contrast and a cheerful tone. Do not copy its drawings, layout, blue and yellow palette or characters. Singgah stays a painted map.
 
 ## Out of scope
 
-Landmark responses (Phase 03), category filters, clusters, directions, publishing, new dependencies and the public cover. Leave the other 14 drafts alone.
+Landmark responses (Phase 03), category filter buttons (Phase 04B), directions, publishing, new dependencies, individual paintings for the 72 places and the public cover.
 
 ## Acceptance
 
-- Eleven landmarks open the right card by tap, click and keyboard at 360×800, 390×844, 768×1024, 1024×768 and 1440×900.
-- No visible label overlaps another label or a control in the first view at those sizes. Extend the existing hit test in `tests/browser/explorer.spec.ts`.
-- Each landmark is recognisable at the size it has on a 390 px phone. Look at the captures yourself and repaint what fails.
-- The map stays still until the visitor acts. The two idle windows still pass.
-- Cold transfer of the demo map on a 390 px phone at 3x stays under 1.5 MB. It was 1,137,950 B before this phase.
-- The public build contains no demo or draft record, painting or name.
-- `pnpm check` passes. Update test counts that name five places or 35 paintings because the scope changed, never to hide a failure.
+- At 360×800, 390×844, 768×1024, 1024×768 and 1440×900, every marker in the first view opens the right card or splits its group by tap, click and keyboard.
+- No marker or name covers a landmark name or a control in the first view. Extend the hit test in `tests/browser/explorer.spec.ts`.
+- At 1440×900 all 77 places are visible without groups, or the report explains why not.
+- A group has an accessible name such as “3 tempat, termasuk Pantai Gandoriah”. Tab order follows the list order, and focus survives a split.
+- Dragging and zooming stay smooth with 77 entries. Record a performance trace of one drag on a 4x slowed CPU and report long tasks.
+- The map stays still until the visitor acts. Both idle windows pass. Reduced motion applies zooms at once.
+- Cold transfer of the demo map on a 390 px phone at 3x stays under 1.5 MB. It was 1,137,950 B in Phase 02.
+- The public build contains no demo record, painting or name.
+- `pnpm check` passes. Update counts that name five places, 35 paintings or draft files because the scope changed, never to hide a failure.
+
+## Work order
+
+Show Adit steps 2 and 3 as captures at 1440 and 390 px before starting step 4. His eye decides the size and look of the points.
 
 ## Evidence and handoff
 
-Save captures in `docs/singgah/evidence/phase-04a/`. Update `progress.md`, `assets.md`, `README.md` and the research note. Show Adit the 1440 and 390 px landing captures before calling the art finished. Report in Indonesian with PASS, PARTIAL or BLOCKED. Do not commit until Adit agrees.
+Save captures in `docs/singgah/evidence/phase-04a/`. Update `progress.md`, `assets.md`, `architecture.md`, `README.md` and the research note. Report in Indonesian with PASS, PARTIAL or BLOCKED. Do not commit until Adit agrees.

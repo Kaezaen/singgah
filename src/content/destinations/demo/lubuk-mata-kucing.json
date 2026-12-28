@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-lubuk-mata-kucing",
+  "slug": "lubuk-mata-kucing",
+  "name": "Lubuk Mata Kucing",
+  "kind": "place",
+  "region": "Kota Padang Panjang",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 48,
+  "categoryId": "spring",
+  "summary": "Tempat mandi alami di kota yang sejuk.",
+  "story": "Pemandian ini termasuk yang disarankan pemerintah kota untuk dikunjungi. Alamnya masih asri dan mudah digabung dengan PDIKM dalam satu hari.",
+  "sources": [
+    {
+      "publisher": "ANTARA Sumbar",
+      "url": "https://sumbar.antaranews.com/berita/313887/twitter.com",
+      "supports": "Rekomendasi pemerintah kota"
+    },
+    {
+      "publisher": "Liputan6",
+      "url": "https://www.liputan6.com/regional/read/5541599/berkunjung-ke-padang-panjang-jangan-lupa-mampir-ke-destinasi-wisata-berikut",
+      "supports": "Suasana alam"
+    }
+  ],
+  "media": []
+}

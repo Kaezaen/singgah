@@ -35,6 +35,8 @@ Browser tests need ports 4331 and 4332 free and `pnpm exec playwright install ch
 
 - The illustrated map is the landing page. Cards open only after a visitor picks a place.
 - Original cartoon-like painting made by the code in `art/`. The reference PNG never ships and is never sliced.
+- Five smaller miniatures anchor the map. Every other place is a small painted point, and crowded points merge into a counted group.
+- [EduSolo](https://edusolo.vercel.app/) is Adit's reference for feeling: bold, clear, cheerful. Never copy its drawings, layout or palette.
 - Nothing moves until the visitor acts. Reduced motion shows the final state at once.
 - Every landmark, list row and search result is a real link that works without JavaScript.
 - Painted positions are never coordinates. Directions lead only to a reviewed entrance, never to the middle of a lake or island.

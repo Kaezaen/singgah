@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-green-talao-park",
+  "slug": "green-talao-park",
+  "name": "Green Talao Park",
+  "kind": "area",
+  "region": "Kabupaten Padang Pariaman",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 83,
+  "categoryId": "forest",
+  "summary": "Belajar tentang mangrove di pesisir Ulakan.",
+  "story": "Warga mengelola kawasan muara dan bakau ini sebagai ekowisata. Lanjutkan ke Makam Syekh Burhanuddin yang masih satu kawasan desa wisata.",
+  "sources": [
+    {
+      "publisher": "Industry.co.id",
+      "url": "https://www.industry.co.id/read/109510/potensial-dikembangkan-intip-keanekaragaman-desa-wisata-gtp-ulakan-sumbar",
+      "supports": "Muara mangrove, ekowisata, dan wisata religi"
+    }
+  ],
+  "media": []
+}

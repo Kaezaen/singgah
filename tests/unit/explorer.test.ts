@@ -12,17 +12,31 @@ const entries = readdirSync(folder).map((file) => ({
   ...destinationSchema.parse(JSON.parse(readFileSync(folder + file, 'utf8'))),
   category: '',
 }));
-const { landmarks } = maps.sumbar!;
+const map = maps.sumbar!;
 
 describe('explorer places', () => {
   const places = explorerPlaces(
     { province: provinceSchema.parse(provinceData), destinations: entries },
-    landmarks,
+    map,
   );
 
-  it('stands every demo entry on the map and leaves no orphan landmark', () => {
-    expect(entries.map(({ id }) => id).sort()).toEqual(Object.keys(landmarks).sort());
-    expect(places.every(({ landmark, picture }) => landmark && picture)).toBe(true);
+  it('puts every demo entry on the map once, as a miniature or as a point', () => {
+    const { landmarks, points, pins } = map;
+    const ids = [...Object.keys(landmarks), ...Object.keys(points)];
+    expect(ids.sort()).toEqual(entries.map(({ id }) => id).sort());
+    for (const { id, landmark, point, picture, categoryId } of places) {
+      expect(Boolean(landmark), id).toBe(!point);
+      expect(landmark ? picture : pins[categoryId], id).toBeDefined();
+    }
+  });
+
+  it('keeps each region together, in the order of its first place', () => {
+    const regions = places.map(({ region }) => region);
+    const turns = regions.filter((region, i) => region !== regions[i - 1]);
+    expect(turns).toHaveLength(new Set(regions).size);
+    const [first] = [...entries].sort((a, b) => a.order - b.order);
+    expect(places.map(({ id }) => id)).toHaveLength(entries.length);
+    expect(regions).toContain(first!.region);
   });
 
   it('never implies opening hours, fees or directions without evidence', () => {
@@ -32,7 +46,7 @@ describe('explorer places', () => {
         'Belum diverifikasi',
       ]);
       expect(facts[2]!.value).toMatch(kind === 'Tempat' ? /Menunggu/ : /Pilih tempat/);
-      expect(href).toMatch(/^\/sumatera-barat\/(tempat|kawasan)\/[a-z-]+\/$/);
+      expect(href).toMatch(/^\/sumatera-barat\/(tempat|kawasan)\/[a-z0-9-]+\/$/);
     }
   });
 
@@ -43,7 +57,7 @@ describe('explorer places', () => {
         province: provinceSchema.parse(provinceData),
         destinations: [{ ...entry!, practical: { hours: OVERDUE } }],
       },
-      landmarks,
+      map,
     );
     expect(stale!.facts[0]!.value).toBe('Tanyakan ke pengelola');
   });

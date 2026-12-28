@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-makam-syekh-burhanuddin",
+  "slug": "makam-syekh-burhanuddin",
+  "name": "Makam Syekh Burhanuddin",
+  "kind": "place",
+  "region": "Kabupaten Padang Pariaman",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 82,
+  "categoryId": "worship",
+  "summary": "Tujuan ziarah di Ulakan.",
+  "story": "Peziarah berdatangan terutama saat Basapa, peringatan wafatnya Syekh Burhanuddin. Berpakaianlah sopan dan beri ruang bagi yang sedang berdoa.",
+  "sources": [
+    {
+      "publisher": "Indonesia Travel",
+      "url": "https://www.indonesia.travel/gb/en/muslim-friendly-travel/attraction/makam-syekh-burhanuddin-ulakan",
+      "supports": "Tempat ziarah dan Basapa"
+    }
+  ],
+  "media": []
+}

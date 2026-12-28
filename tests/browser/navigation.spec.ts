@@ -9,13 +9,18 @@ const entries = [
   ['Istano Basa Pagaruyung', 'tempat/istano-basa-pagaruyung/'],
   ['Kepulauan Mentawai', 'kawasan/mentawai/'],
 ] as const;
+/** Five miniatures and 72 points. */
+const total = 77;
 
 async function inspect(page: Page, name: string, scripts = 0) {
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  expect(
-    await page.evaluate(() => Array.from(document.images).every((img) => img.naturalWidth > 0)),
-  ).toBe(true);
+  // Without scripts, browsers fetch lazy pictures too, but the load event does not wait for them.
+  await expect
+    .poll(() =>
+      page.evaluate(() => Array.from(document.images).every((img) => img.naturalWidth > 0)),
+    )
+    .toBe(true);
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
   await expect(page.locator('html')).toHaveAttribute('lang', 'id');
   await expect(page.locator('astro-island')).toHaveCount(scripts);
@@ -33,7 +38,7 @@ for (const [width, height] of [
     await page.setViewportSize({ width, height });
     await page.goto(home);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sumatera Barat');
-    await expect(page.locator('.places a')).toHaveCount(entries.length);
+    await expect(page.locator('.places a')).toHaveCount(total);
     await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
     await expect(page.getByText('Demo', { exact: true })).toBeVisible();
     await expect(page.getByText('Peta ilustrasi · Tidak berskala')).toBeVisible();
@@ -46,14 +51,17 @@ for (const [width, height] of [
         home + path,
       );
       await page.getByRole('link', { name: 'Daftar', exact: true }).click();
-      await page.locator('.listing a', { hasText: name }).click();
+      await page
+        .locator('.listing a')
+        .filter({ has: page.getByText(name, { exact: true }) })
+        .click();
       await expect(page).toHaveURL(home + path);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
       await expect(page.getByText('Demo', { exact: true })).toBeVisible();
       await expect(page.getByRole('link', { name: 'Indonesia Travel' })).toBeVisible();
       await expect(page.getByText('Buka rute')).toHaveCount(0);
       if (path.startsWith('kawasan'))
-        await expect(page.getByText(/Belum ada tempat/)).toBeVisible();
+        await expect(page.locator('.members li')).toHaveCount(name === 'Danau Maninjau' ? 1 : 2);
       await inspect(page, path.split('/')[1] + '-' + width);
       await page.getByRole('link', { name: 'Kembali ke peta' }).click();
       await expect(page).toHaveURL(/\/sumatera-barat\/\?pilih=sumbar-[a-z-]+$/);

@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-danau-singkarak",
+  "slug": "danau-singkarak",
+  "name": "Danau Singkarak",
+  "kind": "area",
+  "region": "Kabupaten Solok dan Tanah Datar",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 46,
+  "categoryId": "lake",
+  "summary": "Danau besar yang dibagi dua kabupaten.",
+  "story": "Tepiannya masuk Kabupaten Solok dan Tanah Datar. Dari danau inilah Batang Ombilin berhulu. Namanya juga dikenal lewat balap sepeda Tour de Singkarak.",
+  "sources": [
+    {
+      "publisher": "Universitas Negeri Padang",
+      "url": "https://ejournal.unp.ac.id/index.php/eksakta/article/download/5767/4500",
+      "supports": "Dua kabupaten dan hulu Batang Ombilin"
+    },
+    {
+      "publisher": "Indonesia Travel",
+      "url": "https://www.indonesia.travel/id-id/travel-ideas/adventure/5-aktivitas-seru-di-desa-wisata-kampuang-minang-nagari-sumpu-sumatera-barat/",
+      "supports": "Tour de Singkarak"
+    }
+  ],
+  "media": []
+}

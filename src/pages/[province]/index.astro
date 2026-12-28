@@ -18,9 +18,9 @@ export async function getStaticPaths() {
 type Props = ProvinceCatalog;
 const { province, destinations } = Astro.props;
 const map = maps[province.id];
-const places = map ? explorerPlaces({ province, destinations }, map.landmarks) : [];
+const places = map ? explorerPlaces({ province, destinations }, map) : [];
 // Without anything standing on the map, the directory is the more useful page.
-const explore = map && places.some((place) => place.landmark);
+const explore = map && places.some((place) => place.landmark ?? place.point);
 ---
 
 {explore ? (
@@ -29,7 +29,7 @@ const explore = map && places.some((place) => place.landmark);
       client:load
       province={province.name}
       mark={mark}
-      scenes={map.scenes}
+      map={{ scenes: map.scenes, pins: map.pins, ring: map.ring }}
       places={places}
       demo={isDemo}
     />

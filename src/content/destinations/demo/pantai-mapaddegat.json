@@ -1,0 +1,27 @@
+{
+  "id": "sumbar-pantai-mapaddegat",
+  "slug": "pantai-mapaddegat",
+  "name": "Pantai Mapaddegat",
+  "kind": "place",
+  "region": "Kabupaten Kepulauan Mentawai",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 89,
+  "categoryId": "coast",
+  "areaId": "sumbar-mentawai",
+  "summary": "Pantai peselancar dekat Tuapejat.",
+  "story": "Pantainya sekitar 5 kilometer dari Dermaga Tuapejat di Pulau Sipora. Peselancar datang untuk ombak yang mereka sebut Telescopes.",
+  "sources": [
+    {
+      "publisher": "Kementerian Keuangan",
+      "url": "https://www.djkn.kemenkeu.go.id/kpknl-padang/baca-artikel/12877/Yuk-Intip-Eksotisnya-Pesona-Pulau-Mentawai.html",
+      "supports": "Jarak dari Dermaga Tuapejat"
+    },
+    {
+      "publisher": "iNews",
+      "url": "https://www.inews.id/regional/sumbar/tempat-wisata-di-kepulauan-mentawai",
+      "supports": "Ombak Telescope"
+    }
+  ],
+  "media": []
+}

@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-silungkang",
+  "slug": "silungkang",
+  "name": "Silungkang",
+  "kind": "area",
+  "region": "Kota Sawahlunto",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 78,
+  "categoryId": "village",
+  "summary": "Kampung songket dengan benang emas dan perak.",
+  "story": "Songket Silungkang ditenun dengan tangan. Datanglah ke pusat kerajinannya untuk melihat motif Minangkabau dari dekat dan membeli langsung dari pembuatnya.",
+  "sources": [
+    {
+      "publisher": "Indonesia Travel",
+      "url": "https://www.indonesia.travel/id-id/destination/sumatra/west-sumatra/silungkang-art-centre/",
+      "supports": "Pusat kerajinan, benang, dan motif"
+    },
+    {
+      "publisher": "Rappler",
+      "url": "https://www.rappler.com/world/69662-sawahlunto-coal-mining-town-sumatra/",
+      "supports": "Tenun tangan di kampung"
+    }
+  ],
+  "media": []
+}

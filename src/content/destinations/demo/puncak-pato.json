@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-puncak-pato",
+  "slug": "puncak-pato",
+  "name": "Puncak Pato",
+  "kind": "place",
+  "region": "Kabupaten Tanah Datar",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 42,
+  "categoryId": "landscape",
+  "summary": "Bukit tempat kaum adat dan kaum agama bersepakat.",
+  "story": "Di sini tercapai Sumpah Satiah Bukit Marapalam, kesepakatan penting antara kaum adat dan kaum agama di Minangkabau. Lihat monumennya, lalu nikmati pemandangan Lintau Buo Utara.",
+  "sources": [
+    {
+      "publisher": "Republika",
+      "url": "https://news.republika.co.id/berita/ra9nv9366/seluruh-objek-wisata-di-tanah-datar-akan-dibuka-saat-libur-lebaran",
+      "supports": "Sumpah Satiah, monumen, dan panorama"
+    }
+  ],
+  "media": []
+}

@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-lembah-harau",
+  "slug": "lembah-harau",
+  "name": "Lembah Harau",
+  "kind": "area",
+  "region": "Kabupaten Lima Puluh Kota",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 57,
+  "categoryId": "landscape",
+  "summary": "Lembah hijau di antara tebing setinggi ratusan meter.",
+  "story": "Dinding batunya menjulang 100 sampai 500 meter di kiri dan kanan. Lembahnya subur, dan beberapa air terjun turun di sela tebing.",
+  "sources": [
+    {
+      "publisher": "Good News From Indonesia",
+      "url": "https://www.goodnewsfromindonesia.id/indonesiana/wisata/landscape-alam-lembah-harau-yang-menawan-di-barat-indonesia",
+      "supports": "Tinggi tebing dan air terjun"
+    },
+    {
+      "publisher": "Liputan6",
+      "url": "https://www.liputan6.com/regional/read/5231442/pesona-lembah-harau-surga-di-tengah-sumatra-barat",
+      "supports": "Letak dan lembah yang subur"
+    }
+  ],
+  "media": []
+}

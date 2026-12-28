@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-air-terjun-tangsi-ampek",
+  "slug": "air-terjun-tangsi-ampek",
+  "name": "Air Terjun Tangsi Ampek",
+  "kind": "place",
+  "region": "Kabupaten Solok Selatan",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 85,
+  "categoryId": "waterfall",
+  "summary": "Air terjun di tengah kebun teh.",
+  "story": "Tidak banyak air terjun yang dikelilingi barisan teh. Tempat ini juga masuk daftar warisan geologi Solok Selatan.",
+  "sources": [
+    {
+      "publisher": "The Jakarta Post",
+      "url": "https://www.thejakartapost.com/news/2009/02/01/getting-away-it-all-west-sumatra",
+      "supports": "Letak di tengah kebun teh"
+    },
+    {
+      "publisher": "ANTARA Sumbar",
+      "url": "https://sumbar.antaranews.com/berita/329110/sapan-maluluang-geyser-in-solok-selatan-designated-as-national-ranked-geological-heritage",
+      "supports": "Daftar warisan geologi"
+    }
+  ],
+  "media": []
+}

@@ -1,10 +1,10 @@
-# West Sumatra · Less familiar places
+# West Sumatra · Researched places
 
-**Collected 27 December 2026.** Twenty drafts in 16 of the province's 19 regencies and cities, stored as JSON in [src/content/destinations](../../../src/content/destinations/). They appear in neither edition. A [unit test](../../../tests/unit/research.test.ts) and the [output scan](../../../tests/browser/output.spec.ts) guard that.
+**Collected 27 December 2026.** Seventy-two researched places covering all 19 regencies and cities. Since 28 December 2026 they are demo records in [src/content/destinations/demo](../../../src/content/destinations/demo/), with copy, sources and order unchanged. They never reach the public edition. A [unit test](../../../tests/unit/research.test.ts) and the [output scan](../../../tests/browser/output.spec.ts) guard that.
 
 **What this evidence is worth.** Facts came from web search excerpts. **No source page was opened in full.** Copy is original Indonesian. No photograph, price, opening hour, coordinate, rating or review text was collected. Every record needs a person to open its sources before it can become `published`.
 
-## The twenty drafts
+## First round · less familiar places
 
 | Place | Region | Kind | Read this first when reviewing |
 | --- | --- | --- | --- |
@@ -29,13 +29,76 @@
 | Ngalau Indah | Kota Payakumbuh | place | One source. Find a second. |
 | Air Terjun Lubuk Hitam | Kota Padang | place | One source. Find a second and confirm the trail is open. |
 
-Nine are places and eleven are areas. With the three demo places, that makes twelve candidates for the [Phase 05 target](../product.md#phase-gates) of twelve verified places. None is verified yet.
+## Second round · well-known places and gaps
+
+Adit asked for the places people already know, such as Air Terjun Proklamator and the Alahan Panjang tea fields. These 52 also fill the regions the first round missed.
+
+| Place | Region | Kind | Read this first when reviewing |
+| --- | --- | --- | --- |
+| Air Terjun Proklamator | Kab. Tanah Datar | place | In the Lembah Anai area hit in November 2025. No source confirms the trail is open again. |
+| Air Terjun Lembah Anai | Kab. Tanah Datar | place | The road reopened in July 2026. Whether visitors may approach the falls is unconfirmed. |
+| Puncak Pato | Kab. Tanah Datar | place | Have the wording of the Marapalam agreement reviewed. |
+| Panorama Tabek Patah | Kab. Tanah Datar | place | Near Marapi. See the volcano note below. |
+| Batu Angkek-Angkek | Kab. Tanah Datar | place | A belief. Keep the wording neutral. |
+| Batu Batikam | Kab. Tanah Datar | place | Meaning rests on Wikipedia. Needs a heritage office source. |
+| Danau Singkarak | Kab. Solok dan Tanah Datar | area | Two regencies share it. Name a specific lakeside place before offering directions. |
+| PDIKM Padang Panjang | Kota Padang Panjang | place | Building details rest on Wikipedia. |
+| Lubuk Mata Kucing | Kota Padang Panjang | place | Condition after the 2025 floods is unknown. |
+| Ngarai Sianok | Kota Bukittinggi | area | Length and depth come from a magazine. Confirm. Part of it lies in Kab. Agam. |
+| Lobang Jepang | Kota Bukittinggi | place | Sources disagree on dates and length, so both are omitted. Forced labour. Review the wording. |
+| Benteng Fort de Kock | Kota Bukittinggi | place | Confirm 1825 with the city. |
+| Janjang Koto Gadang | Kota Bukittinggi | place | The far end is in Kab. Agam. |
+| Puncak Lawang | Kab. Agam | place | Confirm that paragliding still runs before mentioning it more strongly. |
+| Kelok 44 | Kab. Agam | area | A working road. Never suggest stopping on bends. |
+| Museum Rumah Kelahiran Buya Hamka | Kab. Agam | place | Belongs to the Danau Maninjau area. |
+| Batang Palupuh | Kab. Agam | area | A nature reserve. Check permit rules. Blooms cannot be promised. |
+| Lembah Harau | Kab. Lima Puluh Kota | area | Cliff heights vary between sources. |
+| Kelok Sembilan | Kab. Lima Puluh Kota | area | A working road. Name a legal stopping place first. |
+| Kapalo Banda Taram | Kab. Lima Puluh Kota | area | One source, written by the village itself. |
+| Padang Mangateh | Kab. Lima Puluh Kota | area | A livestock site. Visitor access is unconfirmed. |
+| Masjid Raya Sumatera Barat | Kota Padang | place | Two names are in use. Confirm the official one. |
+| Jembatan Siti Nurbaya | Kota Padang | place | Nothing beyond the usual steps. |
+| Kota Tua Padang | Kota Padang | area | Name specific buildings after a local review. |
+| Gunung Padang | Kota Padang | place | Nothing beyond the usual steps. |
+| Museum Adityawarman | Kota Padang | place | Nothing beyond the usual steps. |
+| Pantai Padang | Kota Padang | area | Swimming safety is unverified. Do not suggest it. |
+| Pulau Pasumpahan | Kota Padang | area | Boat operator unverified. |
+| Pulau Sirandah | Kota Padang | area | Sources disagree on whether it is hilly, so that is omitted. |
+| Kawasan Mandeh | Kab. Pesisir Selatan | area | Name the departure pier after checking. |
+| Pulau Cubadak | Kab. Pesisir Selatan | area | Part of the island is run by a private resort. Confirm public access. |
+| Pantai Carocok Painan | Kab. Pesisir Selatan | place | The bridge comes from an older reader article. Confirm it stands. |
+| Bukit Langkisau | Kab. Pesisir Selatan | place | Nothing beyond the usual steps. |
+| Kebun Teh Alahan Panjang | Kab. Solok | area | A working plantation. Confirm where visitors may walk. |
+| Danau Talang | Kab. Solok | area | At the foot of Gunung Talang, an active volcano. Check its status. |
+| Agrowisata Batu Patah Payo | Kota Solok | area | Confirm visiting arrangements. |
+| Pulau Belibis | Kota Solok | place | Bird numbers were reported falling. Check whether any remain. |
+| Museum Kereta Api Sawahlunto | Kota Sawahlunto | place | Nothing beyond the usual steps. |
+| Silungkang | Kota Sawahlunto | area | Confirm the craft centre is active. |
+| Pantai Gandoriah | Kota Pariaman | place | Tabuik has religious meaning. Review the wording. |
+| Pantai Kata | Kota Pariaman | place | One source. |
+| Konservasi Penyu Pariaman | Kota Pariaman | place | Confirm visitor rules. |
+| Makam Syekh Burhanuddin | Kab. Padang Pariaman | place | A place of worship. Review the wording and dress guidance. |
+| Green Talao Park | Kab. Padang Pariaman | area | One source. It overlaps with the tomb area. |
+| Pantai Tiram | Kab. Padang Pariaman | place | One source from 2019. |
+| Air Terjun Tangsi Ampek | Kab. Solok Selatan | place | The tea field detail dates from 2009. |
+| Geyser Sapan Maluluang | Kab. Solok Selatan | place | Water at 80–90 °C. Keep the warning in every version. |
+| Rimbo Panti | Kab. Pasaman | area | Tiger habitat. Send visitors only to the recreation area. |
+| Pohon Seribu Pantai Sasak | Kab. Pasaman Barat | area | Coastal erosion reported in 2022. Check the present shoreline. |
+| Pantai Mapaddegat | Kab. Kep. Mentawai | place | Belongs to the Mentawai area. The break suits experienced surfers. |
+| Pulau Awera | Kab. Kep. Mentawai | area | Boat time comes from a magazine. |
+| Taman Nasional Siberut | Kab. Kep. Mentawai | area | Entry permits and guides need checking. |
+
+Across both rounds 38 are places and 34 are areas. The [Phase 05 target](../product.md#phase-gates) needs twelve individually verified places. None is verified yet.
 
 ## Held back
 
 - **Jembatan Akar, Kab. Pesisir Selatan.** A [March 2026 account](https://telusuri.id/janji-tuhan-di-titian-aka-yang-nyaris-putus/) describes the root bridge as nearly severed by the November 2025 flood, with one root still connected. Do not add it until the local tourism office confirms its condition.
 - **Dropped for thin evidence.** The two rivers around Perkampungan Adat Nagari Sijunjung and the distance between the two Sawahlunto museums.
-- **Not covered.** Kab. Pesisir Selatan, Kota Solok and new places in Kota Bukittinggi.
+- **Names without enough evidence yet.** Rumah Puisi Taufiq Ismail (sources unclear on the regency), Pulau Pamutusan (administration unclear), Pulau Pagang, Puncak Cemara, Camintoran, Candi Tanjung Medan, Puncak Gagoan, Aua Sarumpun and Air Terjun Bayang Sani. Good starting points for the next round.
+
+## Volcano status
+
+Gunung Marapi is at Level II with a 3 km exclusion zone around the crater. It [erupted on 15 December 2026](https://www.cnbcindonesia.com/news/20261215193822-4-794529/gunung-marapi-di-sumbar-erupsi-status-waspada-dan-warga-diminta-ini) and [again on 26 December](https://rayatimes.id/nusantara/libur-natal-gunung-marapi-kembali-erupsi-sabtu-pagi). No hike on Marapi is listed. Check the current status before publishing Nagari Tuo Pariangan or Panorama Tabek Patah.
 
 ## November 2025 disaster
 

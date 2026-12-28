@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-kawasan-mandeh",
+  "slug": "kawasan-mandeh",
+  "name": "Kawasan Mandeh",
+  "kind": "area",
+  "region": "Kabupaten Pesisir Selatan",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 69,
+  "categoryId": "coast",
+  "summary": "Teluk tenang dengan pulau-pulau kecil di tengahnya.",
+  "story": "Pulau Cubadak menahan ombak dari barat, sehingga air di dalam teluk lebih tenang. Lihat susunan pulaunya dari Puncak Mandeh sebelum naik perahu.",
+  "sources": [
+    {
+      "publisher": "Koran Jakarta",
+      "url": "https://koran-jakarta.com/2024-12-21/pesona-keindahan-bahari-mandeh-di-sumatera-barat/amp",
+      "supports": "Teluk yang terlindung dan Puncak Mandeh"
+    },
+    {
+      "publisher": "Kementerian Keuangan",
+      "url": "https://www.djkn.kemenkeu.go.id/kpknl-padang/baca-artikel/14583/Pesona-Mandeh-Raja-Ampatnya-Sumatera-Barat.html",
+      "supports": "Pulau-pulau di kawasan ini"
+    }
+  ],
+  "media": []
+}

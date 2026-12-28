@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-lobang-jepang",
+  "slug": "lobang-jepang",
+  "name": "Lobang Jepang",
+  "kind": "place",
+  "region": "Kota Bukittinggi",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 50,
+  "categoryId": "heritage",
+  "summary": "Terowongan perang di bawah Taman Panorama.",
+  "story": "Terowongan ini dibuat pada masa pendudukan Jepang sebagai tempat pertahanan. Suasananya hening dan ceritanya berat, jadi masuklah bersama pemandu.",
+  "sources": [
+    {
+      "publisher": "Popmama",
+      "url": "https://www.popmama.com/life/health/wisata-bukittinggi-yang-wajib-masuk-bucket-list-liburan-00-f62c5-163q3l/amp",
+      "supports": "Masa pembangunan dan fungsi terowongan"
+    },
+    {
+      "publisher": "Good News From Indonesia",
+      "url": "https://www.goodnewsfromindonesia.id/2021/03/05/the-dreamland-of-sumatra-tidak-hanya-memiliki-jam-gadang",
+      "supports": "Letak di Taman Panorama"
+    }
+  ],
+  "media": []
+}

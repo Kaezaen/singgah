@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-batu-batikam",
+  "slug": "batu-batikam",
+  "name": "Batu Batikam",
+  "kind": "place",
+  "region": "Kabupaten Tanah Datar",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 45,
+  "categoryId": "heritage",
+  "summary": "Batu berlubang yang menjadi lambang perdamaian.",
+  "story": "Batikam berarti tertikam. Batu berlubang di Dusun Tuo, Limo Kaum, ini dikenang sebagai pengingat bahwa perselisihan sebaiknya selesai lewat musyawarah.",
+  "sources": [
+    {
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Batu_Batikam",
+      "supports": "Letak, arti nama, dan makna perdamaian"
+    }
+  ],
+  "media": []
+}

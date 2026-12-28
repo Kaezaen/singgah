@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-geopark-silokek",
+  "slug": "geopark-silokek",
+  "name": "Geopark Silokek",
+  "kind": "area",
+  "region": "Kabupaten Sijunjung",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 14,
+  "categoryId": "landscape",
+  "summary": "Taman bumi nasional di pedalaman Sijunjung.",
+  "story": "Nama taman bumi ini diambil dari Nagari Silokek yang menjadi pusatnya. Alam dan budaya dijaga bersama di sini. Perkampungan Adat Nagari Sijunjung termasuk dalam kawasan yang sama.",
+  "sources": [
+    {
+      "publisher": "Good News From Indonesia",
+      "url": "https://www.goodnewsfromindonesia.id/indonesiana/wisata/geopark-silokek-harmoni-geologi-dan-budaya-di-jantung-kabupaten-sijunjung",
+      "supports": "Asal nama dan pengelolaan alam bersama budaya"
+    },
+    {
+      "publisher": "Indonesia Travel",
+      "url": "https://www.indonesia.travel/gb-en/tourism-village/desa-wisata-perkampungan-adat-nagari-sijunjung",
+      "supports": "Perkampungan adat sebagai bagian dari Geopark Nasional Ranah Minang Silokek"
+    }
+  ],
+  "media": []
+}

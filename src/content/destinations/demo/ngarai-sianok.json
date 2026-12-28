@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-ngarai-sianok",
+  "slug": "ngarai-sianok",
+  "name": "Ngarai Sianok",
+  "kind": "area",
+  "region": "Kota Bukittinggi",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 49,
+  "categoryId": "landscape",
+  "summary": "Lembah bertebing sekitar 100 meter di tepi kota.",
+  "story": "Ngarai ini memanjang sekitar 15 kilometer dari Koto Gadang. Lihat dari Taman Panorama dulu, baru turun ke lembah kalau masih punya tenaga.",
+  "sources": [
+    {
+      "publisher": "Orami",
+      "url": "https://www.orami.co.id/magazine/wisata-bukittinggi",
+      "supports": "Panjang dan tinggi tebing"
+    },
+    {
+      "publisher": "Good News From Indonesia",
+      "url": "https://www.goodnewsfromindonesia.id/2021/03/05/the-dreamland-of-sumatra-tidak-hanya-memiliki-jam-gadang",
+      "supports": "Taman Panorama dan jalan turun ke lembah"
+    }
+  ],
+  "media": []
+}

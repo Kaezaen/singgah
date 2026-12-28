@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-kapalo-banda-taram",
+  "slug": "kapalo-banda-taram",
+  "name": "Kapalo Banda Taram",
+  "kind": "area",
+  "region": "Kabupaten Lima Puluh Kota",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 59,
+  "categoryId": "landscape",
+  "summary": "Wisata air kampung yang dikelola warga.",
+  "story": "Nagari Taram mengembangkan tempat ini bersama masyarakatnya. Letaknya sekitar 10 kilometer dari Lembah Harau, jadi keduanya pas untuk satu hari.",
+  "sources": [
+    {
+      "publisher": "Jadesta",
+      "url": "https://jadesta.com/desa/nagari_wisata_kapalo_banda_taram",
+      "supports": "Wisata air, pengelolaan warga, dan jarak dari Harau"
+    }
+  ],
+  "media": []
+}

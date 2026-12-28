@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-kebun-teh-alahan-panjang",
+  "slug": "kebun-teh-alahan-panjang",
+  "name": "Kebun Teh Alahan Panjang",
+  "kind": "area",
+  "region": "Kabupaten Solok",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 73,
+  "categoryId": "farm",
+  "summary": "Hamparan teh di kaki Gunung Talang.",
+  "story": "Kebun ini sudah ada sejak masa Belanda dan masih bekerja sampai sekarang. Kamu akan menemuinya di pinggir jalan Padang–Alahan Panjang, tepatnya di Aia Batumbuak.",
+  "sources": [
+    {
+      "publisher": "Koran Jakarta",
+      "url": "https://koran-jakarta.com/2024-01-20/melihat-aktivitas-pemetik-teh-di-alahan-panjang/amp",
+      "supports": "Sejarah, letak, dan kegiatan kebun"
+    },
+    {
+      "publisher": "Liputan6",
+      "url": "https://www.liputan6.com/regional/read/5574444/deretan-wisata-kebun-teh-di-sumatera-barat-pesona-hijau-yang-memukau",
+      "supports": "Latar Gunung Talang"
+    }
+  ],
+  "media": []
+}

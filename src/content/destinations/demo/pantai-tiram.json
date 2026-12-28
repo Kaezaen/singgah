@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-pantai-tiram",
+  "slug": "pantai-tiram",
+  "name": "Pantai Tiram",
+  "kind": "place",
+  "region": "Kabupaten Padang Pariaman",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 84,
+  "categoryId": "coast",
+  "summary": "Makan siang di pondok tepi pantai.",
+  "story": "Pantai ini berada di Ulakan Tapakis. Banyak pengunjung datang untuk makan bersama di pondok-pondoknya.",
+  "sources": [
+    {
+      "publisher": "ANTARA Sumbar",
+      "url": "https://sumbar.antaranews.com/berita/271372/because-of-this-the-tourist-visits-to-pantai-tiram-of-padang-pariaman-reached-6000-people",
+      "supports": "Letak dan pondok makan"
+    }
+  ],
+  "media": []
+}

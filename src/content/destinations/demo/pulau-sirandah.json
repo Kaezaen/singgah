@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-pulau-sirandah",
+  "slug": "pulau-sirandah",
+  "name": "Pulau Sirandah",
+  "kind": "area",
+  "region": "Kota Padang",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 68,
+  "categoryId": "island",
+  "summary": "Namanya berarti rendah dalam bahasa Minang.",
+  "story": "Pulau berpasir putih ini ditumbuhi kelapa dan bakau. Letaknya di Bungus Teluk Kabung dan bisa dicapai dari Dermaga Sungai Pisang.",
+  "sources": [
+    {
+      "publisher": "Liputan6",
+      "url": "https://www.liputan6.com/hot/read/5195151/22-tempat-wisata-padang-yang-wajib-dikunjungi-hits-dan-instagramable",
+      "supports": "Arti nama, letak, dan tumbuhan"
+    },
+    {
+      "publisher": "Kementerian Keuangan",
+      "url": "https://www.djkn.kemenkeu.go.id/kanwil-rsk/baca-artikel/18630/Kanwil-DJKN-RiSKa-Menjelajah-Pesona-Kepulauan-Sumatera-Barat.html",
+      "supports": "Dermaga Sungai Pisang"
+    }
+  ],
+  "media": []
+}

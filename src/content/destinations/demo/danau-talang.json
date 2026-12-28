@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-danau-talang",
+  "slug": "danau-talang",
+  "name": "Danau Talang",
+  "kind": "area",
+  "region": "Kabupaten Solok",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 74,
+  "categoryId": "lake",
+  "summary": "Danau vulkanik yang dikelilingi batu besar.",
+  "story": "Menurut cerita warga, batu-batu di tepinya adalah muntahan Gunung Talang. Danau ini berada sekitar 1.500 meter di atas permukaan laut, jadi bawalah jaket.",
+  "sources": [
+    {
+      "publisher": "Good News From Indonesia",
+      "url": "https://www.goodnewsfromindonesia.id/indonesiana/wisata/terpukau-dengan-keindahan-danau-talang-permata-alam-di-kaki-gunung-talang-solok",
+      "supports": "Ketinggian, batuan, dan cerita warga"
+    }
+  ],
+  "media": []
+}

@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-puncak-lawang",
+  "slug": "puncak-lawang",
+  "name": "Puncak Lawang",
+  "kind": "place",
+  "region": "Kabupaten Agam",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 53,
+  "categoryId": "landscape",
+  "summary": "Melihat Danau Maninjau dari atas hutan pinus.",
+  "story": "Dari ketinggian 1.210 meter, seluruh danau terbentang di bawahmu. Tempat ini juga dikenal di kalangan pencinta paralayang.",
+  "sources": [
+    {
+      "publisher": "Tempo",
+      "url": "https://en.tempo.co/amp/914983/enjoying-the-360-degree-view-of-lake-maninjau-from-puncak-lawang",
+      "supports": "Ketinggian dan pemandangan danau"
+    },
+    {
+      "publisher": "Hipwee",
+      "url": "https://www.hipwee.com/list/sekali-berkunjung-5-ikon-wisata-terjelajahi/",
+      "supports": "Hutan pinus dan paralayang"
+    }
+  ],
+  "media": []
+}

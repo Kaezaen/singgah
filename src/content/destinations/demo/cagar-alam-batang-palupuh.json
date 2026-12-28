@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-cagar-alam-batang-palupuh",
+  "slug": "cagar-alam-batang-palupuh",
+  "name": "Batang Palupuh",
+  "kind": "area",
+  "region": "Kabupaten Agam",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 56,
+  "categoryId": "forest",
+  "summary": "Hutan kecil rumah bunga rafflesia.",
+  "story": "Rafflesia arnoldii tumbuh di cagar alam seluas 3,4 hektare ini. Bunganya tidak mekar setiap hari, jadi tanyakan warga atau petugas sebelum datang.",
+  "sources": [
+    {
+      "publisher": "ANTARA",
+      "url": "https://mataram.antaranews.com/amp/berita/521914/two-rafflesia-flowers-bloom-perfectly-simultaneously-in-west-sumatra",
+      "supports": "Luas cagar alam dan bunga rafflesia"
+    }
+  ],
+  "media": []
+}

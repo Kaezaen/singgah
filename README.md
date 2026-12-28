@@ -88,7 +88,7 @@ docs/singgah/          Product decisions, storyboard, asset plan and evidence
 
 `art/` paints every scene from code with a seeded brush engine, so a scene can be edited and exported again. Scene names, delivery widths and folders are listed in `art/scenes.js`. The [asset manifest](docs/singgah/assets.md#phase-01a-paintings) records sizes and status.
 
-`src/components/DestinationArt.tsx` looks artwork up by entry ID, never by category. An entry without its own artwork gets `neutral.svg`. Demo paintings are registered in `src/catalog/art.demo.ts`, and the map with its landmark positions in `src/catalog/map.demo.ts`. Aliases in `astro.config.mjs` resolve both files in demo mode only, so the public build never loads or emits them. Register approved artwork for published entries in `art.public.ts` and `map.public.ts`.
+`src/components/DestinationArt.tsx` looks artwork up by entry ID, never by category. An entry without its own artwork gets `neutral.svg`. Only the small points on the map follow the category. A new category needs a painter in `art/atlas/pins.js`, an export with `pnpm art pin-<category>` and a line in `src/catalog/map.demo.ts`. Demo paintings are registered in `src/catalog/art.demo.ts`, and the map with its landmark positions in `src/catalog/map.demo.ts`. Aliases in `astro.config.mjs` resolve both files in demo mode only, so the public build never loads or emits them. Register approved artwork for published entries in `art.public.ts` and `map.public.ts`.
 
 ## Content rules
 
@@ -97,5 +97,5 @@ docs/singgah/          Product decisions, storyboard, asset plan and evidence
 - Only places can reference an area in their own province. A visible place must have a visible parent. Only a place can carry an independently verified entrance. Illustration anchors use canvas units and never supply geographic coordinates.
 - Publishing requires a source with a URL, publisher and supported claim, plus a named reviewer, a completed check date and a later review deadline. Record attribution and rights evidence for each editorial media item. Editorial review remains a human responsibility.
 - Omit unknown facts. Optional hours, fees, facilities, accessibility and entrances each require evidence and review dates. After its review date, advice becomes a prompt to ask the operator and an entrance disappears at the next build. Keep unpublished media out of `public/`, which Astro copies verbatim.
-- Twenty researched places are waiting as drafts. Read the [research note](docs/singgah/research/sumatera-barat-places.md) before using one.
+- Seventy-two researched places appear in the demo edition only. None is verified. Read the [research note](docs/singgah/research/sumatera-barat-places.md) before publishing one.
 - Both route generators consume the same filtered catalog. For coverage and remaining work, see the [progress log](docs/singgah/progress.md).

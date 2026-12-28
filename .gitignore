@@ -16,3 +16,6 @@ blob-report/
 Thumbs.db
 .idea/
 .vscode/
+
+# Copies of files Claude sends in chat
+Claude outputs/

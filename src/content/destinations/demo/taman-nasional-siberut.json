@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-taman-nasional-siberut",
+  "slug": "taman-nasional-siberut",
+  "name": "Taman Nasional Siberut",
+  "kind": "area",
+  "region": "Kabupaten Kepulauan Mentawai",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 91,
+  "categoryId": "forest",
+  "summary": "Hutan di pulau terbesar Mentawai.",
+  "story": "Taman nasional ini melindungi hutan, pesisir, dan satwa yang hanya hidup di sini. Rencanakan perjalanan bersama pemandu setempat.",
+  "sources": [
+    {
+      "publisher": "Indonesia Travel",
+      "url": "https://www.indonesia.travel/id-id/travel-ideas/marine/guide-to-planning-a-trip-to-the-mentawai-islands-indonesias-surf-paradise/",
+      "supports": "Ekosistem yang dilindungi dan pulau terbesar"
+    }
+  ],
+  "media": []
+}

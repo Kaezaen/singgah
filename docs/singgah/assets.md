@@ -60,6 +60,33 @@ Landmarks are separate from the scenery, so each can be highlighted now and anim
 | `mentawai-card` | Place card and list | 420×310 (22,538 B), 840×620 (67,994 B) |
 | `mentawai-story` | Story page | 480×354 (23,680 B), 960×709 (79,608 B) |
 
+**Size on the map.** Since Phase 04A the five miniatures stand at 62% of their painted size, set in [map.demo.ts](../../src/catalog/map.demo.ts). Their files are unchanged. The larger file loads only after a visitor zooms in.
+
+## Category points
+
+[pins.js](../../art/atlas/pins.js) paints 15 location points, one per category, and a songket ring for groups. Painted by code for Singgah on 27 and 28 December 2026 by Claude, with no third-party file. Demo edition only, decorative, with empty alt text. [On the map](evidence/phase-04a/points-closeup.webp). Adit approved the size and look of the first 13 on 28 December. [Turtle and colonial facade](evidence/phase-04a/new-points.webp) came after that and await his eye. The mosque roof, rumah gadang, carved stone, facade and songket ring have had no cultural review.
+
+A point stands for a category, never for the place itself. Some pairs are loose. The turtle also marks Pulau Belibis, a park known for its birds. The facade also marks a bridge and a fort.
+
+| Scene | Files at 1x, 2x and 3x |
+| --- | --- |
+| `pin-building` | 44×50 (2,262 B), 88×100 (4,468 B), 132×150 (6,710 B) |
+| `pin-cave` | 44×50 (2,152 B), 88×100 (4,180 B), 132×150 (6,196 B) |
+| `pin-coast` | 44×50 (2,172 B), 88×100 (4,166 B), 132×150 (6,366 B) |
+| `pin-farm` | 44×50 (2,156 B), 88×100 (4,376 B), 132×150 (6,798 B) |
+| `pin-forest` | 44×50 (2,228 B), 88×100 (4,634 B), 132×150 (7,084 B) |
+| `pin-group` | 44×44 (2,138 B), 88×88 (4,292 B), 132×132 (6,476 B) |
+| `pin-heritage` | 44×50 (2,084 B), 88×100 (4,102 B), 132×150 (6,104 B) |
+| `pin-island` | 44×50 (2,230 B), 88×100 (4,404 B), 132×150 (6,922 B) |
+| `pin-lake` | 44×50 (2,134 B), 88×100 (4,274 B), 132×150 (6,444 B) |
+| `pin-landscape` | 44×50 (2,192 B), 88×100 (4,380 B), 132×150 (6,782 B) |
+| `pin-museum` | 44×50 (2,116 B), 88×100 (3,992 B), 132×150 (5,896 B) |
+| `pin-spring` | 44×50 (2,220 B), 88×100 (4,432 B), 132×150 (6,880 B) |
+| `pin-village` | 44×50 (2,202 B), 88×100 (4,442 B), 132×150 (6,808 B) |
+| `pin-waterfall` | 44×50 (2,090 B), 88×100 (4,278 B), 132×150 (6,374 B) |
+| `pin-wildlife` | 44×50 (2,342 B), 88×100 (4,814 B), 132×150 (7,594 B) |
+| `pin-worship` | 44×50 (2,198 B), 88×100 (4,116 B), 132×150 (6,124 B) |
+
 ## Demo
 
 Phase 01 needs three demo entries and one original motif. Phase 02 adds their three selectable, initially still miniatures. Phase 03 adds one response per object. Original hand-drawn SVG stand-ins are permitted in demo mode. Record each substitute as a placeholder when created.

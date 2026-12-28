@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-pohon-seribu-sasak",
+  "slug": "pohon-seribu-sasak",
+  "name": "Pohon Seribu Pantai Sasak",
+  "kind": "area",
+  "region": "Kabupaten Pasaman Barat",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 88,
+  "categoryId": "coast",
+  "summary": "Hutan cemara yang menghadap Samudra Hindia.",
+  "story": "Tiga aliran sungai bertemu di dekat pantai ini. Abrasi sudah mengambil sebagian pesisirnya, jadi jaga jarak dari tepi yang tergerus.",
+  "sources": [
+    {
+      "publisher": "Universitas Muhammadiyah Sumatera Barat",
+      "url": "https://www.jurnal.umsb.ac.id/index.php/ranahpariwisata/article/download/8328/5272",
+      "supports": "Letak dan pertemuan tiga aliran"
+    },
+    {
+      "publisher": "Mongabay Indonesia",
+      "url": "https://mongabay.co.id/2022/07/09/abrasi-pesisir-pantai-sasak-mengkhawatirkan/",
+      "supports": "Abrasi dan sebutan Pantai Seribu Cemara"
+    }
+  ],
+  "media": []
+}

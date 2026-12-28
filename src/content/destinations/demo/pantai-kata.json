@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-pantai-kata",
+  "slug": "pantai-kata",
+  "name": "Pantai Kata",
+  "kind": "place",
+  "region": "Kota Pariaman",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 80,
+  "categoryId": "coast",
+  "summary": "Pantai rindang di selatan Pariaman.",
+  "story": "Pantai ini membentang di Taluk dan Karan Aur. Pohon cemara laut membuat tepiannya teduh, jadi enak untuk duduk lama.",
+  "sources": [
+    {
+      "publisher": "Liputan6",
+      "url": "https://www.liputan6.com/regional/read/5541018/menikmati-wisata-pantai-nan-indah-di-pariaman",
+      "supports": "Letak di Taluk dan Karan Aur serta cemara laut"
+    }
+  ],
+  "media": []
+}

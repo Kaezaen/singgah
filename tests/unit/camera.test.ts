@@ -1,20 +1,24 @@
 import { describe, expect, it } from 'vitest';
 import { maps } from '../../src/catalog/map.demo';
-import type { Landmark, SceneName } from '../../src/catalog/map';
+import type { Landmark, MapPoint, SceneName } from '../../src/catalog/map';
 import {
   bound,
+  cardSide,
   coverScale,
+  extent,
   frame,
   home,
   MAX_ZOOM,
   sceneName,
+  TAP,
   zoomAt,
   type Camera,
   type Size,
 } from '../../src/features/explorer/camera';
 
-const { scenes, landmarks } = maps.sumbar!;
+const { scenes, landmarks, points } = maps.sumbar!;
 const standing = Object.entries(landmarks) as [string, Landmark][];
+const small = Object.entries(points) as [string, MapPoint][];
 const views: Size[] = [
   { width: 360, height: 740 },
   { width: 390, height: 784 },
@@ -45,7 +49,7 @@ describe.each(views)('camera at $width×$height', (view) => {
 
   it('keeps the point under the pointer while zooming', () => {
     const point = [view.width / 2, view.height / 2] as const;
-    const next = zoomAt(start, 1.5, point, scene, view, false);
+    const next = zoomAt(start, 1.5, point, scene, view);
     const unit = (c: Camera) => [(point[0] - c.x) / c.k, (point[1] - c.y) / c.k];
     expect(unit(next)[0]).toBeCloseTo(unit(start)[0]!, 6);
     expect(unit(next)[1]).toBeCloseTo(unit(start)[1]!, 6);
@@ -53,10 +57,10 @@ describe.each(views)('camera at $width×$height', (view) => {
 
   it('limits zoom and dragging', () => {
     const low = coverScale(scene, view);
-    expect(zoomAt(start, 0.01, [0, 0], scene, view, false).k).toBe(low);
-    expect(zoomAt(start, 99, [0, 0], scene, view, false).k).toBe(low * MAX_ZOOM);
+    expect(zoomAt(start, 0.01, [0, 0], scene, view).k).toBe(low);
+    expect(zoomAt(start, 99, [0, 0], scene, view).k).toBe(low * MAX_ZOOM);
     for (const far of [-1e6, 1e6]) {
-      const camera = bound({ k: low * 2, x: far, y: far }, scene, view, false);
+      const camera = bound({ k: low * 2, x: far, y: far }, scene, view);
       expect(covers(camera, view)).toBeGreaterThanOrEqual(view.height - 0.6);
     }
   });
@@ -81,6 +85,28 @@ describe.each(views)('camera at $width×$height', (view) => {
     expect(box.bottom).toBeLessThanOrEqual(view.height - card.bottom);
     expect(box.bottom).toBeGreaterThan(box.top);
   });
+
+  it('shows every point and its name clear of the card', () => {
+    for (const [id, point] of small) {
+      const camera = frame(point, start, scene, view);
+      covers(camera, view);
+      const side = cardSide(point, view);
+      const area = extent(point, camera.k, camera.k / start.k);
+      const [x, y] = point.at[sceneName(view)];
+      // Near an edge the name slides over its point, so only the point needs the room.
+      const left = camera.x + x * camera.k - TAP / 2;
+      const top = camera.y + y * camera.k + area.top;
+      expect(left, id).toBeGreaterThanOrEqual(side === 'left' ? 404 : 0);
+      expect(left + TAP, id).toBeLessThanOrEqual(view.width - (side === 'right' ? 404 : 0));
+      expect(top, id).toBeGreaterThanOrEqual(0);
+      expect(top + area.height, id).toBeLessThanOrEqual(
+        // The far south of the phone map can rise only this far. A taller card would cover it.
+        view.height - (side === 'bottom' ? 190 : 0),
+      );
+      // Picking a place must not throw the visitor far into the map.
+      expect(camera.k / start.k, id).toBeLessThan(1.35);
+    }
+  });
 });
 
 describe('landmark layout', () => {
@@ -104,5 +130,22 @@ describe('landmark layout', () => {
         expect(apart, `${box.id} meets ${other.id}`).toBe(true);
       }
     }
+  });
+});
+
+describe('point layout', () => {
+  const gap = (name: SceneName, [, a]: [string, MapPoint], [, b]: [string, MapPoint]) =>
+    Math.hypot(a.at[name][0] - b.at[name][0], a.at[name][1] - b.at[name][1]);
+  const closest = (name: SceneName) =>
+    Math.min(...small.flatMap((a, i) => small.slice(i + 1).map((b) => gap(name, a, b))));
+
+  it('needs no groups on a desktop of 1440×900', () => {
+    const k = coverScale(scenes.wide, { width: 1440, height: 828 });
+    expect(closest('wide') * k).toBeGreaterThanOrEqual(TAP);
+  });
+
+  it('separates every pair at the closest zoom on the smallest phone', () => {
+    const k = coverScale(scenes.tall, { width: 360, height: 740 }) * MAX_ZOOM;
+    expect(closest('tall') * k).toBeGreaterThanOrEqual(TAP);
   });
 });

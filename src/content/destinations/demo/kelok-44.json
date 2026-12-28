@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-kelok-44",
+  "slug": "kelok-44",
+  "name": "Kelok 44",
+  "kind": "area",
+  "region": "Kabupaten Agam",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 54,
+  "categoryId": "landscape",
+  "summary": "Empat puluh empat tikungan menuju Danau Maninjau.",
+  "story": "Setiap tikungan diberi nomor, jadi kamu bisa menghitung mundur sampai ke danau. Jalannya sempit dan curam. Pastikan rem kendaraanmu sehat.",
+  "sources": [
+    {
+      "publisher": "Indonesia Travel",
+      "url": "https://www.indonesia.travel/id-id/travel-ideas/culture/indahnya-3-destinasi-wisata-yang-jadi-lokasi-syuting-film-onde-mande-minang/",
+      "supports": "Nomor di tiap tikungan"
+    },
+    {
+      "publisher": "Indonesia Travel",
+      "url": "https://www.indonesia.travel/gb-en/travel-ideas/marine/tambah-pengalaman-wisatamu-dengan-berkunjung-ke-desa-wisata-sungai-batang-sumatera-barat/",
+      "supports": "Kondisi jalan sempit dan curam"
+    }
+  ],
+  "media": []
+}

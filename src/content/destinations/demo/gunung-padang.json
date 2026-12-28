@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-gunung-padang",
+  "slug": "gunung-padang",
+  "name": "Gunung Padang",
+  "kind": "place",
+  "region": "Kota Padang",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 64,
+  "categoryId": "landscape",
+  "summary": "Bukit 80 meter di muara Batang Arau.",
+  "story": "Namanya gunung, tetapi tingginya hanya sekitar 80 meter. Dari taman di atas, Kota Padang terlihat dari ketinggian. Cerita Siti Nurbaya juga lekat dengan bukit ini.",
+  "sources": [
+    {
+      "publisher": "Indonesia Travel",
+      "url": "https://www.indonesia.travel/de/en/travel-ideas/heritage/wisata-one-day-trip-di-kota-padang-yuk-coba",
+      "supports": "Ketinggian dan letak"
+    },
+    {
+      "publisher": "Indonesia Travel",
+      "url": "https://www.indonesia.travel/gb-en/travel-ideas/heritage/wisata-one-day-trip-di-kota-padang-yuk-coba/",
+      "supports": "Taman dan pemandangan kota"
+    }
+  ],
+  "media": []
+}

@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-pantai-gandoriah",
+  "slug": "pantai-gandoriah",
+  "name": "Pantai Gandoriah",
+  "kind": "place",
+  "region": "Kota Pariaman",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 79,
+  "categoryId": "coast",
+  "summary": "Turun dari kereta, langsung bertemu laut.",
+  "story": "Stasiun Pariaman berada tepat di depan gerbang pantai. Setiap Muharam, keramaian Hoyak Tabuik berakhir di sini ketika tabuik dilarung ke laut.",
+  "sources": [
+    {
+      "publisher": "Good News From Indonesia",
+      "url": "https://www.goodnewsfromindonesia.id/indonesiana/wisata/pantai-gandoriah-wisata-eksotis-dan-rumah-festival-hoyak-tabuik",
+      "supports": "Letak stasiun dan Hoyak Tabuik"
+    }
+  ],
+  "media": []
+}

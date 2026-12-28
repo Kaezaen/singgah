@@ -1,0 +1,22 @@
+{
+  "id": "sumbar-air-terjun-kulukubuk",
+  "slug": "air-terjun-kulukubuk",
+  "name": "Air Terjun Kulukubuk",
+  "kind": "place",
+  "region": "Kabupaten Kepulauan Mentawai",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 26,
+  "categoryId": "waterfall",
+  "areaId": "sumbar-mentawai",
+  "summary": "Kolam alami di pedalaman Pulau Siberut.",
+  "story": "Dari Desa Madobag kamu berjalan 2 sampai 3 kilometer lewat jalan setapak dan sungai kecil. Jalurnya kadang berlumpur. Di bawah undakan airnya menunggu kolam-kolam alami.",
+  "sources": [
+    {
+      "publisher": "RRI Bukittinggi",
+      "url": "https://rri.co.id/bukittinggi/wisata/2485287/menembus-jantung-siberut-menjemput-kesegaran-air-terjun-kulukubuk",
+      "supports": "Titik awal di Madobag, jarak jalan kaki, kondisi jalur, dan kolam alami"
+    }
+  ],
+  "media": []
+}

@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-bukit-langkisau",
+  "slug": "bukit-langkisau",
+  "name": "Bukit Langkisau",
+  "kind": "place",
+  "region": "Kabupaten Pesisir Selatan",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 72,
+  "categoryId": "landscape",
+  "summary": "Kota Painan dan Samudra Hindia dari satu bukit.",
+  "story": "Bukit ini berada dekat Pantai Carocok dan pernah menjadi lokasi lomba paralayang. Naiklah saat langit terang supaya garis pantainya terlihat.",
+  "sources": [
+    {
+      "publisher": "Good News From Indonesia",
+      "url": "https://www.goodnewsfromindonesia.id/cerita-dari-kawan/tren/festival-langkisau-dan-pesisir-selatan",
+      "supports": "Pemandangan kota dan laut"
+    },
+    {
+      "publisher": "ANTARA Sumbar",
+      "url": "https://sumbar.antaranews.com/amp/berita/338618/tourist-attractions-in-pesisir-selatan-temporarily-closed",
+      "supports": "Lokasi lomba paralayang"
+    }
+  ],
+  "media": []
+}

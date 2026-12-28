@@ -23,6 +23,12 @@ Review each practical fact independently with a source and dates. Omit unknown v
 - **First view.** `explorer.css` converts illustration units with container units. The map is framed before scripts arrive and nothing shifts on hydration.
 - **Two scenes.** One 1760×1000 painting serves widths from 700 px, one 780×1560 painting serves phones. Every landmark has a ground point in each. This replaces the single 1600×1000 scene, which left a phone map about 229 px tall.
 - **Placement.** Scenes and landmarks live in `src/catalog/map.demo.ts` beside the artwork registry, since they describe the painting. The `anchors` field in the content schema is unused so far.
+- **Points.** A place without a miniature is a `MapPoint` in [points.demo.ts](../../src/catalog/points.demo.ts), painted by category and 44 px wide at every zoom. Miniatures scale with the map. Points do not.
+- **Groups.** [groups.ts](../../src/features/explorer/groups.ts) is one pure function of positions, scale and tap size. It merges the closest pair and repeats. A group stands on the ground of its most central member, so islands stay at sea and land stays on land. The picked place never joins a group. A group is a button, because it changes the view and leads to no page.
+- **Names.** [names.ts](../../src/features/explorer/names.ts) looks for room around a point. The name a visitor asks for never covers another name. It may cover part of a neighbouring point, which still takes the press. Names that appear on their own from 1.25× zoom touch nothing at all. In a dense area that leaves some points unnamed.
+- **Rest.** Groups and names follow `rest`, the camera between two gestures. A drag, a pinch or the wheel moves only the world around the markers. Regrouping on every wheel step forced a new layout of the page and dropped frames on a slowed phone.
+- **One order.** `explorerPlaces` sorts by region, in the order of each region's first place. The list, the search and the Tab order all use it.
+- **Card side.** On the wide map a place in the far east opens its card on the left. Too little painting remains there to slide it clear of a card on the right without a gap. `cardSide` in [camera.ts](../../src/features/explorer/camera.ts) decides.
 - **Links first.** Every landmark, list row and search result is a real link to its story. Scripts intercept plain activation and open the card.
 - **No motion library.** CSS transitions cover the camera and card. Decide again when Phase 03 adds landmark responses.
 

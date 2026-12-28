@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-pulau-cubadak",
+  "slug": "pulau-cubadak",
+  "name": "Pulau Cubadak",
+  "kind": "area",
+  "region": "Kabupaten Pesisir Selatan",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 70,
+  "categoryId": "island",
+  "summary": "Pulau di mulut Teluk Mandeh.",
+  "story": "Kapal dari Pelabuhan Mandeh membawamu ke sini. Bukit dan pantainya membuat pulau ini enak dikelilingi pelan-pelan.",
+  "sources": [
+    {
+      "publisher": "Mojok",
+      "url": "https://mojok.co/terminal/pulau-cubadak-surga-kecil-di-tanah-sumatera-barat/",
+      "supports": "Kapal dari Pelabuhan Mandeh dan suasana pulau"
+    },
+    {
+      "publisher": "Koran Jakarta",
+      "url": "https://koran-jakarta.com/2024-12-21/pesona-keindahan-bahari-mandeh-di-sumatera-barat/amp",
+      "supports": "Letak di sebelah barat teluk"
+    }
+  ],
+  "media": []
+}

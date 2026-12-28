@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-kota-tua-padang",
+  "slug": "kota-tua-padang",
+  "name": "Kota Tua Padang",
+  "kind": "area",
+  "region": "Kota Padang",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 63,
+  "categoryId": "building",
+  "summary": "Bangunan lama di sepanjang Batang Arau.",
+  "story": "Kawasan ini menyimpan jejak masa perdagangan rempah. Berjalanlah pelan di tepi sungai, lalu lanjutkan ke Jembatan Siti Nurbaya.",
+  "sources": [
+    {
+      "publisher": "Good News From Indonesia",
+      "url": "https://www.goodnewsfromindonesia.id/2024/10/10/destinasi-wisata-keluarga-di-padang-alam-sejarah-dan-kuliner-dalam-satu-paket",
+      "supports": "Peran dalam perdagangan rempah"
+    },
+    {
+      "publisher": "Indonesia Travel",
+      "url": "https://www.indonesia.travel/id-id/travel-ideas/heritage/wisata-one-day-trip-di-kota-padang-yuk-coba/",
+      "supports": "Letak di Batang Arau"
+    }
+  ],
+  "media": []
+}

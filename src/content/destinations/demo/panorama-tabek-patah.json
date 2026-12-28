@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-panorama-tabek-patah",
+  "slug": "panorama-tabek-patah",
+  "name": "Panorama Tabek Patah",
+  "kind": "place",
+  "region": "Kabupaten Tanah Datar",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 43,
+  "categoryId": "landscape",
+  "summary": "Duduk di bawah pinus sambil memandang gunung.",
+  "story": "Hutan pinus menaungi bukit ini, dan dari sela-selanya terlihat kampung dengan latar gunung api. Tempatnya di Nagari Tabek Patah, sekitar 16 kilometer dari Batusangkar.",
+  "sources": [
+    {
+      "publisher": "Tempo",
+      "url": "https://en.tempo.co/amp/922454/8-tourist-attractions-in-tanah-datar-sumatra",
+      "supports": "Jarak, hutan pinus, dan pemandangan"
+    },
+    {
+      "publisher": "ANTARA Sumbar",
+      "url": "https://sumbar.antaranews.com/berita/276773/visitors-enjoy-the-panorama-of-tabek-patah-above-the-hammock",
+      "supports": "Suasana di bawah pinus"
+    }
+  ],
+  "media": []
+}

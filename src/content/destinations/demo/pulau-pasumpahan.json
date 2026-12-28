@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-pulau-pasumpahan",
+  "slug": "pulau-pasumpahan",
+  "name": "Pulau Pasumpahan",
+  "kind": "area",
+  "region": "Kota Padang",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 67,
+  "categoryId": "island",
+  "summary": "Pasir putih dan terumbu karang dekat Pulau Sikuai.",
+  "story": "Pulau ini berjarak sekitar 200 meter dari Pulau Sikuai. Perahu ke sini bisa berangkat dari Sungai Pisang.",
+  "sources": [
+    {
+      "publisher": "Good News From Indonesia",
+      "url": "https://www.goodnewsfromindonesia.id/2015/05/18/pesona-pulau-pasumpahan",
+      "supports": "Jarak dari Sikuai"
+    },
+    {
+      "publisher": "Kementerian Keuangan",
+      "url": "https://www.djkn.kemenkeu.go.id/kanwil-rsk/baca-artikel/18630/Kanwil-DJKN-RiSKa-Menjelajah-Pesona-Kepulauan-Sumatera-Barat.html",
+      "supports": "Pasir putih, terumbu karang, dan Dermaga Sungai Pisang"
+    }
+  ],
+  "media": []
+}

@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-batu-angkek-angkek",
+  "slug": "batu-angkek-angkek",
+  "name": "Batu Angkek-Angkek",
+  "kind": "place",
+  "region": "Kabupaten Tanah Datar",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 44,
+  "categoryId": "heritage",
+  "summary": "Batu yang dipercaya bisa menjawab harapan.",
+  "story": "Pengunjung mencoba mengangkat batu ini sambil menyimpan satu harapan. Itu kepercayaan yang hidup di masyarakat, bukan ramalan yang terbukti. Dengarkan ceritanya di Jorong Balai Tabuh, Nagari Tanjung.",
+  "sources": [
+    {
+      "publisher": "Universitas Negeri Padang",
+      "url": "https://repository.unp.ac.id/id/eprint/15084/1/B1_4_SILVIYATRI_1106641_3681_2016.pdf",
+      "supports": "Letak dan kepercayaan yang melekat pada batu"
+    }
+  ],
+  "media": []
+}

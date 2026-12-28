@@ -26,7 +26,8 @@ interface Props {
   members: Entry[];
 }
 const { province, destination, members } = Astro.props;
-const onMap = Boolean(maps[province.id]?.landmarks[destination.id]);
+const map = maps[province.id];
+const onMap = Boolean(map?.landmarks[destination.id] ?? map?.points[destination.id]);
 const back = provincePath(province) + (onMap ? `?pilih=${destination.id}` : '#destinasi');
 ---
 

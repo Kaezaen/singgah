@@ -1,0 +1,27 @@
+{
+  "id": "sumbar-museum-buya-hamka",
+  "slug": "museum-buya-hamka",
+  "name": "Museum Rumah Kelahiran Buya Hamka",
+  "kind": "place",
+  "region": "Kabupaten Agam",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 55,
+  "categoryId": "museum",
+  "areaId": "sumbar-danau-maninjau",
+  "summary": "Rumah di tepi Maninjau tempat Hamka lahir.",
+  "story": "Ulama dan sastrawan ini lahir di Nagari Sungai Batang. Rumahnya kini menjadi museum. Pembaca Tenggelamnya Kapal Van der Wijck akan betah di sini.",
+  "sources": [
+    {
+      "publisher": "Indonesia Travel",
+      "url": "https://www.indonesia.travel/id/id/travel-ideas/marine/tambah-pengalaman-wisatamu-dengan-berkunjung-ke-desa-wisata-sungai-batang-sumatera-barat",
+      "supports": "Tempat kelahiran dan museum"
+    },
+    {
+      "publisher": "Tempo",
+      "url": "https://en.tempo.co/amp/914983/enjoying-the-360-degree-view-of-lake-maninjau-from-puncak-lawang",
+      "supports": "Letak di tepi danau dan karya Hamka"
+    }
+  ],
+  "media": []
+}

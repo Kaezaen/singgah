@@ -30,8 +30,23 @@ export interface Landmark {
   at: Record<SceneName, Point>;
 }
 
+/** A small painted point for a place without its own miniature. It keeps its size at every zoom. */
+export interface MapPoint {
+  /** Ground point in each scene, in illustration units. Never a geographic coordinate. */
+  at: Record<SceneName, Point>;
+}
+
+/** Anything a visitor can pick on the map. */
+export type Spot = Landmark | MapPoint;
+
 export interface ProvinceMap {
   scenes: Record<SceneName, Scene>;
   /** Keyed by entry ID, from the farthest to the nearest. */
   landmarks: Record<string, Landmark | undefined>;
+  /** Keyed by entry ID. */
+  points: Record<string, MapPoint | undefined>;
+  /** Point paintings, keyed by category ID. */
+  pins: Record<string, Picture | undefined>;
+  /** The ring for places that share one marker. The page writes their number inside it. */
+  ring: Picture;
 }

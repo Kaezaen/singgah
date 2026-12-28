@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-pulau-belibis",
+  "slug": "pulau-belibis",
+  "name": "Pulau Belibis",
+  "kind": "place",
+  "region": "Kota Solok",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 76,
+  "categoryId": "wildlife",
+  "summary": "Taman kota yang dikenal lewat burung belibis.",
+  "story": "Tempat ini berada di Kampung Jawa, Kota Solok. Jumlah burungnya pernah dilaporkan berkurang, jadi nikmati dari jauh dan jangan mengusiknya.",
+  "sources": [
+    {
+      "publisher": "Industry.co.id",
+      "url": "https://www.industry.co.id/read/105530/revitalisasi-pulau-belibis-diharapkan-mampu-jadi-destinasi-unggulan-di-solok-sumbar",
+      "supports": "Letak, penangkaran, dan jumlah burung"
+    }
+  ],
+  "media": []
+}

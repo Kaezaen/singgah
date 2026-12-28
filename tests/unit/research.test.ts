@@ -9,30 +9,33 @@ const read = (folder: string) =>
     .filter((file) => file.endsWith('.json'))
     .map((file) => ({ file, data: JSON.parse(readFileSync(folder + file, 'utf8')) as unknown }));
 const root = 'src/content/destinations/';
-const researched = read(root).map(({ file, data }) => ({
+const drafts = read(root).map(({ file, data }) => ({ file, entry: destinationSchema.parse(data) }));
+const demo = read(root + 'demo/').map(({ file, data }) => ({
   file,
   entry: destinationSchema.parse(data),
 }));
-const drafts = researched.filter(({ entry }) => entry.status === 'draft');
-const demo = read(root + 'demo/').map(({ data }) => destinationSchema.parse(data));
 
 describe('researched places', () => {
-  it('fits the catalog without appearing in either edition', () => {
+  it('keeps drafts out of both editions and demo records out of the public one', () => {
     const categories = read('src/content/categories/').map(({ data }) =>
       categorySchema.parse(data),
     );
-    const all = [...demo, ...drafts.map(({ entry }) => entry)];
-    for (const mode of ['public', 'demo'] as const) {
-      const [built] = buildCatalog([provinceSchema.parse(provinceData)], categories, all, mode);
-      expect(built!.destinations.filter(({ status }) => status === 'draft')).toEqual([]);
-    }
+    const all = [...demo, ...drafts].map(({ entry }) => entry);
+    const shown = (mode: 'public' | 'demo') =>
+      buildCatalog([provinceSchema.parse(provinceData)], categories, all, mode)[0]!.destinations;
+    expect(shown('demo').every(({ status }) => status !== 'draft')).toBe(true);
+    expect(shown('demo')).toHaveLength(77);
+    expect(shown('public').every(({ status }) => status === 'published')).toBe(true);
   });
-  it.each(drafts)('$file cites its claims and holds no unreviewed detail', ({ file, entry }) => {
-    expect(file).toBe(entry.slug + '.json');
-    expect(entry.sources.length).toBeGreaterThan(0);
-    // Hours, fees, coordinates and pictures need a reviewer first.
-    expect(entry).not.toHaveProperty('practical');
-    expect(entry).not.toHaveProperty('entrance');
-    expect(entry.media).toEqual([]);
-  });
+  it.each([...demo, ...drafts])(
+    '$file cites its claims and holds no unreviewed detail',
+    ({ file, entry }) => {
+      expect(file).toBe(entry.slug + '.json');
+      expect(entry.sources.length).toBeGreaterThan(0);
+      // Hours, fees, coordinates and pictures need a reviewer first.
+      expect(entry).not.toHaveProperty('practical');
+      expect(entry).not.toHaveProperty('entrance');
+      expect(entry.media).toEqual([]);
+    },
+  );
 });

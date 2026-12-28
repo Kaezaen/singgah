@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-jembatan-siti-nurbaya",
+  "slug": "jembatan-siti-nurbaya",
+  "name": "Jembatan Siti Nurbaya",
+  "kind": "place",
+  "region": "Kota Padang",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 62,
+  "categoryId": "building",
+  "summary": "Jembatan yang namanya diambil dari sebuah novel.",
+  "story": "Siti Nurbaya adalah tokoh ciptaan Marah Rusli. Dari atas jembatan terlihat Batang Arau dan deretan bangunan kota tua. Sore hari pedagang makanan mulai ramai.",
+  "sources": [
+    {
+      "publisher": "Indonesia Travel",
+      "url": "https://www.indonesia.travel/id-id/travel-ideas/heritage/wisata-one-day-trip-di-kota-padang-yuk-coba/",
+      "supports": "Pemandangan, kota tua, dan pedagang"
+    },
+    {
+      "publisher": "Indonesia Travel",
+      "url": "https://www.indonesia.travel/gb/en/travel-ideas/heritage/wisata-one-day-trip-di-kota-padang-yuk-coba/",
+      "supports": "Hubungan nama dengan novel"
+    }
+  ],
+  "media": []
+}

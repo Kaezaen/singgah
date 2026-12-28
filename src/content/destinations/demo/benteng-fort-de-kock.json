@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-benteng-fort-de-kock",
+  "slug": "benteng-fort-de-kock",
+  "name": "Benteng Fort de Kock",
+  "kind": "place",
+  "region": "Kota Bukittinggi",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 51,
+  "categoryId": "building",
+  "summary": "Benteng di atas bukit dari masa Perang Padri.",
+  "story": "Belanda membangunnya pada 1825. Dari sini kamu bisa menyeberangi Jembatan Limpapeh menuju Taman Margasatwa dan Budaya Kinantan.",
+  "sources": [
+    {
+      "publisher": "Kementerian Dalam Negeri",
+      "url": "https://ppid.kemendagri.go.id/storage/dokumen/7upAh76pHxSLPiQxCpknv5f65I9a1U1ropwCNX4d.pdf",
+      "supports": "Tahun pembangunan dan Perang Padri"
+    },
+    {
+      "publisher": "Trip.com",
+      "url": "https://id.trip.com/guide/attraction/tempat-wisata-populer-di-bukittinggi.html",
+      "supports": "Jembatan Limpapeh dan Kinantan"
+    }
+  ],
+  "media": []
+}

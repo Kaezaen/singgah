@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-museum-adityawarman",
+  "slug": "museum-adityawarman",
+  "name": "Museum Adityawarman",
+  "kind": "place",
+  "region": "Kota Padang",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 65,
+  "categoryId": "museum",
+  "summary": "Museum bergaya rumah bagonjong di pusat kota.",
+  "story": "Koleksinya mengenalkan pakaian adat, senjata tradisional, dan kehidupan masyarakat Sumatera Barat. Tempat yang baik untuk memulai perjalanan sebelum naik ke dataran tinggi.",
+  "sources": [
+    {
+      "publisher": "Indonesia Travel",
+      "url": "https://www.indonesia.travel/nl-en/travel-ideas/heritage/wisata-one-day-trip-di-kota-padang-yuk-coba",
+      "supports": "Koleksi dan letak"
+    },
+    {
+      "publisher": "Metro TV",
+      "url": "https://www.metrotvnews.com/play/kBVCM41q-liburan-ke-padang-ini-6-tempat-wisata-yang-sayang-dilewatkan-gaya-hidup",
+      "supports": "Bentuk bangunan dan koleksi"
+    }
+  ],
+  "media": []
+}

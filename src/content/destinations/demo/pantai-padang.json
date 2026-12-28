@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-pantai-padang",
+  "slug": "pantai-padang",
+  "name": "Pantai Padang",
+  "kind": "area",
+  "region": "Kota Padang",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 66,
+  "categoryId": "coast",
+  "summary": "Tempat warga kota menunggu matahari terbenam.",
+  "story": "Pantai ini menghadap barat, jadi langit sore adalah acaranya. Datanglah saat cuaca cerah.",
+  "sources": [
+    {
+      "publisher": "Liputan6",
+      "url": "https://www.liputan6.com/hot/read/5195151/22-tempat-wisata-padang-yang-wajib-dikunjungi-hits-dan-instagramable",
+      "supports": "Matahari terbenam saat cuaca cerah"
+    }
+  ],
+  "media": []
+}

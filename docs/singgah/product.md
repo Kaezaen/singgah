@@ -14,7 +14,7 @@ These apply to every phase that exposes the relevant surface. The [plan](../../S
 
 ## Visitor journey and routes
 
-**Approved on 27 December 2026.** The illustrated map is the landing page. It opens without cards. Picking a place opens one card with its story. A directory of cards is only the fallback for a province without a map.
+**Approved on 27 December 2026.** The illustrated map is the landing page. It opens without cards. Picking a place opens one card with its story. Most places are small painted points. Only a few keep a miniature. A directory of cards is only the fallback for a province without a map.
 
 1. Open `/sumatera-barat/`. Explore **Peta**, switch to **Daftar**, or type a name or region in “Mau singgah ke mana?”. Both views use the same filtered entries.
 2. Pick one object. Keep it visible alongside its name, region, short hook and **Lihat detail**. Close to recover the prior view or follow the real link.

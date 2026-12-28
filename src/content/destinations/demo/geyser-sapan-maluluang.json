@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-geyser-sapan-maluluang",
+  "slug": "geyser-sapan-maluluang",
+  "name": "Geyser Sapan Maluluang",
+  "kind": "place",
+  "region": "Kabupaten Solok Selatan",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 86,
+  "categoryId": "spring",
+  "summary": "Semburan air panas setinggi sekitar satu meter.",
+  "story": "Airnya mencapai 80 sampai 90 derajat Celsius, jadi lihat dari jarak aman. Untuk berendam, cari kolam pemandian yang memang disediakan.",
+  "sources": [
+    {
+      "publisher": "ANTARA Sumbar",
+      "url": "https://sumbar.antaranews.com/berita/329110/sapan-maluluang-geyser-in-solok-selatan-designated-as-national-ranked-geological-heritage",
+      "supports": "Tinggi semburan, suhu, dan peringkat warisan geologi"
+    }
+  ],
+  "media": []
+}

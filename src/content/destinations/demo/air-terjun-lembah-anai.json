@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-air-terjun-lembah-anai",
+  "slug": "air-terjun-lembah-anai",
+  "name": "Air Terjun Lembah Anai",
+  "kind": "place",
+  "region": "Kabupaten Tanah Datar",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 41,
+  "categoryId": "waterfall",
+  "summary": "Air terjun 35 meter tepat di tepi jalan Padang–Bukittinggi.",
+  "story": "Banyak pelintas berhenti di sini karena airnya terlihat langsung dari jalan. Kawasan ini diterjang banjir bandang pada November 2025. Jalannya sudah dibuka lagi pada Juli 2026, tetapi akses mendekati air terjun perlu kamu cek dulu.",
+  "sources": [
+    {
+      "publisher": "Mabur",
+      "url": "https://mabur.co/rekreasi/air-terjun-lembah-anai-air-yang-tak-pernah-kering-di-pinggir-sejarah/",
+      "supports": "Tinggi, letak di tepi jalan, dan dampak banjir bandang"
+    },
+    {
+      "publisher": "Traveloka",
+      "url": "https://www.traveloka.com/id-id/explore/destination/air-terjun-lembah-anai-acc/362618",
+      "supports": "Jalan dibuka 27 Juli 2026 dan akses wisata yang perlu dicek"
+    }
+  ],
+  "media": []
+}

@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-pdikm-padang-panjang",
+  "slug": "pdikm-padang-panjang",
+  "name": "PDIKM Padang Panjang",
+  "kind": "place",
+  "region": "Kota Padang Panjang",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 47,
+  "categoryId": "museum",
+  "summary": "Pusat dokumentasi budaya di dalam rumah gadang.",
+  "story": "PDIKM adalah singkatan dari Pusat Dokumentasi dan Informasi Kebudayaan Minangkabau. Gedungnya berbentuk rumah gadang, dengan taman luas yang menanjak ke gerbang utama.",
+  "sources": [
+    {
+      "publisher": "RRI Padang",
+      "url": "https://rri.co.id/padang/regional/2547072/padang-panjang-benahi-pdikm-jadi-destinasi-wisata-budaya-unggulan-berkualitas",
+      "supports": "Kepanjangan nama dan perannya sebagai tujuan wisata budaya"
+    },
+    {
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Minangkabau_Culture_Documentation_and_Information_Center",
+      "supports": "Bentuk gedung dan taman"
+    }
+  ],
+  "media": []
+}

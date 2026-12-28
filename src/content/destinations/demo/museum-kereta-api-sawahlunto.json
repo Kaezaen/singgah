@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-museum-kereta-api-sawahlunto",
+  "slug": "museum-kereta-api-sawahlunto",
+  "name": "Museum Kereta Api Sawahlunto",
+  "kind": "place",
+  "region": "Kota Sawahlunto",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 77,
+  "categoryId": "museum",
+  "summary": "Stasiun lama yang bercerita tentang kereta batu bara.",
+  "story": "Dari sini batu bara Ombilin dulu diangkut. Bangunan stasiunnya kini menjadi museum, dan masih satu kota dengan Lubang Mbah Soero.",
+  "sources": [
+    {
+      "publisher": "Indonesia Travel",
+      "url": "https://www.indonesia.travel/de/en/destination/sumatra/west-sumatra/museum-kereta-api-kota-sawahlunto",
+      "supports": "Bangunan stasiun dan museum"
+    },
+    {
+      "publisher": "Indonesia Travel",
+      "url": "https://www.indonesia.travel/id/id/travel-ideas/heritage/tambang-batu-bara-ombilin-warisan-dunia-di-sawahlunto",
+      "supports": "Pengangkutan batu bara"
+    }
+  ],
+  "media": []
+}

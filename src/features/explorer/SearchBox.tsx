@@ -1,4 +1,4 @@
-import { useState, type MouseEvent } from 'react';
+import { memo, useState, type MouseEvent } from 'react';
 import { Icon } from './Icon';
 import type { Place } from './places';
 
@@ -8,7 +8,7 @@ interface Props {
   onChoose: (place: Place, event: MouseEvent) => void;
 }
 
-export function SearchBox({ places, onChoose }: Props) {
+export const SearchBox = memo(function SearchBox({ places, onChoose }: Props) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const word = query.trim().toLocaleLowerCase('id');
@@ -79,4 +79,4 @@ export function SearchBox({ places, onChoose }: Props) {
       )}
     </form>
   );
-}
+});

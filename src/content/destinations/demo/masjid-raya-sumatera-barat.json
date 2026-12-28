@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-masjid-raya-sumatera-barat",
+  "slug": "masjid-raya-sumatera-barat",
+  "name": "Masjid Raya Sumatera Barat",
+  "kind": "place",
+  "region": "Kota Padang",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 61,
+  "categoryId": "worship",
+  "summary": "Masjid tanpa kubah dengan empat sudut meruncing.",
+  "story": "Atapnya mengambil bentuk rumah gadang. Nama resminya kini Masjid Raya Syekh Ahmad Khatib Al-Minangkabawi. Berpakaianlah sopan dan perhatikan waktu salat.",
+  "sources": [
+    {
+      "publisher": "Indonesia Travel",
+      "url": "https://www.indonesia.travel/au-en/travel-ideas/heritage/wisata-one-day-trip-di-kota-padang-yuk-coba",
+      "supports": "Nama sekarang dan letak"
+    },
+    {
+      "publisher": "Liputan6",
+      "url": "https://www.liputan6.com/hot/read/5195151/22-tempat-wisata-padang-yang-wajib-dikunjungi-hits-dan-instagramable",
+      "supports": "Bentuk tanpa kubah dan empat sudut"
+    }
+  ],
+  "media": []
+}

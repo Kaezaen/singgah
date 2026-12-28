@@ -13,6 +13,8 @@ function preview(command: string, port: number) {
 
 export default defineConfig({
   testDir: './tests/browser',
+  // Every test opens its own page, so none depends on another.
+  fullyParallel: true,
   webServer: [preview('preview:demo', 4331), preview('preview', 4332)],
   use: { baseURL: 'http://127.0.0.1:4331', javaScriptEnabled: false, trace: 'retain-on-failure' },
   reporter: 'list',

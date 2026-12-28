@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-pulau-angso-duo",
+  "slug": "pulau-angso-duo",
+  "name": "Pulau Angso Duo",
+  "kind": "area",
+  "region": "Kota Pariaman",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 25,
+  "categoryId": "island",
+  "summary": "Pulau kecil berpohon kelapa di seberang Pariaman.",
+  "story": "Kapal wisata berangkat dari Pantai Gandoriah atau muara. Selain pantainya, ada makam keramat yang dipercaya sudah berusia ratusan tahun. Cek cuaca dan jadwal kapal sebelum menyeberang.",
+  "sources": [
+    {
+      "publisher": "Good News From Indonesia",
+      "url": "https://www.goodnewsfromindonesia.id/2022/07/13/pulau-angso-duo-destinasi-wisata-unggulan-kota-pariaman",
+      "supports": "Pohon kelapa dan makam keramat"
+    },
+    {
+      "publisher": "ANTARA",
+      "url": "https://megapolitan.antaranews.com/berita/476335/pariaman-buka-lagi-wisata-angso-duo",
+      "supports": "Titik keberangkatan kapal dan pembukaan kembali setelah bencana 2025"
+    }
+  ],
+  "media": []
+}

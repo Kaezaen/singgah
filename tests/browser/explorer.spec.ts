@@ -97,7 +97,7 @@ for (const [width, height] of [
     const saved = await box(page.getByRole('button', { name: 'Simpanan' }));
     expect(saved.x + saved.width).toBeLessThanOrEqual(width);
     // Probe the corners and middle of every visible label for whatever would take the click.
-    const wrong = await page.locator('.label').evaluateAll((labels) =>
+    const wrong = await page.locator('.places > li:not(.point) .label').evaluateAll((labels) =>
       labels.flatMap((label) => {
         const { left, right, top, bottom } = label.getBoundingClientRect();
         if (left < 0 || right > innerWidth) return innerWidth < 700 ? [label.textContent] : [];
@@ -113,6 +113,67 @@ for (const [width, height] of [
     expect(wrong).toEqual([]);
   });
 }
+
+test('every point stands alone at 1440x900, clear of names and controls', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await start(page);
+  const points = page.locator('.point a');
+  await expect(points).toHaveCount(72);
+  const faults = await points.evaluateAll((all) => {
+    const kept = [
+      ...document.querySelectorAll(
+        '.places > li:not(.point) .label, .views, .controls, .scale-note',
+      ),
+    ].map((element) => element.getBoundingClientRect());
+    return all.flatMap((point) => {
+      const box = point.getBoundingClientRect();
+      const inside = box.left >= 0 && box.right <= innerWidth && box.bottom <= innerHeight;
+      const own = document.elementFromPoint(box.left + 22, box.top + 20)?.closest('a') === point;
+      const covers = kept.some(
+        (other) =>
+          box.left < other.right - 1 &&
+          box.right > other.left + 1 &&
+          box.top < other.bottom - 1 &&
+          box.bottom > other.top + 1,
+      );
+      return inside && own && !covers ? [] : [point.textContent];
+    });
+  });
+  expect(faults).toEqual([]);
+});
+
+for (const width of [768, 1440]) {
+  test(`a place at the eastern edge opens its card on the left at ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 768 ? 1024 : 900 });
+    await start(page, home + '?pilih=sumbar-candi-padang-roco');
+    const panel = await box(card(page));
+    const point = await box(place(page, 'Candi Padang Roco'));
+    expect(point.x).toBeGreaterThanOrEqual(panel.x + panel.width);
+    expect(point.x + point.width).toBeLessThanOrEqual(width);
+    const art = await box(page.locator('.scenery'));
+    expect(art.x + art.width).toBeGreaterThanOrEqual(width - 1);
+    // The view switch and the zoom buttons stay usable beside it.
+    const views = await box(page.locator('.views'));
+    const controls = await box(page.locator('.controls'));
+    expect(views.y + views.height).toBeLessThanOrEqual(panel.y);
+    expect(controls.x).toBeGreaterThanOrEqual(panel.x + panel.width);
+  });
+}
+
+test('a point shows its name when asked and opens the same card', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await start(page);
+  const point = place(page, 'Menhir Maek');
+  await expect(point.locator('.label')).toHaveCSS('opacity', '0');
+  await point.hover();
+  await expect(point.locator('.label')).toHaveCSS('opacity', '1');
+  await point.focus();
+  await page.keyboard.press('Enter');
+  await expect(card(page).getByRole('heading')).toHaveText('Menhir Maek');
+  await expect(page).toHaveURL(home + '?pilih=sumbar-menhir-maek');
+  await page.keyboard.press('Escape');
+  await expect(point).toBeFocused();
+});
 
 for (const [device, viewport, touch] of [
   ['phone', { width: 390, height: 844 }, true],
@@ -223,13 +284,21 @@ test.describe('desktop journeys', () => {
     expect(await world(page)).toBe(before);
   });
 
-  test('Tab brings a landmark back into a zoomed view', async ({ page }) => {
+  test('Tab brings each place back into a zoomed view', async ({ page }) => {
     await start(page);
     await page.mouse.move(1300, 200);
     for (let i = 0; i < 8; i++) await page.mouse.wheel(0, -500);
     await page.locator('.skip').focus();
     await page.keyboard.press('Enter');
-    for (const name of names) {
+    // The order of the list: Kota Bukittinggi first, then Kabupaten Agam.
+    for (const name of [
+      'Jam Gadang',
+      'Ngarai Sianok',
+      'Lobang Jepang',
+      'Benteng Fort de Kock',
+      'Janjang Koto Gadang',
+      'Danau Maninjau',
+    ]) {
       await page.keyboard.press('Tab');
       await expect(place(page, name)).toBeFocused();
       const label = await box(place(page, name).locator('.label'));
@@ -243,7 +312,7 @@ test.describe('desktop journeys', () => {
     await start(page);
     const search = page.getByRole('searchbox');
     await search.fill('agam');
-    await expect(page.locator('.results a')).toHaveCount(1);
+    await expect(page.locator('.results a')).toHaveCount(6);
     await search.press('Enter');
     await expect(card(page).getByRole('heading')).toHaveText('Danau Maninjau');
     await page.keyboard.press('Escape');
@@ -252,8 +321,11 @@ test.describe('desktop journeys', () => {
     await search.press('Escape');
     await expect(page.locator('.results')).toHaveCount(0);
     await page.getByRole('link', { name: 'Daftar', exact: true }).click();
-    await expect(page.locator('.listing li')).toHaveCount(names.length);
-    await page.locator('.listing a', { hasText: 'Mentawai' }).click();
+    await expect(page.locator('.listing li')).toHaveCount(77);
+    await page
+      .locator('.listing a')
+      .filter({ has: page.getByText('Kepulauan Mentawai', { exact: true }) })
+      .click();
     await expect(card(page).getByRole('heading')).toHaveText('Kepulauan Mentawai');
     await expect(page.locator('.listing')).toBeHidden();
   });
@@ -295,6 +367,13 @@ test('reduced motion shows the final state at once', async ({ browser }) => {
     baseURL: 'http://127.0.0.1:4331',
   });
   await start(page);
+  const before = await world(page);
+  await page.getByRole('button', { name: '3 tempat, termasuk Pulau Pasumpahan' }).click();
+  const zoomed = await world(page);
+  expect(zoomed).not.toBe(before);
+  await page.waitForTimeout(150);
+  expect(await world(page)).toBe(zoomed);
+  await page.getByRole('button', { name: 'Lihat seluruh peta' }).click();
   await place(page, 'Pantai Air Manis').click();
   await expect(card(page)).toBeVisible();
   const first = await world(page);

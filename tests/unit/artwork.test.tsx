@@ -30,8 +30,8 @@ describe('destination artwork', () => {
     const all = cards();
     const own = all.find((card) => card.includes('/jam-gadang/'))!;
     const other = all.find((card) => card.includes('/other-heritage/'))!;
-    expect(own).toMatch(/jam-gadang-story-480[^"]*\.webp 480w/);
-    expect(own).toMatch(/jam-gadang-story-960[^"]*\.webp 960w/);
+    expect(own).toMatch(/jam-gadang-story-480[^"]*\.webp\S* 480w/);
+    expect(own).toMatch(/jam-gadang-story-960[^"]*\.webp\S* 960w/);
     expect(other).not.toMatch(/\.webp/);
     expect(other).toMatch(/<img[^>]*src="[^"]*(neutral|image\/svg)/);
   });

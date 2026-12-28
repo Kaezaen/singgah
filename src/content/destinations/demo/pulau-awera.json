@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-pulau-awera",
+  "slug": "pulau-awera",
+  "name": "Pulau Awera",
+  "kind": "area",
+  "region": "Kabupaten Kepulauan Mentawai",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 90,
+  "categoryId": "island",
+  "summary": "Air tenang untuk snorkeling di dekat Sipora.",
+  "story": "Perahu dari Tuapejat hanya butuh sekitar 10 menit. Sisi yang tenang cocok untuk snorkeling, sedangkan sisi lainnya punya ombak untuk peselancar.",
+  "sources": [
+    {
+      "publisher": "Popbela",
+      "url": "https://www.popbela.com/lifestyle/travel/5-destinasi-wisata-kepulauan-mentawai-surganya-pencinta-surfing-00-rhrd4-v4fyx5",
+      "supports": "Waktu tempuh, ombak, dan snorkeling"
+    },
+    {
+      "publisher": "Kementerian Keuangan",
+      "url": "https://www.djkn.kemenkeu.go.id/artikel/baca/12877/Yuk-Intip-Eksotisnya-Pesona-Pulau-Mentawai.html",
+      "supports": "Perairan yang tenang"
+    }
+  ],
+  "media": []
+}

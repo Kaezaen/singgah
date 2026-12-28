@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-saribu-rumah-gadang",
+  "slug": "saribu-rumah-gadang",
+  "name": "Saribu Rumah Gadang",
+  "kind": "area",
+  "region": "Kabupaten Solok Selatan",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 15,
+  "categoryId": "village",
+  "summary": "Satu nagari dengan lebih dari seratus rumah gadang.",
+  "story": "Saribu berarti seribu, sedangkan yang tercatat pada 2018 ada 138 rumah. Semuanya berada di Nagari Koto Baru. Salah satunya bernama Rumah Gadang Gajah Maram.",
+  "sources": [
+    {
+      "publisher": "Republika",
+      "url": "https://news.republika.co.id/berita/p6fyf0335/pembenahan-saribu-rumah-gadang-libatkan-bumn",
+      "supports": "138 rumah gadang di Nagari Koto Baru, data 2018"
+    },
+    {
+      "publisher": "kumparanTRAVEL",
+      "url": "https://kumparan.com/kumparantravel/4-pesona-wisata-kawasan-seribu-rumah-gadang-salah-satunya-surau-menara-1yHxZiPmrbQ",
+      "supports": "Rumah Gadang Gajah Maram"
+    }
+  ],
+  "media": []
+}

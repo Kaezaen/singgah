@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-ngalau-indah",
+  "slug": "ngalau-indah",
+  "name": "Ngalau Indah",
+  "kind": "place",
+  "region": "Kota Payakumbuh",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 28,
+  "categoryId": "cave",
+  "summary": "Gua di perbukitan yang dekat dari pusat kota.",
+  "story": "Gua ini berjarak sekitar 4 kilometer dari pusat Payakumbuh, jadi mudah disisipkan ke rencana sehari di kota. Di kawasan yang sama ada Puncak Marajo.",
+  "sources": [
+    {
+      "publisher": "ANTARA Sumbar",
+      "url": "https://sumbar.antaranews.com/berita/271193/seven-of-the-most-attractive-tourist-areas-in-luak-limapuluh",
+      "supports": "Jarak dari pusat kota dan Puncak Marajo"
+    }
+  ],
+  "media": []
+}

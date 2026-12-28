@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-candi-padang-roco",
+  "slug": "candi-padang-roco",
+  "name": "Candi Padang Roco",
+  "kind": "place",
+  "region": "Kabupaten Dharmasraya",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 17,
+  "categoryId": "heritage",
+  "summary": "Kompleks candi bata di dekat Batang Hari.",
+  "story": "Candi-candi ini berada di Siguntur, bekas wilayah Kerajaan Dharmasraya. Di sini ditemukan prasasti bertarikh 1286 yang menjadi alas arca Amoghapasa. Prasastinya kini disimpan di Museum Nasional, Jakarta.",
+  "sources": [
+    {
+      "publisher": "The Jakarta Post",
+      "url": "https://www.thejakartapost.com/news/2014/01/04/the-hidden-glory-dharmasraya-kingdom",
+      "supports": "Letak di Siguntur, bekas Kerajaan Dharmasraya, dan penyeberangan Batang Hari"
+    },
+    {
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Padang_Roco_Inscription",
+      "supports": "Tahun prasasti, alas arca Amoghapasa, dan lokasi penyimpanan"
+    }
+  ],
+  "media": []
+}

@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-kelok-sembilan",
+  "slug": "kelok-sembilan",
+  "name": "Kelok Sembilan",
+  "kind": "area",
+  "region": "Kabupaten Lima Puluh Kota",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 58,
+  "categoryId": "landscape",
+  "summary": "Jalan berkelok di antara dua cagar alam.",
+  "story": "Jalan ini menghubungkan Sumatera Barat dengan Riau, sekitar 30 kilometer di timur Payakumbuh. Bukit di kiri dan kanannya termasuk cagar alam. Berhentilah hanya di tempat yang aman.",
+  "sources": [
+    {
+      "publisher": "ANTARA Sumbar",
+      "url": "https://sumbar.antaranews.com/berita/271193/seven-of-the-most-attractive-tourist-areas-in-luak-limapuluh",
+      "supports": "Letak, fungsi jalan, dan dua cagar alam"
+    }
+  ],
+  "media": []
+}

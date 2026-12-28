@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-agrowisata-payo",
+  "slug": "agrowisata-payo",
+  "name": "Agrowisata Batu Patah Payo",
+  "kind": "area",
+  "region": "Kota Solok",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 75,
+  "categoryId": "farm",
+  "summary": "Kebun krisan di atas Kota Solok.",
+  "story": "Payo lebih sejuk daripada pusat kotanya, cocok untuk bunga krisan. Dari sini terlihat sawah dan Danau Singkarak di kejauhan.",
+  "sources": [
+    {
+      "publisher": "Good News From Indonesia",
+      "url": "https://www.goodnewsfromindonesia.id/2024/04/01/bunga-krisan-dari-agrowisata-batu-patah-payo-menjadi-daya-tarik-konsumen-luar-daerah",
+      "supports": "Bunga krisan"
+    },
+    {
+      "publisher": "Orami",
+      "url": "https://www.orami.co.id/magazine/wisata-solok",
+      "supports": "Pemandangan sawah dan Danau Singkarak"
+    }
+  ],
+  "media": []
+}

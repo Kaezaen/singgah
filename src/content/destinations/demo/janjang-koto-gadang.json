@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-janjang-koto-gadang",
+  "slug": "janjang-koto-gadang",
+  "name": "Janjang Koto Gadang",
+  "kind": "place",
+  "region": "Kota Bukittinggi",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 52,
+  "categoryId": "landscape",
+  "summary": "Ratusan anak tangga menyeberangi Ngarai Sianok.",
+  "story": "Tangga berpagar tembok ini menghubungkan dasar ngarai dengan Nagari Koto Gadang. Pakai sepatu yang nyaman, lalu berhenti sesekali untuk melihat tebing di seberang.",
+  "sources": [
+    {
+      "publisher": "Liputan6",
+      "url": "https://www.liputan6.com/hot/read/6291659/15-rekomendasi-wisata-keluarga-di-bukittinggi-2026-liburan-seru-yang-bikin-betah",
+      "supports": "Jalur dari dasar ngarai ke Koto Gadang"
+    },
+    {
+      "publisher": "Trip.com",
+      "url": "https://id.trip.com/guide/attraction/tempat-wisata-populer-di-bukittinggi.html",
+      "supports": "Jalur anak tangga dan panorama"
+    }
+  ],
+  "media": []
+}

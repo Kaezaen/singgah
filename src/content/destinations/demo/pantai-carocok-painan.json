@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-pantai-carocok-painan",
+  "slug": "pantai-carocok-painan",
+  "name": "Pantai Carocok Painan",
+  "kind": "place",
+  "region": "Kabupaten Pesisir Selatan",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 71,
+  "categoryId": "coast",
+  "summary": "Pantai dengan jembatan ke Pulau Batu Kereta.",
+  "story": "Kamu bisa berjalan kaki ke Pulau Batu Kereta tanpa naik perahu. Pulau Cingkuak menunggu sedikit lebih jauh di seberang.",
+  "sources": [
+    {
+      "publisher": "Good News From Indonesia",
+      "url": "https://www.goodnewsfromindonesia.id/cerita-dari-kawan/tren/festival-langkisau-dan-pesisir-selatan",
+      "supports": "Jembatan ke Pulau Batu Kereta dan Pulau Cingkuak"
+    }
+  ],
+  "media": []
+}

@@ -1,0 +1,21 @@
+{
+  "id": "sumbar-air-terjun-proklamator",
+  "slug": "air-terjun-proklamator",
+  "name": "Air Terjun Proklamator",
+  "kind": "place",
+  "region": "Kabupaten Tanah Datar",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 40,
+  "categoryId": "waterfall",
+  "summary": "Namanya diambil dari kelompok pencinta alam kampus.",
+  "story": "Mahasiswa pencinta alam Universitas Bung Hatta menemukan air terjun ini saat menjelajah Lembah Anai, lalu menamainya seperti nama kelompok mereka. Alirannya punya tujuh tingkat, dan pengunjung diarahkan ke tingkat ketiga. Pastikan jalurnya sudah aman sebelum berangkat.",
+  "sources": [
+    {
+      "publisher": "Good News From Indonesia",
+      "url": "https://www.goodnewsfromindonesia.id/2025/12/05/air-terjun-proklamator-pesona-alam-tersembunyi-di-lembah-anai",
+      "supports": "Asal nama, tujuh tingkat aliran, dan tingkat ketiga yang dibuka"
+    }
+  ],
+  "media": []
+}

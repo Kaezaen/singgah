@@ -1,0 +1,26 @@
+{
+  "id": "sumbar-rimbo-panti",
+  "slug": "rimbo-panti",
+  "name": "Rimbo Panti",
+  "kind": "area",
+  "region": "Kabupaten Pasaman",
+  "provinceId": "sumbar",
+  "status": "demo",
+  "order": 87,
+  "categoryId": "spring",
+  "summary": "Hutan tua dengan sumber air panas.",
+  "story": "Sebagian kawasannya dibuka sebagai taman wisata alam. Selebihnya cagar alam dan bagian dari lanskap harimau sumatra, jadi tetaplah di area pengunjung.",
+  "sources": [
+    {
+      "publisher": "Jurnal Pendidikan Tambusai",
+      "url": "https://jptam.org/index.php/jptam/article/download/2926/2746/6265",
+      "supports": "Cagar alam dan sumber air panas"
+    },
+    {
+      "publisher": "Mongabay Indonesia",
+      "url": "https://mongabay.co.id/2025/11/22/membaca-pasaman-dari-candi-air-dan-harimau-sumatera/amp/",
+      "supports": "Lanskap harimau sumatra"
+    }
+  ],
+  "media": []
+}
