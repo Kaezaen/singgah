@@ -1,4 +1,5 @@
 import { test, expect, type Locator, type Page } from '@playwright/test';
+import { visits } from './visits';
 
 const home = '/sumatera-barat/';
 const names = [
@@ -188,6 +189,7 @@ for (const [device, viewport, touch] of [
   test.describe(device, () => {
     test.use({ viewport, hasTouch: touch });
     test(`every landmark opens its card in the clear on ${device}`, async ({ page }) => {
+      test.slow();
       await start(page);
       for (const name of names) {
         await press(page, name, touch);
@@ -255,14 +257,64 @@ test.describe('desktop journeys', () => {
   test('details expand in the card and lead to the full story and back', async ({ page }) => {
     await start(page);
     await press(page, 'Istano Basa Pagaruyung');
-    await expect(card(page).getByText('Belum diverifikasi')).toHaveCount(0);
+    const route = page.getByRole('link', { name: 'Buka rute ke Istano Basa Pagaruyung' });
+    const today = visits.get('istano-basa-pagaruyung')!;
+    await expect(card(page).locator('.facts')).toHaveCount(0);
+    await expect(route).toHaveCount(0);
     await card(page).getByRole('button', { name: 'Lihat detail' }).click();
-    await expect(card(page).getByText('Belum diverifikasi')).toHaveCount(2);
+    // The story page repeats the same lines, so both are read the same way.
+    const read = async (area: Locator) => {
+      for (const { label, value, checked } of today.facts) {
+        const line = area.locator('.facts > div').filter({ hasText: label });
+        await expect(line).toContainText(value);
+        const source = line.getByRole('link');
+        await expect(source).toHaveCount(checked ? 1 : 0);
+        if (!checked) continue;
+        await expect(source).toHaveText(`${checked.publisher} · dicek ${checked.on}`);
+        await expect(source).toHaveAttribute('href', checked.url);
+      }
+      await expect(route).toHaveCount(today.route ? 1 : 0);
+      if (!today.route) return;
+      await expect(route).toHaveAttribute('href', today.route);
+      await expect(route).toHaveAttribute('target', '_blank');
+    };
+    await read(card(page));
     await expect(card(page).getByRole('link', { name: 'Indonesia Travel' })).toBeAttached();
+    // The card follows no link for half a second after it unfolds.
+    await page.waitForTimeout(600);
     await card(page).getByRole('link', { name: 'Buka halaman lengkap' }).click();
     await expect(page).toHaveURL(home + 'tempat/istano-basa-pagaruyung/');
+    await read(page.locator('.visit'));
     await page.getByRole('link', { name: 'Kembali ke peta' }).click();
     await expect(card(page).getByRole('heading')).toHaveText('Istano Basa Pagaruyung');
+  });
+
+  test('sources that stand below each other are easy to tap', async ({ page }) => {
+    await start(page, home + '?pilih=sumbar-masjid-raya-sumatera-barat');
+    await card(page).getByRole('button', { name: 'Lihat detail' }).click();
+    const { notice, facts } = visits.get('masjid-raya-sumatera-barat')!;
+    const links = await card(page).locator('dd a, .notice a').all();
+    // One for every checked line and two for the story.
+    expect(links).toHaveLength([notice, ...facts].filter((line) => line?.checked).length + 2);
+    for (const link of links) expect((await box(link)).height).toBeGreaterThanOrEqual(24);
+  });
+
+  test('what nobody checked stays open, and an area never offers directions', async ({ page }) => {
+    const unknown = card(page).getByText('Belum diverifikasi');
+    const open = (slug: string) =>
+      visits.get(slug)!.facts.filter(({ value }) => value === 'Belum diverifikasi').length;
+    const route = card(page).getByRole('link', { name: /Buka rute/ });
+    await start(page);
+    await press(page, 'Pantai Air Manis');
+    await card(page).getByRole('button', { name: 'Lihat detail' }).click();
+    await expect(unknown).toHaveCount(open('pantai-air-manis'));
+    await expect(route).toHaveCount(visits.get('pantai-air-manis')!.route ? 1 : 0);
+    await start(page, home + '?pilih=sumbar-kelok-sembilan');
+    await card(page).getByRole('button', { name: 'Lihat detail' }).click();
+    await expect(unknown).toHaveCount(open('kelok-sembilan'));
+    await expect(route).toHaveCount(0);
+    await page.goto(home + 'tempat/pantai-gandoriah/');
+    await expect(page.getByRole('heading', { name: 'Sebelum berangkat' })).toHaveCount(0);
   });
 
   test('drag and wheel move only the map', async ({ page }) => {
@@ -335,6 +387,38 @@ test.describe('desktop journeys', () => {
     await expect(page.locator('.listing')).toBeHidden();
   });
 
+  test('a press on a search result opens the place, in Safari too', async ({ page }) => {
+    await start(page);
+    const search = page.getByRole('searchbox');
+    await search.fill('agam');
+    const result = await box(page.locator('.results a').first());
+    await page.mouse.move(result.x + 40, result.y + result.height / 2);
+    await page.mouse.down();
+    // Safari never focuses a pressed link. A field that lets go here closes the list too early.
+    await expect(search).toBeFocused();
+    await page.mouse.up();
+    await expect(card(page).getByRole('heading')).toHaveText('Danau Maninjau');
+    await expect(page.locator('.results')).toHaveCount(0);
+  });
+
+  test('the list opens again after a result went to a tab of its own', async ({
+    page,
+    context,
+  }) => {
+    await start(page);
+    const search = page.getByRole('searchbox');
+    await search.fill('agam');
+    const tab = context.waitForEvent('page');
+    await page
+      .locator('.results a')
+      .first()
+      .click({ modifiers: ['Control'] });
+    await expect(await tab).toHaveURL(home + 'kawasan/danau-maninjau/');
+    await expect(page.locator('.results')).toHaveCount(0);
+    await search.click();
+    await expect(page.locator('.results li')).toHaveCount(77);
+  });
+
   test('saved places survive a reload', async ({ page }) => {
     await start(page);
     await page.getByRole('button', { name: 'Simpanan' }).click();
@@ -364,6 +448,114 @@ test.describe('desktop journeys', () => {
     }
   });
 });
+
+for (const [width, height] of [
+  [402, 714],
+  [402, 874],
+  [844, 390],
+  [1280, 720],
+  [1440, 900],
+] as const) {
+  test(`an unfolded card shows its rule before the story at ${width}x${height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await start(page, home + '?pilih=sumbar-kelok-sembilan');
+    await card(page).getByRole('button', { name: 'Lihat detail' }).click();
+    const rule = card(page).getByText(visits.get('kelok-sembilan')!.notice!.value);
+    // A phone on its side has room for little more than the name. There it takes one scroll.
+    if (height < 500) {
+      const text = await box(card(page).locator('.card-body'));
+      await page.mouse.move(text.x + text.width / 2, text.y + text.height / 2);
+      await page.mouse.wheel(0, 120);
+    }
+    await expect(rule).toBeInViewport({ ratio: 1 });
+  });
+}
+
+for (const [width, height, room] of [
+  [375, 553, 280],
+  [640, 360, 160],
+  [667, 375, 160],
+  [844, 390, 190],
+  [1280, 560, 220],
+  [1366, 633, 290],
+] as const) {
+  test(`an unfolded card leaves room to read at ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await start(page, home + '?pilih=sumbar-masjid-raya-sumatera-barat');
+    await card(page).getByRole('button', { name: 'Lihat detail' }).click();
+    await expect(card(page).getByRole('link', { name: 'Buka halaman lengkap' })).toBeAttached();
+    expect((await box(card(page).locator('.card-body'))).height).toBeGreaterThan(room);
+    if (await card(page).locator('figure').isVisible()) return;
+    // Without a picture above them, the words end before the close button.
+    const facts = await box(card(page).locator('.facts'));
+    const close = await box(card(page).locator('.card-close'));
+    expect(facts.x + facts.width).toBeLessThanOrEqual(close.x);
+  });
+}
+
+test('a price never breaks on a phone on its side', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await start(page, home + '?pilih=sumbar-istano-basa-pagaruyung');
+  await card(page).getByRole('button', { name: 'Lihat detail' }).click();
+  const [drawn, written] = await card(page)
+    .locator('.facts dd')
+    .nth(1)
+    .evaluate((value) => {
+      const words = document.createRange();
+      words.selectNodeContents(value.firstChild!);
+      const lines = new Set(Array.from(words.getClientRects(), ({ top }) => Math.round(top)));
+      return [lines.size, value.firstChild!.textContent!.split('\n').length];
+    });
+  expect(drawn).toBe(written);
+});
+
+for (const [width, height] of [
+  [402, 874],
+  [1280, 720],
+  [1440, 900],
+] as const) {
+  test(`directions open on purpose and never by a double click at ${width}x${height}`, async ({
+    page,
+    context,
+  }) => {
+    test.slow();
+    const opened: string[] = [];
+    context.on('page', (tab) => opened.push(tab.url()));
+    // Nothing here may reach the network.
+    await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => route.fulfill({ body: '' }));
+    await page.setViewportSize({ width, height });
+    // At 1280x720 the lower edge of the first button lies where the directions appear. The sources
+    // of Lobang Jepang lie below its middle on both wide screens.
+    for (const [id, part] of [
+      ['jam-gadang', 0.1],
+      ['jam-gadang', 0.5],
+      ['jam-gadang', 0.95],
+      ['lobang-jepang', 0.5],
+    ] as const) {
+      const address = `${home}?pilih=sumbar-${id}`;
+      await start(page, address);
+      const more = await box(card(page).getByRole('button', { name: 'Lihat detail' }));
+      const spot = [more.x + more.width / 2, more.y + more.height * part] as const;
+      // Two clicks 240 ms apart, the pace of a hand. One call, so a busy computer adds nothing.
+      await page.mouse.click(...spot, { clickCount: 2, delay: 120 });
+      await page.waitForTimeout(100);
+      expect(opened, `${id} at ${part}`).toEqual([]);
+      await expect(page).toHaveURL(address);
+    }
+    test.skip(!visits.get('jam-gadang')!.route, 'Jam Gadang has no current entrance.');
+    await start(page, home + '?pilih=sumbar-jam-gadang');
+    await card(page).getByRole('button', { name: 'Lihat detail' }).click();
+    const route = card(page).getByRole('link', { name: /Buka rute/ });
+    expect((await box(route)).height).toBeGreaterThanOrEqual(44);
+    await page.waitForTimeout(600);
+    const tab = context.waitForEvent('page');
+    await route.click();
+    await expect(await tab).toHaveURL(/^https:\/\/www\.google\.com\/maps\/dir\/\?api=1/);
+    await expect(card(page).getByRole('heading')).toHaveText('Jam Gadang');
+  });
+}
 
 test('reduced motion shows the final state at once', async ({ browser }) => {
   const page = await browser.newPage({

@@ -9,7 +9,7 @@
   "order": 58,
   "categoryId": "landscape",
   "summary": "Jalan berkelok di antara dua cagar alam.",
-  "story": "Jalan ini menghubungkan Sumatera Barat dengan Riau, sekitar 30 kilometer di timur Payakumbuh. Bukit di kiri dan kanannya termasuk cagar alam. Berhentilah hanya di tempat yang aman.",
+  "story": "Jalan ini menghubungkan Sumatera Barat dengan Riau, sekitar 30 kilometer di timur Payakumbuh. Bukit di kiri dan kanannya termasuk cagar alam. Nikmati pemandangannya dari kursi penumpang.",
   "sources": [
     {
       "publisher": "ANTARA Sumbar",
@@ -17,5 +17,17 @@
       "supports": "Letak, fungsi jalan, dan dua cagar alam"
     }
   ],
-  "media": []
+  "media": [],
+  "practical": {
+    "notice": {
+      "value": "Jangan berhenti atau parkir di jembatan layangnya.",
+      "source": {
+        "publisher": "ANTARA",
+        "url": "https://www.antaranews.com/berita/4057716/gubernur-sumbar-pengendara-dilarang-parkir-di-fly-over-kelok-sembilan",
+        "supports": "Larangan berhenti dan parkir dari pemerintah daerah, 14 April 2024. Polisi masih menegur pelanggar pada 20 Maret 2026"
+      },
+      "checkedOn": "2026-12-29",
+      "reviewBy": "2027-06-30"
+    }
+  }
 }

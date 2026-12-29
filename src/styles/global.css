@@ -328,6 +328,78 @@ img {
   min-height: 44px;
   font-weight: var(--weight-action);
 }
+/* What to know before leaving, on the card and on the story page. */
+.notice {
+  display: flex;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 16px;
+  background: var(--kept);
+  line-height: 1.45;
+}
+.notice svg {
+  flex: none;
+}
+.notice p {
+  color: var(--ink);
+  font-weight: var(--weight-action);
+}
+.facts {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.facts dt {
+  color: var(--text);
+}
+.facts dd {
+  /* In a narrow row the value moves below its label, so a price never breaks. */
+  flex: 1 1 max(55%, 12em);
+  margin: 0;
+  font-weight: var(--weight-action);
+  text-align: right;
+  /* Prices stand on lines of their own. */
+  white-space: pre-line;
+}
+:is(.notice, .facts) .checked {
+  display: block;
+  min-height: 0;
+  padding-block: 3px;
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-body);
+  line-height: 1.4;
+}
+a.route {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 50px;
+  padding-inline: 22px;
+  border-radius: 16px;
+  background: var(--action);
+  box-shadow: var(--shadow-action);
+  color: var(--card);
+  font-weight: var(--weight-action);
+  text-decoration: none;
+}
+a.route:hover {
+  background: var(--ink);
+}
+.visit > * + * {
+  margin-top: var(--space-3);
+}
+.visit .route {
+  max-width: 24rem;
+}
 
 @media (min-width: 60rem) {
   .postcard .picture {

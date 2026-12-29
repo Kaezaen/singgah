@@ -18,7 +18,8 @@ import beach from '../../src/content/destinations/demo/pantai-air-manis.json';
 
 const province = provinceSchema.parse(provinceData);
 const categories = [heritage, lake, coast].map((c) => categorySchema.parse(c));
-const place = destinationSchema.parse(clock);
+// These tests travel in time, so the dates of the real facts stay out of the fixture.
+const place = destinationSchema.parse({ ...clock, practical: undefined, entrance: undefined });
 const area = destinationSchema.parse(water);
 const shore = destinationSchema.parse(beach);
 const demo = [place, area, shore];
@@ -38,7 +39,14 @@ const published = {
   review: { ...dates, reviewer: 'Fixture' },
   sources: [source],
 };
-const entrance = { latitude: 11, longitude: 120, verified: true, source, ...dates };
+const entrance = {
+  name: 'Fixture gate',
+  latitude: 11,
+  longitude: 120,
+  verified: true,
+  source,
+  ...dates,
+};
 const anchor = { x: 1500, y: 950, level: 'province', variant: 'fixture' };
 
 describe('record validation', () => {
@@ -86,6 +94,7 @@ describe('record validation', () => {
     { entrance: { ...entrance, latitude: '1' } },
     { entrance: { ...entrance, verified: false } },
     { entrance: { ...entrance, source: undefined } },
+    { entrance: { ...entrance, name: undefined } },
     { entrance: anchor },
     { kind: 'area', entrance },
     { kind: 'area', areaId: area.id },

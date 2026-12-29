@@ -22,5 +22,27 @@
       "supports": "Letak dan lembah yang subur"
     }
   ],
-  "media": []
+  "media": [],
+  "practical": {
+    "hours": {
+      "value": "Setiap hari 08.00–17.00",
+      "source": {
+        "publisher": "Sisparnas",
+        "url": "https://sisparnas.kemenpar.go.id/p/64372",
+        "supports": "Jam operasional, diverifikasi dinas pariwisata. Halamannya tidak bertanggal"
+      },
+      "checkedOn": "2026-12-29",
+      "reviewBy": "2027-03-31"
+    },
+    "fees": {
+      "value": "Rp5.000",
+      "source": {
+        "publisher": "Sisparnas",
+        "url": "https://sisparnas.kemenpar.go.id/p/64372",
+        "supports": "Harga tiket masuk 5000, diverifikasi dinas pariwisata. Halamannya tidak menyebut per orang dan tidak bertanggal"
+      },
+      "checkedOn": "2026-12-29",
+      "reviewBy": "2027-03-31"
+    }
+  }
 }

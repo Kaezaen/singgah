@@ -17,5 +17,17 @@
       "supports": "Letak di Samudra Hindia, empat pulau utama, dan reputasi selancar"
     }
   ],
-  "media": []
+  "media": [],
+  "practical": {
+    "notice": {
+      "value": "Peselancar membayar retribusi. Mancanegara Rp2.000.000 ditambah administrasi Rp20.000, domestik Rp500.000 per kunjungan.",
+      "source": {
+        "publisher": "Fajar Sumbar",
+        "url": "https://www.fajarsumbar.com/2026/05/retribusi-surfing-mentawai-resmi.html",
+        "supports": "Retribusi selancar menurut kepala dinas pariwisata, 4 Mei 2026"
+      },
+      "checkedOn": "2026-12-29",
+      "reviewBy": "2027-06-30"
+    }
+  }
 }

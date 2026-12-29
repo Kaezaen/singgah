@@ -23,9 +23,9 @@ Open the URL printed by Astro, normally [Sumatera Barat](http://localhost:4321/s
 | Public, the default | `pnpm dev`      | `pnpm build` → `dist/`           | `pnpm preview`                  |
 | Explicit demo       | `pnpm dev:demo` | `pnpm build:demo` → `dist-demo/` | `pnpm preview:demo`             |
 
-Public pages currently show an empty directory. No destination has publication evidence. Demo mode adds the map with five examples, a visible Demo notice and a noindex directive. Never publish the demo directory. Both modes exclude drafts. Rebuild after editing content and before using preview. Serve builds over HTTP.
+Public pages currently show an empty directory. No destination has publication evidence. Demo mode adds the map with 77 places, a visible Demo notice and a noindex directive. Never publish the demo directory. Both modes exclude drafts. Rebuild after editing content and before using preview. Serve builds over HTTP.
 
-| Demo story             | Static URL                                       |
+| Landmark story         | Static URL                                       |
 | ---------------------- | ------------------------------------------------ |
 | Jam Gadang             | `/sumatera-barat/tempat/jam-gadang/`             |
 | Danau Maninjau         | `/sumatera-barat/kawasan/danau-maninjau/`        |
@@ -54,7 +54,7 @@ pnpm check
 | `pnpm art`          | Repaint the public cover in headless Chromium and overwrite its WebP exports. Add scene names, such as `cover-wide`, to repaint only those. |
 | `pnpm test:browser` | Test existing builds with Chromium and scan files in both output directories for hidden records. Run both builds first.                     |
 
-For a manual check, disable JavaScript, open the demo, press Tab and Enter on the skip link and open a story. Use **Kembali ke peta** and open Danau Maninjau from **Daftar**. Its member section explains that there are no individual places yet. Switch to public preview and confirm the five detail URLs return 404.
+For a manual check, disable JavaScript, open the demo, press Tab and Enter on the skip link and open a story. Use **Kembali ke peta** and open Danau Maninjau from **Daftar**. Its section “Sebelum berangkat” warns about the road, and its member section lists Museum Rumah Kelahiran Buya Hamka. Switch to public preview and confirm the five detail URLs return 404.
 
 ## Stack and structure
 
@@ -69,8 +69,8 @@ src/
   assets/cover/        Province cover in three compositions, both editions
   assets/demo/         Map, landmark and place pictures, demo edition only
   assets/              Logo and neutral fallback SVGs
-  catalog/             Record schemas, relationship checks, artwork and map registries
-  components/          Reusable region label and destination artwork
+  catalog/             Record schemas, relationship checks, visit facts, artwork and map registries
+  components/          Region label, destination artwork, and visit facts with the route link
   content/             Province, category and destination JSON records
   content.config.ts    Astro collection loaders
   features/explorer/   Map, camera, search, list and card, plus the public cover and directory
@@ -79,7 +79,7 @@ src/
   styles/              Tokens and responsive styles
   utils/               Shared route parameters and links
 tests/
-  unit/                Vitest data, route and artwork checks
+  unit/                Vitest data, visit fact, route and artwork checks
   browser/             Playwright journeys and output inspection
 docs/singgah/          Product decisions, storyboard, asset plan and evidence
 ```
@@ -94,8 +94,9 @@ The map and its five landmarks were supplied by Adit and made with ChatGPT. The 
 
 - Keep stable IDs separate from localized slugs. Astro keys its store by file path so conflicting slugs reach validation. Destination IDs are global and slugs are unique within a province, across places and areas.
 - Use one JSON file per object. Keep examples in `src/content/destinations/demo/` with `status: "demo"`. Put editorial files outside that folder, starting with `status: "draft"`. Register provinces and categories before referencing them. These two collections define the public directory structure.
-- Only places can reference an area in their own province. A visible place must have a visible parent. Only a place can carry an independently verified entrance. Illustration anchors use canvas units and never supply geographic coordinates.
+- Only places can reference an area in their own province. A visible place must have a visible parent. Only a place can carry an entrance. It needs a `name` that visitors recognise on the spot, because the card shows it above **Buka rute**. Illustration anchors use canvas units and never supply geographic coordinates.
 - Publishing requires a source with a URL, publisher and supported claim, plus a named reviewer, a completed check date and a later review deadline. Record attribution and rights evidence for each editorial media item. Editorial review remains a human responsibility.
-- Omit unknown facts. Optional hours, fees, facilities, accessibility and entrances each require evidence and review dates. After its review date, advice becomes a prompt to ask the operator and an entrance disappears at the next build. Keep unpublished media out of `public/`, which Astro copies verbatim.
-- Seventy-two researched places appear in the demo edition only. None is verified. Read the [research note](docs/singgah/research/sumatera-barat-places.md) before publishing one.
+- Omit unknown facts. An optional notice, hours, fees, facilities, accessibility and an entrance each require evidence and review dates. The notice is for a rule or a warning, never for advertising. After its review date, advice becomes a prompt to ask and an entrance disappears at the next build.
+- `src/catalog/visit.ts` alone decides how facts read. The card and the story page both use it. It shows the notice, hours, fees and the entrance. Facilities and accessibility reach no page yet. Put a price on a line of its own with `\n`. When a record gains a fact, open its source first, then add the record to the list in `tests/unit/research.test.ts`. `tests/unit/visit.test.ts` quotes Istano Basa Pagaruyung, Kelok Sembilan and Danau Maninjau and expects Pantai Air Manis to hold only an entrance, so it follows when their facts change. Keep unpublished media out of `public/`, which Astro copies verbatim.
+- Seventy-two researched places appear in the demo edition only. None is verified. Read the [research note](docs/singgah/research/sumatera-barat-places.md) before publishing one. Eleven demo records carry checked facts, and five of them an entrance that Adit picked on a map. The [visit facts](docs/singgah/research/visit-facts.md) hold the evidence and the open questions.
 - Both route generators consume the same filtered catalog. For coverage and remaining work, see the [progress log](docs/singgah/progress.md).

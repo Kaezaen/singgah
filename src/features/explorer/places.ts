@@ -1,12 +1,12 @@
 import { artwork } from 'virtual:destination-art';
 import type { Picture } from '../../catalog/art';
 import type { Landmark, MapPoint, ProvinceMap } from '../../catalog/map';
-import type { Fact } from '../../catalog/schema';
-import { OVERDUE, type ProvinceCatalog } from '../../catalog/validate';
+import type { ProvinceCatalog } from '../../catalog/validate';
+import { membersOf, visit, type Visit } from '../../catalog/visit';
 import { destinationPath } from '../../utils/routes';
 
 /** What the explorer needs to know about one entry. Everything here is sent to the browser. */
-export interface Place {
+export interface Place extends Visit {
   id: string;
   name: string;
   region: string;
@@ -18,13 +18,7 @@ export interface Place {
   /** A place stands on the map as a landmark or as a point, never both. */
   landmark?: Landmark;
   point?: MapPoint;
-  facts: { label: string; value: string }[];
   sources: { publisher: string; url: string }[];
-}
-
-function advice(fact?: Fact | typeof OVERDUE) {
-  if (!fact) return 'Belum diverifikasi';
-  return fact === OVERDUE ? 'Tanyakan ke pengelola' : fact.value;
 }
 
 /** Keeps a region together. Regions follow their first place, so the famous ones stay on top. */
@@ -52,15 +46,7 @@ export function explorerPlaces(
     categoryId: entry.categoryId,
     landmark: landmarks[entry.id],
     point: landmarks[entry.id] ? undefined : points[entry.id],
-    facts: [
-      { label: 'Jam buka', value: advice(entry.practical?.hours) },
-      { label: 'Tiket masuk', value: advice(entry.practical?.fees) },
-      {
-        label: 'Petunjuk arah',
-        value:
-          entry.kind === 'place' ? 'Menunggu titik masuk dicek' : 'Pilih tempat di kawasan ini',
-      },
-    ],
+    ...visit(entry, membersOf(entry, destinations)),
     sources: entry.sources.map(({ publisher, url }) => ({ publisher, url })),
   }));
 }

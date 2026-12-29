@@ -6,6 +6,8 @@ import type { ProvinceCatalog } from '../../../catalog/validate';
 import { destinationParams, destinationPath, provincePath } from '../../../utils/routes';
 import { DestinationArt } from '../../../components/DestinationArt';
 import { Region } from '../../../components/Region';
+import { Facts, Notice, Route } from '../../../components/Visit';
+import { known, membersOf, visit } from '../../../catalog/visit';
 
 export async function getStaticPaths() {
   return (await loadCatalog()).flatMap(({ province, destinations }) =>
@@ -14,7 +16,7 @@ export async function getStaticPaths() {
       props: {
         province,
         destination,
-        members: destinations.filter((d) => d.kind === 'place' && d.areaId === destination.id),
+        members: membersOf(destination, destinations),
       },
     })),
   );
@@ -26,6 +28,7 @@ interface Props {
   members: Entry[];
 }
 const { province, destination, members } = Astro.props;
+const { notice, facts, route } = visit(destination, members);
 const map = maps[province.id];
 const onMap = Boolean(map?.landmarks[destination.id] ?? map?.points[destination.id]);
 const back = provincePath(province) + (onMap ? `?pilih=${destination.id}` : '#destinasi');
@@ -63,6 +66,14 @@ const back = provincePath(province) + (onMap ? `?pilih=${destination.id}` : '#de
         <h1>{destination.name}</h1>
         <p class="lead">{destination.summary}</p>
         <p>{destination.story}</p>
+        {known(destination) && (
+          <section class="visit">
+            <h2>Sebelum berangkat</h2>
+            {notice && <Notice {...notice} />}
+            <Facts facts={facts} />
+            {route && <Route href={route} name={destination.name} />}
+          </section>
+        )}
         {destination.kind === 'area' && (
           <section class="members">
             <h2>Tempat di kawasan ini</h2>

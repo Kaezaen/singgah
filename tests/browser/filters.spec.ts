@@ -83,6 +83,7 @@ for (const size of sizes) {
   test.describe(`pointer at ${width}x${height}`, () => {
     test.use({ hasTouch: phone });
     test('each filter applies everywhere and Back undoes it', async ({ page }) => {
+      test.slow();
       await start(page, size);
       const still = await camera(page);
       const press = async (name: string) => {

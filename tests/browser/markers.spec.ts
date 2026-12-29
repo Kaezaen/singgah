@@ -190,6 +190,19 @@ test('the note gives way to a picked place in its corner', async ({ page }) => {
 
 test.describe('at three pixels per point', () => {
   test.use({ deviceScaleFactor: 3 });
+  test('the first view of a phone takes less than 1.5 MB', async ({ page }) => {
+    await start(page, [390, 844]);
+    await page.waitForLoadState('networkidle');
+    const bytes = await page.evaluate(() =>
+      [...performance.getEntriesByType('navigation'), ...performance.getEntriesByType('resource')]
+        .map((entry) => (entry as PerformanceResourceTiming).transferSize)
+        .reduce((sum, size) => sum + size, 0),
+    );
+    // Text is not compressed here. An empty reading would mean that nothing was measured.
+    expect(bytes).toBeGreaterThan(1_000_000);
+    expect(bytes).toBeLessThan(1_500_000);
+  });
+
   test('the largest landmarks load only after zooming in', async ({ page }) => {
     const largest = /-mark-(750|900|1080|1110|1380)\./;
     const loaded: string[] = [];

@@ -33,6 +33,8 @@ const fact = z.strictObject({ value: text, source, ...dates }).refine(validWindo
 
 const entrance = z
   .strictObject({
+    /** What stands there, such as a gate or a street. Visitors read it above the directions. */
+    name: text,
     latitude: z.number().min(-90).max(90),
     longitude: z.number().min(-180).max(180),
     verified: z.literal(true),
@@ -64,6 +66,8 @@ const fields = {
   anchors: z.array(anchor).default([]),
   practical: z
     .strictObject({
+      /** A rule or a warning to read before leaving. */
+      notice: fact.optional(),
       hours: fact.optional(),
       fees: fact.optional(),
       facilities: fact.optional(),

@@ -64,7 +64,9 @@ export const SearchBox = memo(function SearchBox(props: Props) {
         />
       </label>
       {open && (
-        <div className="results">
+        // Safari never focuses a pressed link. Without this the field lets go of the focus, and the
+        // list closes before the click arrives.
+        <div className="results" onMouseDown={(event) => event.preventDefault()}>
           <p role="status">
             {found.length ? `${found.length} tempat` : 'Tidak ada tempat yang cocok'}
             {filter && ` di ${filter.name}`}
@@ -78,6 +80,8 @@ export const SearchBox = memo(function SearchBox(props: Props) {
                     href={place.href}
                     onClick={(event) => {
                       finish();
+                      // Or the next click on the field, which opens the list by its focus, does nothing.
+                      input.current?.blur();
                       onChoose(place, event);
                     }}
                   >

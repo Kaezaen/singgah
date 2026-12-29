@@ -40,13 +40,33 @@ describe('explorer places', () => {
   });
 
   it('never implies opening hours, fees or directions without evidence', () => {
-    for (const { id, facts, href } of places) {
-      const { kind } = entries.find((entry) => entry.id === id)!;
-      expect(facts.map(({ value }) => value).slice(0, 2)).toEqual([
-        'Belum diverifikasi',
-        'Belum diverifikasi',
-      ]);
-      expect(facts[2]!.value).toMatch(kind === 'place' ? /Menunggu/ : /Pilih tempat/);
+    for (const { id, notice, facts, route, href } of places) {
+      const entry = entries.find((record) => record.id === id)!;
+      const { practical } = entry;
+      const [hours, fees, direction] = facts;
+      expect(hours!.value, id).toBe(practical?.hours?.value ?? 'Belum diverifikasi');
+      expect(fees!.value, id).toBe(practical?.fees?.value ?? 'Belum diverifikasi');
+      expect(notice?.value, id).toBe(practical?.notice?.value);
+      expect(notice?.checked?.url, id).toBe(practical?.notice?.source.url);
+      const entrance = entry.kind === 'place' ? entry.entrance : undefined;
+      if (entrance) {
+        expect(direction).toMatchObject({ label: 'Titik masuk', value: entrance.name });
+        expect(new URL(route!).searchParams.get('destination'), id).toBe(
+          `${entrance.latitude},${entrance.longitude}`,
+        );
+      } else {
+        const inside = entries.some((other) => other.kind === 'place' && other.areaId === id);
+        const area = inside ? 'Pilih tempat di kawasan ini' : 'Belum tersedia';
+        expect(direction!.value, id).toBe(
+          entry.kind === 'place' ? 'Menunggu titik masuk dicek' : area,
+        );
+        expect(route, id).toBeUndefined();
+      }
+      // What was checked says by whom and when. What was not claims neither.
+      for (const { value, checked } of [...facts, ...(notice ? [notice] : [])]) {
+        expect(/^(Belum|Menunggu|Pilih)/.test(value), id + ': ' + value).toBe(!checked);
+        if (checked) expect(checked.on).toMatch(/^\d{1,2} \S+ \d{4}$/);
+      }
       expect(href).toMatch(/^\/sumatera-barat\/(tempat|kawasan)\/[a-z0-9-]+\/$/);
     }
   });
@@ -56,11 +76,12 @@ describe('explorer places', () => {
     const [stale] = explorerPlaces(
       {
         province: provinceSchema.parse(provinceData),
-        destinations: [{ ...entry!, practical: { hours: OVERDUE } }],
+        destinations: [{ ...entry!, practical: { hours: OVERDUE, notice: OVERDUE } }],
       },
       map,
     );
-    expect(stale!.facts[0]!.value).toBe('Tanyakan ke pengelola');
+    expect(stale!.facts[0]).toEqual({ label: 'Jam buka', value: 'Tanyakan ke pengelola' });
+    expect(stale!.notice).toEqual({ value: 'Tanyakan kondisi terbaru sebelum berangkat.' });
   });
 
   it('cites a source for each story', () => {

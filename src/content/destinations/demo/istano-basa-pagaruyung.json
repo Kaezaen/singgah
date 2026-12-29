@@ -17,5 +17,40 @@
       "supports": "Replika istana di Tanah Datar, gaya rumah gadang, ukiran, dan atap gonjong"
     }
   ],
-  "media": []
+  "media": [],
+  "practical": {
+    "hours": {
+      "value": "Setiap hari 07.30–18.00",
+      "source": {
+        "publisher": "Sisparnas",
+        "url": "https://sisparnas.kemenpar.go.id/p/52940",
+        "supports": "Jam operasional. Halamannya tidak bertanggal dan harga tiketnya sudah lama"
+      },
+      "checkedOn": "2026-12-29",
+      "reviewBy": "2027-06-30"
+    },
+    "fees": {
+      "value": "Dewasa Rp21.000\nAnak Rp11.000\nMancanegara Rp31.000",
+      "source": {
+        "publisher": "KenNews",
+        "url": "https://kennews.id/2026/06/23/istano-basa-pagaruyung-destinasi-wisata-budaya-minangkabau-yang-tetap-memikat-wisatawan/",
+        "supports": "Harga yang terpasang di pintu masuk pada 23 Juni 2026"
+      },
+      "checkedOn": "2026-12-29",
+      "reviewBy": "2027-06-30"
+    }
+  },
+  "entrance": {
+    "name": "Pintu parkir besar",
+    "latitude": -0.47277,
+    "longitude": 100.62135,
+    "verified": true,
+    "source": {
+      "publisher": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/?mlat=-0.47277&mlon=100.62135#map=19/-0.47277/100.62135",
+      "supports": "Pintu parkir terdekat dari istana, 40 meter dari gerbang yang dipilih Adit pada 29 Desember 2026. Gerbang itu bertanda terkunci di peta"
+    },
+    "checkedOn": "2026-12-29",
+    "reviewBy": "2027-12-31"
+  }
 }

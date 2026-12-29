@@ -22,5 +22,30 @@
       "supports": "Hubungan nama dengan novel"
     }
   ],
-  "media": []
+  "media": [],
+  "practical": {
+    "notice": {
+      "value": "Jangan parkir di atas jembatan. Pakai kantong parkir di bawahnya.",
+      "source": {
+        "publisher": "Menara Info",
+        "url": "https://www.menara-info.com/berita/43646/dishub-padang-tertibkan-parkir-di-jembatan-siti-nurbaya",
+        "supports": "Penertiban parkir oleh Dinas Perhubungan Kota Padang, 1 Juli 2026"
+      },
+      "checkedOn": "2026-12-29",
+      "reviewBy": "2027-06-30"
+    }
+  },
+  "entrance": {
+    "name": "Jalan Nipah, di samping tanjakan jembatan",
+    "latitude": -0.96408,
+    "longitude": 100.35848,
+    "verified": true,
+    "source": {
+      "publisher": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/?mlat=-0.96408&mlon=100.35848#map=19/-0.96408/100.35848",
+      "supports": "Jalan Nipah di sisi utara jembatan. Dipilih Adit pada 29 Desember 2026"
+    },
+    "checkedOn": "2026-12-29",
+    "reviewBy": "2027-12-31"
+  }
 }

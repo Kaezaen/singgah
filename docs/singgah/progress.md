@@ -11,8 +11,9 @@ Use the [acceptance criteria](product.md#phase-gates) to judge each phase. **PAS
 | 04A · Points | PASS, one exception | All seven steps are built, every automated check passes and Adit approved the points and the 15 scenes. He accepted that 21 hovered names cover part of a neighbouring point at 1440 px. See [the closing note](#phase-04a-closed) below. |
 | 04B · Filters | PASS for the filters | All five steps are built. Adit never judged the four new scenes. Phase 04C replaced them. See Phase 04B evidence below. |
 | 04C · Painted 2D atlas | PASS | Adit's own map and landmarks, the light glass controls and the card with the large picture. Every point of the brief is met in emulated Chromium. Adit approved the phase on 29 December 2026 and saw the same result on his iPhone 17. See Phase 04C evidence below. |
+| 04D · Facts and directions | PASS | Eleven records show a rule, hours, prices or an entrance with their source and date, and five of them offer “Buka rute”. Adit tried the search and all five routes on his iPhone 17. See Phase 04D evidence below. |
 | 03 · Response | Not started | Interaction captures, [idle traces](storyboard.md#idle-test), reduced-motion checks and a blank five-person study sheet. |
-| 04 · Visit | Started early | Shared search and list results, saves, groups and category filters exist. Sharing and reviewed entrances remain. |
+| 04 · Visit | Started early | Shared search and list results, saves, groups, category filters, checked facts for eleven records and directions to five entrances exist. Sharing and the entrances of the other 36 places remain. |
 | 05 · Beta | Research started | [Seventy-two places](research/sumatera-barat-places.md) from search excerpts, demo only. None is verified. |
 | 06 · Readiness | Not started | Separate demo/public reports, transfer measurements and release recommendation. |
 
@@ -340,14 +341,66 @@ No task over 50 ms while dragging. On release, regrouping takes 50 to 87 ms at t
 
 **Captures from emulated Chromium.** First view: [360×740](evidence/phase-04c/rest-360x740.webp), [390×844](evidence/phase-04c/rest-390x844.webp), [402×714](evidence/phase-04c/rest-402x714.webp), [402×874](evidence/phase-04c/rest-402x874.webp), [768×1024](evidence/phase-04c/rest-768x1024.webp), [1024×768](evidence/phase-04c/rest-1024x768.webp), [1280×720](evidence/phase-04c/rest-1280x720.webp), [1440×900](evidence/phase-04c/rest-1440x900.webp), [1920×1080](evidence/phase-04c/rest-1920x1080.webp). At 390 px: [card](evidence/phase-04c/card-390.webp), [landmark](evidence/phase-04c/landmark-390.webp), [detail](evidence/phase-04c/detail-390.webp), [filter](evidence/phase-04c/filter-390.webp), [filter menu](evidence/phase-04c/filter-menu-390.webp), [list](evidence/phase-04c/list-390.webp), [search](evidence/phase-04c/search-390.webp), [zoomed](evidence/phase-04c/zoomed-390.webp), [short phone](evidence/phase-04c/card-short-402.webp). At 1440 px: [card](evidence/phase-04c/card-1440.webp), [card on the left](evidence/phase-04c/card-left-1440.webp), [landmark](evidence/phase-04c/landmark-1440.webp), [detail](evidence/phase-04c/detail-1440.webp), [filter](evidence/phase-04c/filter-1440.webp), [list](evidence/phase-04c/list-1440.webp), [search](evidence/phase-04c/search-1440.webp), [zoomed](evidence/phase-04c/zoomed-1440.webp).
 
+**Corrections, 29 December 2026.** Single places also move for the picked place and, in the first view, for a control. On taller phones the lake starts lower than the search field, by 113 px at 402×874, because the lower edge of the map comes first. No test ever expected a tall height of 1560. The list above leaves out what became weaker: the first view has to show 15 markers instead of 24 or 40, and the tests press “Perbesar” with the keyboard only.
+
 **Known gaps.** One physical phone so far, Adit's iPhone 17, by eye only. No Android phone, no measurement on a device, no automated check in another browser engine and no real screen reader. No cultural review. The map and the card show two different Jam Gadang and two different palaces. The card of Pulau Belibis, a bird park, shows a sea turtle as its general picture. On screens from 500 to 699 px that are nearly as wide as high, and on a phone held sideways, Kepulauan Mentawai starts under a control. At 375×667 one cloud touches the name of Danau Maninjau, and at 320×568 three clouds touch a name. With text at 200% on a small phone, names on the map still crowd each other.
+
+## Phase 04D evidence
+
+The [brief](prompts/phase-04d.md) adds rules, opening hours, prices and directions to eleven demo records. The work stopped once before the documents were complete. A [second brief](prompts/phase-04d-finish.md) answered the open points of the second reading and finished the phase.
+
+- **Card.** Unfolded, it shows a rule or a warning first, then the story, then hours and prices. Every checked line links to its source and gives the date of the check. What nobody checked still says so.
+- **Directions.** Istano Basa Pagaruyung, Masjid Raya, Pantai Air Manis, Jembatan Siti Nurbaya and Jam Gadang offer “Buka rute”. It opens Google Maps in a new tab at an entrance that Adit picked on a map.
+- **Story page.** The section “Sebelum berangkat” shows the same lines without JavaScript.
+- **Search.** In Safari a press on a result closed the list before the click arrived. The list now stays open until then. Adit confirmed it on his iPhone 17, so the finding is closed.
+- **Evidence.** Sources, conflicts and open questions are in the [visit facts](research/visit-facts.md), the values in the records. No record has a reviewer, so all stay `demo`.
+
+**Where the work differs from the two packages.** One review pass over the whole difference to `5194499` led to these changes.
+
+- **Danau Maninjau.** The second package said that vehicles passed in turns on 18 December. The road slid again on 27 December, and on the evening of 29 December the disaster agency of Agam asked drivers to stay off it in heavy rain. The notice now says that and cites [ANTARA](https://sumbar.antaranews.com/berita/797795/bpbd-agam-jalan-provinsi-di-lubuk-sao-berpotensi-longsor-video).
+- **Double click.** The guard watched “Buka rute” only. On wide screens a double click on “Lihat detail” landed on the source of a price and left Singgah in the same tab. The guard now covers every link of the card.
+- **Low windows.** The row of “Buka rute” left as little as 44 px for the text, for example at 667×375 and on a laptop page at 200%. On a small upright phone, for example at 375×553, the picture cut most rules short. The picture of an unfolded card now gives way further, down to 72 px on a wide screen and completely in a small window. At the eleven sizes measured the text keeps at least 134 px. Nothing changes at 720 px of height and more.
+- **Areas without places.** Three story pages said “Pilih tempat di kawasan ini” right above “Belum ada tempat yang terdaftar”. An area without a listed place now says “Belum tersedia”, on the card too.
+- **Overdue facts.** The story page dropped its section when hours and prices expired, while the card said whom to ask. An overdue rule, hours or price now keeps the section. When an entrance was the only checked line, as for Pantai Air Manis, the section still goes.
+- **Prices.** On a phone on its side a price broke into two lines. The values now move below their label there.
+- **Address of a route.** It is built with `URLSearchParams`, as the architecture asks.
+- **Tests.** They now also hold every coordinate against its own map link, the pace of a double click, label and value on the story page, whole prices on a phone on its side, the room beside the close button and the limit of 1.5 MB.
+- **Tests and time.** The browser tests repeated values that expire, so they would have failed on 1 July 2027. They now ask the presenter what is true today, and `visit.test.ts` holds the words on fixed dates. Builds dated 2 July 2027 and 2 January 2028 passed. The second skips the three tests for directions, because no entrance is current by then.
+
+| Check | Observed result |
+| --- | --- |
+| `pnpm check`, alone | Formatting, lint and types clean. 326 Vitest and 125 Playwright checks passed, and both editions built. |
+| Card and static story page | All 77 places compared. The 11 story pages with the section show the lines of their card, five of them with a route. The other 66 have no section. |
+| The rule of Kelok Sembilan | Whole without scrolling at 402×714, 402×874, 1280×720 and 1440×900, and after one scroll at 844×390. |
+| Double click on “Lihat detail” | Stays in the card at 402×874, 1280×720 and 1440×900. Without the guard the test fails at the two wide sizes. On the phone no link lies under the button, so it passes either way. |
+| Links in all 77 unfolded cards | None is lower than 24 px. “Buka rute” is 50 px high. |
+| Search with the focus rule of WebKit imitated in Chromium | A tap at 402×874 and a click at 1440×900 open the place. Both failed before. |
+| Adit's iPhone 17, reported on 30 December 2026 | Pressing a search result opens the card. All five routes lead to the right place. Which browser he used was not recorded. |
+| Public build | No fact, coordinate, entrance name or link to Google Maps. |
+
+**Transfer.** Cold load of the map with uncompressed text: 1,483,267 B on a 390 px phone at 3x, 1,012,246 B at 2x, 1,046,532 B on a 1440 px desktop at 1x and 1,620,717 B at 2x. That is 12 KB more than before the phase. The phone target of 1.5 MB holds with 17 KB to spare. Loading speed was not measured.
+
+**Captures from emulated Chromium.** Istano Basa Pagaruyung at [402](evidence/phase-04d/card-istano-402.webp), [1280](evidence/phase-04d/card-istano-1280.webp) and [1440](evidence/phase-04d/card-istano-1440.webp). Kelok Sembilan at [402](evidence/phase-04d/card-kelok-402.webp), [1280](evidence/phase-04d/card-kelok-1280.webp) and [1440](evidence/phase-04d/card-kelok-1440.webp). Masjid Raya at [402](evidence/phase-04d/card-masjid-402.webp), [1280](evidence/phase-04d/card-masjid-1280.webp) and [1440](evidence/phase-04d/card-masjid-1440.webp). Danau Maninjau at [402](evidence/phase-04d/card-maninjau-402.webp), [1280](evidence/phase-04d/card-maninjau-1280.webp) and [1440](evidence/phase-04d/card-maninjau-1440.webp). Story page of Masjid Raya at [402](evidence/phase-04d/story-masjid-402.webp), [1280](evidence/phase-04d/story-masjid-1280.webp) and [1440](evidence/phase-04d/story-masjid-1440.webp).
+
+**Known gaps.** Nobody has stood at one of the five entrances, and Google Maps chooses the way. The automated checks run in Chromium only. The notice of Danau Maninjau expires on 31 January 2027 and the facts of Lembah Harau on 31 March 2027. The fees of Danau Maninjau, Kepulauan Mentawai, Pantai Air Manis, Jam Gadang, Masjid Raya, Jembatan Siti Nurbaya and Kelok Sembilan are unknown. At 844×390 every rule needs a scroll, and the long dress rule of Masjid Raya needs one in many windows up to 640 px high. With 17 KB to spare, Phase 03 has to save bytes before it adds any.
 
 ## Open work
 
 - Who will supply original art, review cultural details and document permissions? Use labeled demo stand-ins while these are pending.
-- Which entrances and area members can an editor substantiate? Hold directions and unsupported claims until reviewed. Confirm beta coverage from evidence. Domain and trademark availability remain unchecked.
+- Adit picked five entrances on a map and checked their routes on his phone. Somebody still has to stand there once. Which other entrances and area members can an editor substantiate? Hold further directions and unsupported claims until reviewed. Confirm beta coverage from evidence. Domain and trademark availability remain unchecked.
 - Validate proposed framing, anchors and drag threshold on small screens. Collect actual task observations after Phase 03 before expanding the art.
 - The answers to the [review questions](assets.md#waiting-for-a-cultural-review), first of all which Jam Gadang and which palace is closer to the real one.
 - The rights to publish pictures made with ChatGPT.
 
-**Next task.** [Phase 04C](prompts/phase-04c.md) is settled. Phase 03 follows. It needs the clock hands, the ripples and the foam as separate parts, and they are still painted into the landmarks.
+**Open from the review after Phase 04C.** All were seen in Chromium. The first three came with that phase and matter most.
+
+- A filter chosen beside a card on the right can lose the keyboard focus, from 1000 to 1439 px.
+- Without JavaScript the note “Peta ilustrasi” covers a corner of the open list, at 402×714 and 1440×900.
+- `assets.md` holds wrong statements. Both palaces have eleven roof points, two piers of Jembatan Siti Nurbaya are in view, the surfer on the card wears no shirt, only the two maps were sharpened, and the clouds were not made in Blender. A comment in `settle.ts` still says that single places move only for a landmark or a name.
+- The open list moves the zoom buttons onto a cloud at 1440×900 and 1024×768.
+- The left edge of one cloud opens Danau Maninjau on phones, because its depth is not a whole number.
+- Pantai Mapaddegat and Pulau Awera lie partly under the zoom buttons in low laptop windows.
+- On upright tablets the filter menu opens behind a card on the left. Tab reaches places outside the first view there, and the map does not follow. Both are older than Phase 04C.
+- `storyboard.md` still describes the yellow ring and button from before Phase 04C. Phase 03 reads it.
+
+**Next task.** Phase 03. It needs the clock hands, the ripples and the foam as separate parts, and they are still painted into the landmarks.

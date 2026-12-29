@@ -725,6 +725,12 @@
   overflow: hidden;
   background: var(--sea);
 }
+/* Reading needs more room than the picture. A low window leaves it the height of the close button. */
+@media (min-width: 700px) {
+  .card[data-expanded] figure {
+    min-height: clamp(72px, 100vh - 560px, 160px);
+  }
+}
 .card figure img {
   width: 100%;
   height: 100%;
@@ -787,27 +793,17 @@
 .card-close:first-child + .card-body {
   padding-right: 66px;
 }
-.card dl {
+.card :is(.notice, .facts) {
   margin-top: 12px;
-  border-top: 1px solid var(--line);
-}
-.card dl > div {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 16px;
-  padding-block: 10px;
-  border-bottom: 1px solid var(--line);
   font-size: 0.90625rem;
 }
-.card dt {
-  color: var(--text);
-}
-.card dd {
-  font-weight: var(--weight-action);
+.card .notice + p {
+  margin-top: 12px;
 }
 .card dd a {
   display: block;
+  /* Sources may stand right below each other, so each keeps the smallest allowed target. */
+  padding-block: 2px;
 }
 .card-page {
   display: inline-flex;
@@ -819,6 +815,7 @@
 .card-actions {
   display: flex;
   flex: none;
+  flex-wrap: wrap;
   gap: 10px;
   padding: 16px 22px 22px;
 }
@@ -836,6 +833,19 @@
 }
 .card-more:hover {
   background: var(--ink);
+}
+/* Folding the card is a quiet step. Directions, when there are any, take the blue. */
+.card-more[aria-expanded='true'] {
+  background: var(--tint);
+  box-shadow: none;
+  color: var(--ink);
+}
+.card-more[aria-expanded='true']:hover {
+  background: var(--chosen);
+}
+.card-actions .route {
+  flex: 1 0 100%;
+  box-shadow: none;
 }
 .card-save {
   display: grid;
@@ -1148,6 +1158,20 @@
   }
   .controls {
     flex-direction: row;
+  }
+}
+
+/* The same once a card unfolds in a small window, such as a small phone or a laptop page at 200%. */
+@media (max-width: 699.98px) and (max-height: 37.5rem) {
+  .card[data-expanded] figure {
+    display: none;
+  }
+  .card[data-expanded] .card-body {
+    padding-right: 66px;
+  }
+  .card[data-expanded] .card-close {
+    background: var(--tint);
+    box-shadow: none;
   }
 }
 

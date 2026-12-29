@@ -21,8 +21,9 @@ function unique<T>(items: T[], key: (item: T) => string, label: string) {
 function current(entry: Destination, on: string): Listed<Destination> {
   const fresh = ({ reviewBy }: { reviewBy: string }) => reviewBy >= on;
   const fact = (value?: Fact) => value && (fresh(value) ? value : OVERDUE);
-  const { hours, fees, facilities, accessibility } = entry.practical ?? {};
+  const { notice, hours, fees, facilities, accessibility } = entry.practical ?? {};
   const practical: Advice = {
+    notice: fact(notice),
     hours: fact(hours),
     fees: fact(fees),
     facilities: fact(facilities),

@@ -1,8 +1,12 @@
-import type { Ref } from 'react';
+import { useRef, type Ref } from 'react';
 import type { Picture } from '../../catalog/art';
 import { GENERAL } from '../../components/general';
+import { Facts, Notice, Route } from '../../components/Visit';
 import { Icon } from './Icon';
 import type { Place } from './places';
+
+/** Time in ms in which a second click still belongs to the first one. */
+const SECOND_CLICK = 500;
 
 interface Props {
   place: Place;
@@ -28,8 +32,18 @@ export function PlaceCard({
   ...actions
 }: Props) {
   const picture = place.picture ?? general;
+  const unfolded = useRef(-SECOND_CLICK);
   return (
-    <aside className="card" aria-label={place.name} data-entering={entering || undefined}>
+    <aside
+      className="card"
+      aria-label={place.name}
+      data-entering={entering || undefined}
+      data-expanded={expanded || undefined}
+      // Unfolding puts links under the pointer. The second half of a double click follows none.
+      onClickCapture={(event) => {
+        if (event.timeStamp - unfolded.current < SECOND_CLICK) event.preventDefault();
+      }}
+    >
       {picture && (
         <figure>
           <img
@@ -61,14 +75,10 @@ export function PlaceCard({
         <p className="card-lead">{place.summary}</p>
         {expanded && (
           <>
+            {/* A rule comes before the story, so that a visitor meets it first. */}
+            {place.notice && <Notice {...place.notice} />}
             <p>{place.story}</p>
-            <dl>
-              {place.facts.map(({ label, value }) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
+            <Facts facts={place.facts}>
               {place.sources.length > 0 && (
                 <div>
                   <dt>Sumber cerita</dt>
@@ -81,7 +91,7 @@ export function PlaceCard({
                   </dd>
                 </div>
               )}
-            </dl>
+            </Facts>
             <a className="card-page" href={place.href}>
               Buka halaman lengkap <Icon name="arrow" size={19} />
             </a>
@@ -89,12 +99,16 @@ export function PlaceCard({
         )}
       </div>
       <div className="card-actions">
+        {expanded && place.route && <Route href={place.route} name={place.name} />}
         <button
           type="button"
           className="card-more"
           aria-expanded={expanded}
           aria-controls="isi-kartu"
-          onClick={actions.onExpand}
+          onClick={(event) => {
+            unfolded.current = event.timeStamp;
+            actions.onExpand();
+          }}
         >
           {expanded ? 'Ringkas' : 'Lihat detail'}
         </button>

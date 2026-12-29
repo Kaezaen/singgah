@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { visits } from './visits';
 
 const home = '/sumatera-barat/';
 const publicOrigin = 'http://127.0.0.1:4332';
@@ -61,7 +62,10 @@ for (const [width, height] of [
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
       await expect(page.getByText('Demo', { exact: true })).toBeVisible();
       await expect(page.getByRole('link', { name: 'Indonesia Travel' })).toBeVisible();
-      await expect(page.getByText('Buka rute')).toHaveCount(0);
+      // Directions lead to a reviewed entrance, never into a lake.
+      const { route } = visits.get(path.split('/')[1]!)!;
+      if (path.startsWith('kawasan')) expect(route).toBeUndefined();
+      await expect(page.getByRole('link', { name: /^Buka rute/ })).toHaveCount(route ? 1 : 0);
       if (path.startsWith('kawasan'))
         await expect(page.locator('.members li')).toHaveCount(name === 'Danau Maninjau' ? 1 : 2);
       await inspect(page, path.split('/')[1] + '-' + width);

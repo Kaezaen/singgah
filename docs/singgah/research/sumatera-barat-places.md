@@ -1,8 +1,10 @@
 # West Sumatra · Researched places
 
-**Collected 27 December 2026.** Seventy-two researched places covering all 19 regencies and cities. Since 28 December 2026 they are demo records in [src/content/destinations/demo](../../../src/content/destinations/demo/), with copy, sources and order unchanged. They never reach the public edition. A [unit test](../../../tests/unit/research.test.ts) and the [output scan](../../../tests/browser/output.spec.ts) guard that.
+**Collected 27 December 2026.** Seventy-two researched places covering all 19 regencies and cities. Since 28 December 2026 they are demo records in [src/content/destinations/demo](../../../src/content/destinations/demo/), with sources and order unchanged. They never reach the public edition. A [unit test](../../../tests/unit/research.test.ts) and the [output scan](../../../tests/browser/output.spec.ts) guard that.
 
-**What this evidence is worth.** Facts came from web search excerpts. **No source page was opened in full.** Copy is original Indonesian. No photograph, price, opening hour, coordinate, rating or review text was collected. Every record needs a person to open its sources before it can become `published`.
+**What this evidence is worth.** The stories rest on web search excerpts. **No page behind a story was opened in full.** Copy is original Indonesian. No photograph, rating or review text was collected. Every record needs a person to open its sources before it can become `published`.
+
+**Facts for a visit.** On 29 December 2026 six of these places gained rules, opening hours, prices or an entrance, each from a page that was opened: Ngarai Sianok, Lobang Jepang, Lembah Harau, Kelok Sembilan, Masjid Raya Sumatera Barat and Jembatan Siti Nurbaya. Kelok Sembilan and Masjid Raya also lost a sentence of their story that the notice now says better. The evidence, the conflicts and the open questions are in the [visit facts](visit-facts.md). For the other 66 nothing of the kind was collected.
 
 ## First round · less familiar places
 
@@ -44,20 +46,20 @@ Adit asked for the places people already know, such as Air Terjun Proklamator an
 | Danau Singkarak | Kab. Solok dan Tanah Datar | area | Two regencies share it. Name a specific lakeside place before offering directions. |
 | PDIKM Padang Panjang | Kota Padang Panjang | place | Building details rest on Wikipedia. |
 | Lubuk Mata Kucing | Kota Padang Panjang | place | Condition after the 2025 floods is unknown. |
-| Ngarai Sianok | Kota Bukittinggi | area | Length and depth come from a magazine. Confirm. Part of it lies in Kab. Agam. |
-| Lobang Jepang | Kota Bukittinggi | place | Sources disagree on dates and length, so both are omitted. Forced labour. Review the wording. |
+| Ngarai Sianok | Kota Bukittinggi | area | Length and depth come from a magazine. Confirm. Part of it lies in Kab. Agam. The hours and prices belong to Taman Panorama, not to the canyon. |
+| Lobang Jepang | Kota Bukittinggi | place | Sources disagree on dates and length, so both are omitted. Forced labour. Review the wording. The city lists one set of hours and prices for the park and the tunnel together. |
 | Benteng Fort de Kock | Kota Bukittinggi | place | Confirm 1825 with the city. |
 | Janjang Koto Gadang | Kota Bukittinggi | place | The far end is in Kab. Agam. |
 | Puncak Lawang | Kab. Agam | place | Confirm that paragliding still runs before mentioning it more strongly. |
 | Kelok 44 | Kab. Agam | area | A working road. Never suggest stopping on bends. |
 | Museum Rumah Kelahiran Buya Hamka | Kab. Agam | place | Belongs to the Danau Maninjau area. |
 | Batang Palupuh | Kab. Agam | area | A nature reserve. Check permit rules. Blooms cannot be promised. |
-| Lembah Harau | Kab. Lima Puluh Kota | area | Cliff heights vary between sources. |
-| Kelok Sembilan | Kab. Lima Puluh Kota | area | A working road. Name a legal stopping place first. |
+| Lembah Harau | Kab. Lima Puluh Kota | area | Cliff heights vary between sources. So do the fees. Call the tourism office before the record expires on 31 March 2027. |
+| Kelok Sembilan | Kab. Lima Puluh Kota | area | A working road. The card tells drivers not to stop on the flyover. A legal stopping place still has to be named. |
 | Kapalo Banda Taram | Kab. Lima Puluh Kota | area | One source, written by the village itself. |
 | Padang Mangateh | Kab. Lima Puluh Kota | area | A livestock site. Visitor access is unconfirmed. |
-| Masjid Raya Sumatera Barat | Kota Padang | place | Two names are in use. Confirm the official one. |
-| Jembatan Siti Nurbaya | Kota Padang | place | Nothing beyond the usual steps. |
+| Masjid Raya Sumatera Barat | Kota Padang | place | Two names are in use. Confirm the official one. Hours and dress rules come from the mosque's own page, which has no date. Whether there is a fee is unknown. |
+| Jembatan Siti Nurbaya | Kota Padang | place | Stand at the chosen entrance once. It lies beside the ramp, and parking on the bridge is not allowed. |
 | Kota Tua Padang | Kota Padang | area | Name specific buildings after a local review. |
 | Gunung Padang | Kota Padang | place | Nothing beyond the usual steps. |
 | Museum Adityawarman | Kota Padang | place | Nothing beyond the usual steps. |
@@ -108,6 +110,6 @@ Floods and landslides changed access across the province. The Lembah Anai road b
 
 1. Open every cited page. Correct or remove any claim it does not support.
 2. Ask the operator, nagari or tourism office about present condition and access.
-3. For a place, record the exact entrance with a source. An area never gets one.
+3. For a place, record the exact entrance with a name and a source. An area never gets one.
 4. Have someone from the area check names, customs and wording.
 5. Add `review` with a real name, today's date and a review deadline. Then change the status.

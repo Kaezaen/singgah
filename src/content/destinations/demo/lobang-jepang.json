@@ -22,5 +22,27 @@
       "supports": "Letak di Taman Panorama"
     }
   ],
-  "media": []
+  "media": [],
+  "practical": {
+    "hours": {
+      "value": "Setiap hari 08.00–17.00",
+      "source": {
+        "publisher": "Pemkot Bukittinggi",
+        "url": "https://visit.bukittinggikota.go.id/wisata/11/TAMAN%20PANORAMA%20&%20LUBANG%20JAPANG",
+        "supports": "Jam buka menurut situs kota. Entrinya dibuat 30 Januari 2023"
+      },
+      "checkedOn": "2026-12-29",
+      "reviewBy": "2027-06-30"
+    },
+    "fees": {
+      "value": "Taman Panorama dan Lubang Japang\nDewasa Rp20.000\nAnak Rp15.000\nMancanegara Rp25.000",
+      "source": {
+        "publisher": "Pemkot Bukittinggi",
+        "url": "https://visit.bukittinggikota.go.id/wisata/11/TAMAN%20PANORAMA%20&%20LUBANG%20JAPANG",
+        "supports": "Satu daftar harga untuk Taman Panorama dan Lubang Japang"
+      },
+      "checkedOn": "2026-12-29",
+      "reviewBy": "2027-06-30"
+    }
+  }
 }

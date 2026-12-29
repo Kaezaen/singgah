@@ -9,7 +9,7 @@
   "order": 61,
   "categoryId": "worship",
   "summary": "Masjid tanpa kubah dengan empat sudut meruncing.",
-  "story": "Atapnya mengambil bentuk rumah gadang. Nama resminya kini Masjid Raya Syekh Ahmad Khatib Al-Minangkabawi. Berpakaianlah sopan dan perhatikan waktu salat.",
+  "story": "Atapnya mengambil bentuk rumah gadang. Nama resminya kini Masjid Raya Syekh Ahmad Khatib Al-Minangkabawi. Perhatikan waktu salat saat berkunjung.",
   "sources": [
     {
       "publisher": "Indonesia Travel",
@@ -22,5 +22,40 @@
       "supports": "Bentuk tanpa kubah dan empat sudut"
     }
   ],
-  "media": []
+  "media": [],
+  "practical": {
+    "notice": {
+      "value": "Kenakan pakaian yang menutup aurat. Perempuan perlu kerudung atau selendang, lengan panjang, dan rok atau celana panjang.",
+      "source": {
+        "publisher": "Situs Masjid Raya",
+        "url": "http://masjidraya.sumbarprov.go.id/kontak",
+        "supports": "Aturan berpakaian untuk pengunjung. Halamannya tidak bertanggal"
+      },
+      "checkedOn": "2026-12-29",
+      "reviewBy": "2027-06-30"
+    },
+    "hours": {
+      "value": "04.00–21.00",
+      "source": {
+        "publisher": "Situs Masjid Raya",
+        "url": "http://masjidraya.sumbarprov.go.id/kontak",
+        "supports": "Jam terbuka untuk umum. Halamannya tidak bertanggal"
+      },
+      "checkedOn": "2026-12-29",
+      "reviewBy": "2027-06-30"
+    }
+  },
+  "entrance": {
+    "name": "Gerbang selatan, di depan Kupi Batigo",
+    "latitude": -0.92549,
+    "longitude": 100.363,
+    "verified": true,
+    "source": {
+      "publisher": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/?mlat=-0.92549&mlon=100.363#map=19/-0.92549/100.363",
+      "supports": "Pintu pertama dari dua pintu di jalan ini, keduanya dipilih Adit pada 29 Desember 2026. Situs masjid menyebutnya jalur mobil dan motor"
+    },
+    "checkedOn": "2026-12-29",
+    "reviewBy": "2027-12-31"
+  }
 }
