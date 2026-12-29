@@ -11,9 +11,12 @@ importers:
       '@astrojs/react':
         specifier: 7.1.10
         version: 7.1.10(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.4(@types/node@24.19.5)(yaml@2.9.1))
-      '@fontsource-variable/nunito':
-        specifier: 5.3.1
-        version: 5.3.1
+      '@fontsource-variable/plus-jakarta-sans':
+        specifier: 6.0.1
+        version: 6.0.1
+      '@fontsource/marcellus':
+        specifier: 6.0.0
+        version: 6.0.0
       astro:
         specifier: 7.5.2
         version: 7.5.2(@types/node@24.19.5)(@typescript-eslint/types@8.76.0)(yaml@2.9.1)
@@ -463,8 +466,11 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@fontsource-variable/nunito@5.3.1':
-    resolution: {integrity: sha512-u19JtI1Qw2Hn0875WF1a3ggiLj+hy5pgS+/JDuYOh/YpzK9cOa4M+DyIWXveA23BMaPKXzacelgz7RSswOXjPQ==}
+  '@fontsource-variable/plus-jakarta-sans@6.0.1':
+    resolution: {integrity: sha512-aDylK8dyqBBlWfWOppGKFknDvS74qmDEck9b1GhefMFNfVz8pqGgmIsun+QIKKiUgmBu2cPc25jK88GtdiZ0uQ==}
+
+  '@fontsource/marcellus@6.0.0':
+    resolution: {integrity: sha512-bD76D0llykSStWPGRt4guoIjEb8bzRhC0mSigDq0JqCtlhTANtqRURLT9+TZrLfnFcYvFkF+aa+H69bftXT1aw==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -3016,7 +3022,9 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@fontsource-variable/nunito@5.3.1': {}
+  '@fontsource-variable/plus-jakarta-sans@6.0.1': {}
+
+  '@fontsource/marcellus@6.0.0': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

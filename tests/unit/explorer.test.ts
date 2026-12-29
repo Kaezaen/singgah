@@ -20,13 +20,13 @@ describe('explorer places', () => {
     map,
   );
 
-  it('puts every demo entry on the map once, as a miniature or as a point', () => {
-    const { landmarks, points, pins } = map;
+  it('puts every demo entry on the map once, as a landmark or as a point', () => {
+    const { landmarks, points, thumbs } = map;
     const ids = [...Object.keys(landmarks), ...Object.keys(points)];
     expect(ids.sort()).toEqual(entries.map(({ id }) => id).sort());
     for (const { id, landmark, point, picture, categoryId } of places) {
       expect(Boolean(landmark), id).toBe(!point);
-      expect(landmark ? picture : pins[categoryId], id).toBeDefined();
+      expect(landmark ? picture : thumbs[categoryId], id).toBeDefined();
     }
   });
 
@@ -40,12 +40,13 @@ describe('explorer places', () => {
   });
 
   it('never implies opening hours, fees or directions without evidence', () => {
-    for (const { facts, href, kind } of places) {
+    for (const { id, facts, href } of places) {
+      const { kind } = entries.find((entry) => entry.id === id)!;
       expect(facts.map(({ value }) => value).slice(0, 2)).toEqual([
         'Belum diverifikasi',
         'Belum diverifikasi',
       ]);
-      expect(facts[2]!.value).toMatch(kind === 'Tempat' ? /Menunggu/ : /Pilih tempat/);
+      expect(facts[2]!.value).toMatch(kind === 'place' ? /Menunggu/ : /Pilih tempat/);
       expect(href).toMatch(/^\/sumatera-barat\/(tempat|kawasan)\/[a-z0-9-]+\/$/);
     }
   });

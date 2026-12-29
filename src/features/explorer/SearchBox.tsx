@@ -1,11 +1,14 @@
 import { memo, useRef, useState, type MouseEvent } from 'react';
+import type { ProvinceMap } from '../../catalog/map';
 import type { Filter } from './filters';
 import { Icon } from './Icon';
 import type { Place } from './places';
+import { Thumb } from './Thumb';
 
 interface Props {
   /** Places that pass the filter. */
   places: Place[];
+  thumbs: ProvinceMap['thumbs'];
   filter?: Filter;
   onClearFilter: () => void;
   /** Opens a place on the map. Leaves the event alone when the link should be followed. */
@@ -13,7 +16,7 @@ interface Props {
 }
 
 export const SearchBox = memo(function SearchBox(props: Props) {
-  const { places, filter, onClearFilter, onChoose } = props;
+  const { places, thumbs, filter, onClearFilter, onChoose } = props;
   const input = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
@@ -78,8 +81,11 @@ export const SearchBox = memo(function SearchBox(props: Props) {
                       onChoose(place, event);
                     }}
                   >
-                    <strong>{place.name}</strong>
-                    <span>{place.region}</span>
+                    <Thumb thumbs={thumbs} place={place} size={42} />
+                    <span>
+                      <strong>{place.name}</strong>
+                      <span className="where">{place.region}</span>
+                    </span>
                   </a>
                 </li>
               ))}

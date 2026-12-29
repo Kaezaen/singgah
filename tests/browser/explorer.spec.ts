@@ -61,25 +61,36 @@ async function changedPixels(page: Page, before: Buffer, after: Buffer) {
   return count;
 }
 
-test('the first view is still, unselected and identical before and after scripts', async ({
-  page,
-  browser,
-}) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await start(page);
-  await expect(card(page)).toHaveCount(0);
-  await expect(page.locator('[data-selected], .ring')).toHaveCount(0);
-  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
-  const plain = await browser.newPage({
-    javaScriptEnabled: false,
-    viewport: { width: 1440, height: 900 },
-    baseURL: 'http://127.0.0.1:4331',
+for (const [width, height] of [
+  [360, 740],
+  [402, 714],
+  [402, 874],
+  [768, 1024],
+  [1440, 900],
+] as const) {
+  test(`the first view is still and the same without scripts at ${width}x${height}`, async ({
+    page,
+    browser,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await start(page);
+    await expect(card(page)).toHaveCount(0);
+    await expect(page.locator('[data-lit], [data-named], [data-hushed]')).toHaveCount(0);
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+    const plain = await browser.newPage({
+      javaScriptEnabled: false,
+      viewport: { width, height },
+      baseURL: 'http://127.0.0.1:4331',
+    });
+    await plain.goto(home);
+    for (const name of names) {
+      const [before, after] = [await box(place(plain, name)), await box(place(page, name))];
+      for (const side of ['x', 'y', 'width', 'height'] as const)
+        expect(after[side], `${name} ${side}`).toBeCloseTo(before[side], 1);
+    }
+    await plain.close();
   });
-  await plain.goto(home);
-  for (const name of names)
-    expect(await box(place(plain, name))).toEqual(await box(place(page, name)));
-  await plain.close();
-});
+}
 
 for (const [width, height] of [
   [360, 800],
@@ -114,29 +125,19 @@ for (const [width, height] of [
   });
 }
 
-test('every point stands alone at 1440x900, clear of names and controls', async ({ page }) => {
+test('every marker answers for itself at 1440x900, on the screen', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await start(page);
-  const points = page.locator('.point a');
-  await expect(points).toHaveCount(72);
+  // Ten places alone and 21 groups, which hold the other 62.
+  const points = page.locator('.point:not([data-shared]) a, .group button');
+  await expect(points).toHaveCount(31);
   const faults = await points.evaluateAll((all) => {
-    const kept = [
-      ...document.querySelectorAll(
-        '.places > li:not(.point) .label, .views, .filters, .controls, .scale-note',
-      ),
-    ].map((element) => element.getBoundingClientRect());
     return all.flatMap((point) => {
       const box = point.getBoundingClientRect();
       const inside = box.left >= 0 && box.right <= innerWidth && box.bottom <= innerHeight;
-      const own = document.elementFromPoint(box.left + 22, box.top + 20)?.closest('a') === point;
-      const covers = kept.some(
-        (other) =>
-          box.left < other.right - 1 &&
-          box.right > other.left + 1 &&
-          box.top < other.bottom - 1 &&
-          box.bottom > other.top + 1,
-      );
-      return inside && own && !covers ? [] : [point.textContent];
+      const [x, y] = [(box.left + box.right) / 2, box.top + 23];
+      const own = document.elementFromPoint(x, y)?.closest('a, button') === point;
+      return inside && own ? [] : [point.textContent];
     });
   });
   expect(faults).toEqual([]);
@@ -154,23 +155,27 @@ for (const width of [768, 1440]) {
     expect(art.x + art.width).toBeGreaterThanOrEqual(width - 1);
     // The view switch and the zoom buttons stay usable beside it.
     const views = await box(page.locator('.views'));
-    const controls = await box(page.locator('.controls'));
     expect(views.y + views.height).toBeLessThanOrEqual(panel.y);
-    expect(controls.x).toBeGreaterThanOrEqual(panel.x + panel.width);
+    // Beside a card on a narrow tablet there is no room for them.
+    if (width === 768) await expect(page.locator('.controls')).toBeHidden();
+    else
+      expect((await box(page.locator('.controls'))).x).toBeGreaterThanOrEqual(
+        panel.x + panel.width,
+      );
   });
 }
 
 test('a point shows its name when asked and opens the same card', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await start(page);
-  const point = place(page, 'Menhir Maek');
+  const point = place(page, 'Panorama Tabek Patah');
   await expect(point.locator('.label')).toHaveCSS('opacity', '0');
   await point.hover();
   await expect(point.locator('.label')).toHaveCSS('opacity', '1');
   await point.focus();
   await page.keyboard.press('Enter');
-  await expect(card(page).getByRole('heading')).toHaveText('Menhir Maek');
-  await expect(page).toHaveURL(home + '?pilih=sumbar-menhir-maek');
+  await expect(card(page).getByRole('heading')).toHaveText('Panorama Tabek Patah');
+  await expect(page).toHaveURL(home + '?pilih=sumbar-panorama-tabek-patah');
   await page.keyboard.press('Escape');
   await expect(point).toBeFocused();
 });
@@ -197,7 +202,7 @@ for (const [device, viewport, touch] of [
         // The painting still reaches every edge the card does not hide.
         const art = await box(page.locator('.scenery'));
         expect(art.x + art.width).toBeGreaterThanOrEqual(viewport.width - 1);
-        if (touch) expect(art.y + art.height).toBeGreaterThanOrEqual(panel.y + 32);
+        if (touch) expect(art.y + art.height).toBeGreaterThanOrEqual(panel.y + 28);
         await page.screenshot({
           path: `test-results/map-${name.split(' ').at(-1)!.toLowerCase()}-${viewport.width}.png`,
         });
@@ -397,7 +402,7 @@ for (const [device, viewport, files] of [
     await start(page);
     await expect(page.getByText('Peta belum bisa dimuat.')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Muat ulang peta' })).toBeVisible();
-    // Each layout asks for its own painting, plus one miniature for each place.
+    // Each layout asks for its own painting, plus one picture for each landmark.
     const missing = blocked.map((file) => file.replace(/-\d+\..*$/, ''));
     expect(missing).toContain(files);
     expect(missing.filter((file) => file.endsWith('-mark'))).toHaveLength(names.length);

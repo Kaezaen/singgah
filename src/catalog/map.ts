@@ -14,23 +14,23 @@ export interface Scene {
 /** Offset and size around the ground point, in illustration units: [left, top, width, height]. */
 export type Box = readonly [number, number, number, number];
 export type Point = readonly [number, number];
+/** The shoreline as [y, x] from north to south, in illustration units. The sea lies to the west. */
+export type Shore = readonly (readonly [number, number])[];
 
-/** A miniature that stands on the map. These positions never supply geographic coordinates. */
+/** A painted landmark on the map. These positions never supply geographic coordinates. */
 export interface Landmark {
   picture: Picture;
-  /** Miniature bounds. */
-  art: Box;
-  /** Clickable bounds. The label hangs below them. */
-  hit: Box;
-  /** Selection ring around the base. */
-  ring: Box;
-  /** Draws the ring over the miniature, for landmarks that lie flat such as a lake. */
-  ringOnTop?: boolean;
   /** Ground point in each scene. */
   at: Record<SceneName, Point>;
+  /** The whole picture, with its shadow. */
+  art: Record<SceneName, Box>;
+  /** The solid part, which answers a press. The name hangs below it. */
+  hit: Record<SceneName, Box>;
+  /** Six bands that follow the shape, so markers may stand close beside it. */
+  outline: Record<SceneName, readonly Box[]>;
 }
 
-/** A small painted point for a place without its own miniature. It keeps its size at every zoom. */
+/** A small round picture for a place without its own landmark. It keeps its size at every zoom. */
 export interface MapPoint {
   /** Ground point in each scene, in illustration units. Never a geographic coordinate. */
   at: Record<SceneName, Point>;
@@ -45,8 +45,11 @@ export interface ProvinceMap {
   landmarks: Record<string, Landmark | undefined>;
   /** Keyed by entry ID. */
   points: Record<string, MapPoint | undefined>;
-  /** Point paintings, keyed by category ID. */
-  pins: Record<string, Picture | undefined>;
-  /** The ring for places that share one marker. The page writes their number inside it. */
-  ring: Picture;
+  /** Small square pictures, keyed by entry ID for places with their own and by category ID. */
+  thumbs: Record<string, Picture | undefined>;
+  /** Keyed by filter ID. */
+  filters: Record<string, Picture | undefined>;
+  /** Clouds for places that share one marker. The page writes their number on it. */
+  clouds: readonly Picture[];
+  shore: Record<SceneName, Shore>;
 }

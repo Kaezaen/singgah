@@ -30,13 +30,13 @@ pnpm check      # everything, including both builds and browser tests
 pnpm art <scene>
 ```
 
-Browser tests need ports 4331 and 4332 free and `pnpm exec playwright install chromium --only-shell` once. Run `pnpm art` only with scene names. Covers export differently between Chromium versions, so leave `cover-*` alone unless the task is about them.
+Browser tests need ports 4331 and 4332 free and `pnpm exec playwright install chromium --only-shell` once. `pnpm art` paints only the public cover. Covers export differently between Chromium versions, so leave `cover-*` alone unless the task is about them.
 
 ## Decisions that stay
 
 - The illustrated map is the landing page. Cards open only after a visitor picks a place.
-- Original cartoon-like painting made by the code in `art/`. The reference PNG never ships and is never sliced.
-- Five smaller miniatures anchor the map. Every other place is a small painted point, and crowded points merge into a counted group.
+- The map and its five landmarks are Adit's own 2D anime set, made with ChatGPT. Header, search, filters, points, clouds, cards and card pictures follow the design “Atlas 2D”. `art/atlas-2d/` records how the files were made. The code in `art/` paints the public cover only. The reference PNG never ships and is never sliced.
+- Five painted landmarks anchor the map. Every other place is a small round picture, and crowded places merge into a cloud with their number. Clouds step aside for landmarks, names and the picked place, and stay on their side of the shoreline.
 - [EduSolo](https://edusolo.vercel.app/) is Adit's reference for feeling: bold, clear, cheerful. Never copy its drawings, layout or palette.
 - Nothing moves until the visitor acts. Reduced motion shows the final state at once.
 - Every landmark, list row and search result is a real link that works without JavaScript.

@@ -3,12 +3,12 @@ import { maps } from '../../src/catalog/map.demo';
 import type { Landmark, MapPoint, SceneName } from '../../src/catalog/map';
 import {
   bound,
-  cardAt,
   coverScale,
   extent,
   frame,
   home,
   MAX_ZOOM,
+  openView,
   sceneName,
   TAP,
   zoomAt,
@@ -21,13 +21,16 @@ const standing = Object.entries(landmarks) as [string, Landmark][];
 const small = Object.entries(points) as [string, MapPoint][];
 const views: Size[] = [
   { width: 360, height: 740 },
-  { width: 390, height: 784 },
+  { width: 390, height: 844 },
+  { width: 402, height: 714 },
+  { width: 402, height: 874 },
   { width: 699, height: 900 },
   { width: 700, height: 900 },
-  { width: 768, height: 952 },
-  { width: 1024, height: 696 },
-  { width: 1440, height: 828 },
-  { width: 2560, height: 1300 },
+  { width: 768, height: 1024 },
+  { width: 1024, height: 768 },
+  { width: 1280, height: 720 },
+  { width: 1440, height: 900 },
+  { width: 1920, height: 1080 },
 ];
 const sceneOf = (view: Size) => scenes[sceneName(view)];
 
@@ -45,6 +48,14 @@ describe.each(views)('camera at $width×$height', (view) => {
 
   it('fills the view without a gap at rest', () => {
     expect(covers(start, view)).toBeGreaterThanOrEqual(view.height - 0.6);
+  });
+
+  it('starts a phone with the lake right below the search field', () => {
+    if (sceneName(view) === 'wide') return;
+    const lake = start.y + 456 * start.k;
+    // A tall phone would show a bare edge at the bottom, so there the map ends first.
+    const end = start.y + scene.height * start.k - view.height;
+    expect(Math.min(Math.abs(lake - 126), Math.abs(end))).toBeLessThan(0.01);
   });
 
   it('keeps the point under the pointer while zooming', () => {
@@ -66,10 +77,10 @@ describe.each(views)('camera at $width×$height', (view) => {
   });
 
   it.each(standing)('shows %s clear of the card', (_id, landmark) => {
-    const camera = frame(landmark, start, scene, view, cardAt(landmark, view, 254));
+    const { camera, card } = frame(landmark, start, scene, view, 373);
     covers(camera, view);
     const name = sceneName(view);
-    const [left, top, width, height] = landmark.hit;
+    const [left, top, width, height] = landmark.hit[name];
     const [x, y] = landmark.at[name];
     const box = {
       left: camera.x + (x + left) * camera.k,
@@ -77,44 +88,63 @@ describe.each(views)('camera at $width×$height', (view) => {
       top: camera.y + (y + top) * camera.k,
       bottom: camera.y + (y + top + height) * camera.k,
     };
-    const card = name === 'wide' ? { right: 404, bottom: 0 } : { right: 0, bottom: 260 };
-    // A narrow tablet leaves less room than the widest miniature needs, so allow a small overlap.
-    const spare = Math.max(0, (box.right - box.left - (view.width - card.right - 48)) / 2);
-    expect(box.left).toBeGreaterThanOrEqual(-spare);
-    expect(box.right).toBeLessThanOrEqual(view.width - card.right + spare);
-    expect(box.bottom).toBeLessThanOrEqual(view.height - card.bottom);
+    const open = openView(view, card);
+    expect(box.left).toBeGreaterThanOrEqual(open.left);
+    expect(box.right).toBeLessThanOrEqual(open.right);
+    expect(box.bottom).toBeLessThanOrEqual(open.bottom);
     expect(box.bottom).toBeGreaterThan(box.top);
   });
 
   // The shortest and the tallest card on a phone, as measured in the browser.
-  it.each([219, 307])('shows every point and its name clear of a card %i px tall', (tall) => {
+  it.each([321, 403])('shows every point and its name clear of a card %i px tall', (tall) => {
     for (const [id, point] of small) {
-      const card = cardAt(point, view, tall);
-      const camera = frame(point, start, scene, view, card);
+      const { camera, card } = frame(point, start, scene, view, tall);
       covers(camera, view);
-      const { side } = card;
-      const area = extent(point, camera.k, camera.k / start.k);
-      const [x, y] = point.at[sceneName(view)];
-      // Near an edge the name slides over its point, so only the point needs the room.
+      const open = openView(view, card);
+      const name = sceneName(view);
+      const area = extent(point, name, camera.k, camera.k / start.k);
+      const [x, y] = point.at[name];
+      // Near an edge the name slides over to one side, so only the point needs the room.
       const left = camera.x + x * camera.k - TAP / 2;
       const top = camera.y + y * camera.k + area.top;
-      expect(left, id).toBeGreaterThanOrEqual(side === 'left' ? 404 : 0);
-      expect(left + TAP, id).toBeLessThanOrEqual(view.width - (side === 'right' ? 404 : 0));
-      expect(top, id).toBeGreaterThanOrEqual(0);
-      expect(top + area.height, id).toBeLessThanOrEqual(
-        view.height - (side === 'bottom' ? tall : 0),
-      );
-      // Picking a place must not throw the visitor far into the map.
-      expect(camera.k / start.k, id).toBeLessThan(1.35);
+      expect(left, id).toBeGreaterThanOrEqual(open.left);
+      expect(left + TAP, id).toBeLessThanOrEqual(open.right);
+      // Nothing above the search field and the filters, or behind them.
+      expect(top, id).toBeGreaterThanOrEqual(name === 'tall' ? 120 : 82);
+      expect(camera.y + y * camera.k, id).toBeLessThanOrEqual(open.bottom);
+      // Picking a place never zooms.
+      expect(camera.k, id).toBe(start.k);
     }
+  });
+});
+
+describe('the card', () => {
+  const view = { width: 1440, height: 900 };
+  const side = (id: string) => {
+    const spot = landmarks[id] ?? points[id]!;
+    return frame(spot, home(scenes.wide, view), scenes.wide, view).card.side;
+  };
+  it('stands on the right, and on the left for a place that cannot leave the right', () => {
+    expect(side('sumbar-jam-gadang')).toBe('right');
+    expect(side('sumbar-candi-padang-roco')).toBe('left');
+    // A phone has one place for it.
+    const phone = { width: 390, height: 844 };
+    const { card } = frame(
+      points['sumbar-menhir-maek']!,
+      home(scenes.tall, phone),
+      scenes.tall,
+      phone,
+    );
+    expect(card.side).toBe('bottom');
   });
 });
 
 describe('landmark layout', () => {
   it.each(['wide', 'tall'] as SceneName[])('keeps click areas apart and inside %s', (name) => {
     const boxes = standing.map(([id, { hit, at }]) => {
-      const [x, y] = [at[name][0] + hit[0], at[name][1] + hit[1]];
-      return { id, x, y, right: x + hit[2], bottom: y + hit[3] };
+      const [left, top, width, height] = hit[name];
+      const [x, y] = [at[name][0] + left, at[name][1] + top];
+      return { id, x, y, right: x + width, bottom: y + height };
     });
     for (const box of boxes) {
       expect(box.x).toBeGreaterThanOrEqual(0);
@@ -131,22 +161,5 @@ describe('landmark layout', () => {
         expect(apart, `${box.id} meets ${other.id}`).toBe(true);
       }
     }
-  });
-});
-
-describe('point layout', () => {
-  const gap = (name: SceneName, [, a]: [string, MapPoint], [, b]: [string, MapPoint]) =>
-    Math.hypot(a.at[name][0] - b.at[name][0], a.at[name][1] - b.at[name][1]);
-  const closest = (name: SceneName) =>
-    Math.min(...small.flatMap((a, i) => small.slice(i + 1).map((b) => gap(name, a, b))));
-
-  it('needs no groups on a desktop of 1440×900', () => {
-    const k = coverScale(scenes.wide, { width: 1440, height: 828 });
-    expect(closest('wide') * k).toBeGreaterThanOrEqual(TAP);
-  });
-
-  it('separates every pair at the closest zoom on the smallest phone', () => {
-    const k = coverScale(scenes.tall, { width: 360, height: 740 }) * MAX_ZOOM;
-    expect(closest('tall') * k).toBeGreaterThanOrEqual(TAP);
   });
 });

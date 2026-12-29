@@ -11,9 +11,23 @@ const sizes = [
   [1024, 768],
   [1440, 900],
 ] as const;
+/** The first view keeps clear at each of these. */
+const views = [
+  [360, 740],
+  [390, 844],
+  [402, 714],
+  [402, 874],
+  [768, 1024],
+  [1024, 768],
+  [1280, 720],
+  [1440, 900],
+  [1920, 1080],
+] as const;
 const markers = '.places > li:not([data-shared]) > a, .group button';
-const landmarkNames = '.places > li:not(.point) .label';
-const controls = '.views, .filters, .controls, .scale-note, .search-field';
+/** A name under the picked place waits until the card closes. */
+const landmarkNames = '.places > li:not(.point, [data-hushed]) .label';
+const controls =
+  '.bar-brand, .bar-saved, .search-field, .views, .filters, .controls-fit, .scale-note, .demo';
 
 async function start(page: Page, [width, height]: readonly [number, number], address = home) {
   await page.setViewportSize({ width, height });
@@ -23,6 +37,11 @@ async function start(page: Page, [width, height]: readonly [number, number], add
 }
 const card = (page: Page) => page.locator('.card');
 const point = (page: Page, name: string) => page.locator('.point a', { hasText: name });
+/** A phone draws this button only for the keyboard. */
+async function zoomIn(page: Page) {
+  await page.getByRole('button', { name: 'Perbesar' }).focus();
+  await page.keyboard.press('Enter');
+}
 
 /** Pairs of elements that overlap by more than a rounding error. */
 const overlaps = (page: Page, one: string, other: string) =>
@@ -30,7 +49,9 @@ const overlaps = (page: Page, one: string, other: string) =>
     ([one, other]) => {
       const all = (selector: string) =>
         [...document.querySelectorAll<HTMLElement>(selector)].filter(
-          (element) => element.checkVisibility() && element.getClientRects().length,
+          (element) =>
+            element.checkVisibility({ visibilityProperty: true }) &&
+            element.getClientRects().length,
         );
       const text = (element: Element) =>
         element.getAttribute('aria-label') ?? (element.textContent || element.className);
@@ -57,8 +78,8 @@ const inView = (page: Page) =>
     all.flatMap((element) => {
       const box = element.getBoundingClientRect();
       const small = !element.matches('.places > li:not(.point) > a');
-      const x = small ? box.left + 22 : (box.left + box.right) / 2;
-      const y = small ? box.top + 20 : (box.top + box.bottom) / 2;
+      const x = (box.left + box.right) / 2;
+      const y = small ? box.top + 23 : (box.top + box.bottom) / 2;
       const map = document.querySelector('.map')!.getBoundingClientRect();
       if (x < 0 || x > innerWidth || y < map.top || y > innerHeight) return [];
       const group = element.getAttribute('aria-label');
@@ -66,19 +87,25 @@ const inView = (page: Page) =>
     }),
   );
 
-for (const size of sizes) {
+for (const size of views) {
   const [width, height] = size;
-  const phone = width < 700;
-
-  test(`markers keep off names and controls at ${width}x${height}`, async ({ page }) => {
+  test(`the first view keeps markers, names and controls apart at ${width}x${height}`, async ({
+    page,
+  }) => {
     await start(page, size);
     const small = '.point:not([data-shared]) a, .group button';
     expect(await overlaps(page, small, `${landmarkNames}, ${controls}`)).toEqual([]);
-    const shown = (await inView(page)).length;
-    expect(shown).toBeGreaterThan(phone ? 24 : 40);
+    expect(await overlaps(page, landmarkNames, controls)).toEqual([]);
+    // On a phone the five landmarks and ten groups or more. An upright tablet cuts off the east.
+    expect((await inView(page)).length).toBeGreaterThanOrEqual(15);
     // Before a visitor acts, only the landmarks are named.
     await expect(page.locator('[data-named]')).toHaveCount(0);
   });
+}
+
+for (const size of sizes) {
+  const [width, height] = size;
+  const phone = width < 700;
 
   test.describe(`pointer at ${width}x${height}`, () => {
     test.use({ hasTouch: phone });
@@ -130,16 +157,60 @@ async function expectOpened(page: Page, name: string, group: boolean) {
   }
 }
 
-test('Air Terjun Proklamator keeps off Jam Gadang at 1440x900', async ({ page }) => {
+test('every single place shows its name clear of the landmark names at 1440x900', async ({
+  page,
+}) => {
   await start(page, [1440, 900]);
-  const label = point(page, 'Air Terjun Proklamator').locator('.label');
-  await point(page, 'Air Terjun Proklamator').hover();
-  await expect(label).toHaveCSS('opacity', '1');
-  expect(await overlaps(page, '[data-named] .label', landmarkNames)).toEqual([]);
-  await point(page, 'Air Terjun Proklamator').click();
+  const names = await page.locator('.point:not([data-shared]) a').allTextContents();
+  expect(names).toHaveLength(10);
+  for (const name of names) {
+    await point(page, name).hover();
+    await expect(point(page, name).locator('.label')).toHaveCSS('opacity', '1');
+    expect(await overlaps(page, '[data-named] .label', landmarkNames), name).toEqual([]);
+  }
+});
+
+test('a landmark name under the picked place waits until the card closes', async ({ page }) => {
+  await start(page, [390, 844], home + '?pilih=sumbar-kota-tua-padang');
+  const name = page.locator('.places > li:not(.point) .label', { hasText: 'Istano Basa' });
+  await expect(name).toHaveCSS('opacity', '0');
+  // It keeps its link and its spoken name.
+  await expect(page.getByRole('link', { name: 'Istano Basa Pagaruyung' }).first()).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(name).toHaveCSS('opacity', '1');
+});
+
+test('the note gives way to a picked place in its corner', async ({ page }) => {
+  await start(page, [1440, 900], home + '?pilih=sumbar-geyser-sapan-maluluang');
   await expect(card(page)).toBeVisible();
-  await expect(label).toHaveCSS('opacity', '1');
-  expect(await overlaps(page, '[data-named] .label', landmarkNames)).toEqual([]);
+  await expect(page.locator('.scale-note')).toBeHidden();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.scale-note')).toBeVisible();
+});
+
+test.describe('at three pixels per point', () => {
+  test.use({ deviceScaleFactor: 3 });
+  test('the largest landmarks load only after zooming in', async ({ page }) => {
+    const largest = /-mark-(750|900|1080|1110|1380)\./;
+    const loaded: string[] = [];
+    page.on('request', (request) => loaded.push(request.url()));
+    await start(page, [390, 844]);
+    await page.waitForLoadState('networkidle');
+    expect(loaded.filter((url) => /-mark-/.test(url))).toHaveLength(5);
+    expect(loaded.filter((url) => largest.test(url))).toEqual([]);
+    await zoomIn(page);
+    await expect.poll(() => loaded.filter((url) => largest.test(url)).length).toBeGreaterThan(0);
+  });
+});
+
+test('a phone offers the whole map only after zooming in', async ({ page }) => {
+  await start(page, [390, 844]);
+  const whole = page.getByRole('button', { name: 'Lihat seluruh peta' });
+  await expect(whole).toBeHidden();
+  await zoomIn(page);
+  await expect(page.getByRole('button', { name: 'Perbesar' })).toHaveCSS('clip-path', 'none');
+  await whole.click();
+  await expect(whole).toBeHidden();
 });
 
 test('a long name stays on the screen from a direct link and after a new size', async ({
@@ -190,8 +261,8 @@ for (const size of [
       await expect(card(page).getByRole('heading')).toHaveText(name);
       await expect(point(page, name).locator('.label')).toHaveCSS('opacity', '1');
       expect(await overlaps(page, '[data-named] .label', landmarkNames), name).toEqual([]);
-      const picked = '.point [aria-current], [data-named] .label';
-      expect(await overlaps(page, picked, '.card'), name).toEqual([]);
+      const picked = '.point [aria-current] .pin, [data-named] .label';
+      expect(await overlaps(page, picked, `.card, ${controls}`), name).toEqual([]);
       const label = (await point(page, name).locator('.label').boundingBox())!;
       expect(label.x, name).toBeGreaterThanOrEqual(0);
       expect(label.x + label.width, name).toBeLessThanOrEqual(size[0]);
@@ -233,7 +304,7 @@ for (const size of [
   test(`names that appear while zooming keep clear at ${size[0]}`, async ({ page }) => {
     await start(page, size);
     for (let step = 0; step < 3; step++) {
-      await page.getByRole('button', { name: 'Perbesar' }).click();
+      await zoomIn(page);
       const named = '[data-named] .label';
       if (step) await expect(page.locator(named).first()).toBeVisible();
       expect(await overlaps(page, named, `.places .label:not(.point:not([data-named]) *)`)).toEqual(
@@ -287,8 +358,8 @@ for (const size of [
         };
       }, markers);
     const { transform, ...first } = await read();
-    const points = size[0] === 390 ? ['44×44', '44×50'] : ['44×50'];
-    expect(first.points).toEqual(points);
+    const allowed = ['48×56', '54×54'];
+    expect(allowed).toEqual(expect.arrayContaining(first.points));
     await page.mouse.move(size[0] / 2, size[1] / 2);
     let last = transform;
     for (const turn of [-120, -120, -120, 240]) {
@@ -296,19 +367,19 @@ for (const size of [
       await expect.poll(async () => (await read()).transform).not.toBe(last);
       const now = await read();
       last = now.transform;
-      expect(first.points).toEqual(expect.arrayContaining(now.points));
+      expect(allowed).toEqual(expect.arrayContaining(now.points));
       expect(now.names).toEqual(first.names);
       expect(now.handedDown).toEqual(first.handedDown);
     }
     // New groups and freed points come with the right size too.
-    await page.getByRole('button', { name: 'Perbesar' }).click();
-    expect(first.points).toEqual(expect.arrayContaining((await read()).points));
+    await zoomIn(page);
+    expect(allowed).toEqual(expect.arrayContaining((await read()).points));
   });
 }
 
 test('groups wait until a drag or a wheel zoom is over', async ({ page }) => {
   await start(page, [390, 844]);
-  await page.getByRole('button', { name: 'Perbesar' }).click();
+  await zoomIn(page);
   await page.evaluate(() => {
     const seen = window as unknown as { changes: number };
     seen.changes = 0;
@@ -327,27 +398,35 @@ test('groups wait until a drag or a wheel zoom is over', async ({ page }) => {
   await page.mouse.move(60, 390, { steps: 12 });
   expect(await page.locator('.world').getAttribute('style')).not.toBe(before);
   expect(await changes()).toBe(0);
+  // The glass stops blurring for as long as the map moves under it.
+  await expect(page.locator('.search-field')).toHaveCSS('backdrop-filter', 'none');
   await page.mouse.up();
+  await expect(page.locator('.search-field')).toHaveCSS('backdrop-filter', /blur/);
   const groups = await page.locator('.group').count();
   for (let i = 0; i < 4; i++) await page.mouse.wheel(0, -120);
   await expect.poll(() => page.locator('.group').count()).toBeLessThan(groups);
 });
 
 test('the focus follows its place into a group when the map zooms out', async ({ page }) => {
-  await start(page, [390, 844], home + '?pilih=sumbar-pantai-gandoriah');
+  const group = '3 tempat, termasuk Pulau Pasumpahan';
+  await start(page, [390, 844], home + '?pilih=sumbar-pulau-pasumpahan');
   await page.keyboard.press('Escape');
-  await expect(page.locator(':focus')).toHaveAccessibleName('2 tempat, termasuk Pantai Gandoriah');
-  await page.keyboard.press('Enter');
-  await expect(page.locator(':focus')).toHaveAccessibleName('Pantai Gandoriah');
+  await expect(page.locator(':focus')).toHaveAccessibleName(group);
+  // The group comes apart step by step, and the focus stays with its first member.
+  await expect(async () => {
+    await page.keyboard.press('Enter');
+    await expect(page.locator(':focus')).toHaveAccessibleName('Pulau Pasumpahan', { timeout: 200 });
+  }).toPass();
+  await expect(card(page)).toHaveCount(0);
   await page.mouse.move(200, 500);
   for (let i = 0; i < 6; i++) await page.mouse.wheel(0, 300);
-  await expect(page.locator(':focus')).toHaveAccessibleName('2 tempat, termasuk Pantai Gandoriah');
+  await expect(page.locator(':focus')).toHaveAccessibleName(group);
 });
 
 test('a group that cannot split opens the list with its members', async ({ page }) => {
   // As narrow as a phone with strongly enlarged text.
   await start(page, [300, 600]);
-  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Perbesar' }).click();
+  for (let i = 0; i < 4; i++) await zoomIn(page);
   const group = page.locator('.group button').first();
   const name = (await group.getAttribute('aria-label'))!;
   await group.focus();

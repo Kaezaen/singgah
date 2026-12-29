@@ -1,9 +1,16 @@
 @import './tokens.css';
 
 @font-face {
-  font-family: 'Nunito Variable';
-  src: url('@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2') format('woff2');
-  font-weight: 200 1000;
+  font-family: 'Plus Jakarta Sans Variable';
+  src: url('@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2')
+    format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Marcellus';
+  src: url('@fontsource/marcellus/files/marcellus-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
   font-display: swap;
 }
 
@@ -36,9 +43,9 @@ h1,
 h2,
 h3,
 .brand {
-  font-weight: var(--weight-display);
+  font-family: var(--display);
+  font-weight: 400;
   line-height: 1.15;
-  letter-spacing: -0.02em;
 }
 h1 {
   font-size: var(--title);
@@ -99,10 +106,8 @@ img {
 .brand {
   font-size: 2.15rem;
   color: var(--ink);
-  font-weight: var(--weight-brand);
-  letter-spacing: -0.035em;
+  font-weight: 400;
   margin-right: auto;
-  gap: var(--space-1);
 }
 .nav-list {
   color: var(--ink);
@@ -121,12 +126,11 @@ img {
   padding: 0.2rem 0.8rem;
 }
 .demo {
-  background: var(--leaf);
-  border: 1px solid var(--sage);
+  background: var(--peach);
 }
 .cover {
   /* Shows through the brushed lower edge of the painting, and stands in when it is missing. */
-  background: linear-gradient(var(--mist) 70%, var(--paper) 94%);
+  background: linear-gradient(var(--tint) 70%, var(--paper) 94%);
   position: relative;
   isolation: isolate;
   aspect-ratio: 1440 / 351;
@@ -144,7 +148,6 @@ img {
   padding-block: var(--space-4) 9.5vw;
 }
 .cover h1 {
-  letter-spacing: -0.025em;
   font-size: clamp(2rem, 4.55vw, 4.5rem);
   max-width: 55%;
 }
@@ -191,7 +194,7 @@ img {
 .picture {
   position: relative;
   isolation: isolate;
-  background: var(--mist);
+  background: var(--tint);
 }
 .art {
   width: 100%;
@@ -309,7 +312,7 @@ img {
 .members {
   padding: var(--space-4);
   border-radius: var(--radius-small);
-  background: var(--leaf);
+  background: var(--chosen);
 }
 .sources {
   padding-top: var(--space-5);
@@ -358,6 +361,7 @@ img {
   }
   .brand img {
     width: 2.2rem;
+    height: auto;
   }
   .nav {
     gap: 0.7rem;
@@ -442,8 +446,8 @@ img {
 @media (max-width: 18rem) {
   .map-note {
     /* The note can reach the palms here, so a soft paper wash keeps it readable. */
-    background: rgb(250 248 241 / 0.72);
-    box-shadow: 0 0 0.4rem 0.4rem rgb(250 248 241 / 0.72);
+    background: rgb(255 255 255 / 0.72);
+    box-shadow: 0 0 0.4rem 0.4rem rgb(255 255 255 / 0.72);
     border-radius: var(--radius-small);
   }
   .postcard {
@@ -462,7 +466,7 @@ img {
     position: static;
     height: auto;
     aspect-ratio: 1.354;
-    background: var(--mist);
+    background: var(--tint);
     border-radius: var(--radius-card);
   }
   .story .general {

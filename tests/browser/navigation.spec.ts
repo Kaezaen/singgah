@@ -9,7 +9,7 @@ const entries = [
   ['Istano Basa Pagaruyung', 'tempat/istano-basa-pagaruyung/'],
   ['Kepulauan Mentawai', 'kawasan/mentawai/'],
 ] as const;
-/** Five miniatures and 72 points. */
+/** Five landmarks and 72 points. */
 const total = 77;
 
 async function inspect(page: Page, name: string, scripts = 0) {
@@ -89,19 +89,24 @@ test('root, skip link and keyboard navigation work without JavaScript', async ({
   await expect(page).toHaveURL(home + '#utama');
 });
 
-test('the coastal palette reaches text, actions, notices and browser chrome', async ({ page }) => {
+test('palette and type reach text, actions, notices and browser chrome', async ({ page }) => {
   await page.goto(publicOrigin + home);
-  await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', '#faf8f1');
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(250, 248, 241)');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveCSS('color', 'rgb(25, 63, 56)');
-  await expect(page.locator('.empty p')).toHaveCSS('color', 'rgb(60, 86, 88)');
+  await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', '#ffffff');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  const title = page.getByRole('heading', { level: 1 });
+  await expect(title).toHaveCSS('color', 'rgb(16, 48, 94)');
+  await expect(title).toHaveCSS('font-family', /^Marcellus/);
+  await expect(page.locator('.empty p')).toHaveCSS('color', 'rgb(68, 97, 138)');
+  await expect(page.locator('.empty p')).toHaveCSS('font-family', /^"Plus Jakarta Sans Variable"/);
+  await page.goto(home);
+  await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', '#4ba3e6');
   await page.goto(home + entries[1][1]);
-  await expect(page.locator('.demo')).toHaveCSS('background-color', 'rgb(227, 238, 230)');
-  await expect(page.locator('.members')).toHaveCSS('background-color', 'rgb(227, 238, 230)');
+  await expect(page.locator('.demo')).toHaveCSS('background-color', 'rgb(255, 201, 164)');
+  await expect(page.locator('.members')).toHaveCSS('background-color', 'rgb(225, 237, 251)');
   const back = page.getByRole('link', { name: 'Kembali ke peta' });
-  await expect(back).toHaveCSS('color', 'rgb(28, 96, 133)');
+  await expect(back).toHaveCSS('color', 'rgb(18, 87, 190)');
   await back.focus();
-  await expect(back).toHaveCSS('outline-color', 'rgb(28, 96, 133)');
+  await expect(back).toHaveCSS('outline-color', 'rgb(18, 87, 190)');
 });
 
 test('doubled text stays inside a small phone without splitting labels', async ({ page }) => {

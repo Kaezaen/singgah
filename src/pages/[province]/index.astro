@@ -33,7 +33,13 @@ const explore = map && places.some((place) => place.landmark ?? place.point);
       client:load
       province={province.name}
       mark={mark}
-      map={{ scenes: map.scenes, pins: map.pins, ring: map.ring }}
+      map={{
+        scenes: map.scenes,
+        thumbs: map.thumbs,
+        filters: map.filters,
+        clouds: map.clouds,
+        shore: map.shore,
+      }}
       places={places}
       general={scenes}
       demo={isDemo}

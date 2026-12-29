@@ -1,21 +1,27 @@
-/* Map scene. One illustration unit is `--unit` wide, so the first view needs no script. */
+/* The map fills the window and everything else floats on it. One illustration unit is `--unit`
+   wide, so the first view needs no script. */
 .explorer {
+  position: relative;
   height: 100vh;
   height: 100dvh;
   min-height: 27rem;
-  display: flex;
-  flex-direction: column;
-  background: var(--forest);
+  overflow: clip;
+  background: var(--sea);
+  font-size: 0.96875rem;
+  font-weight: var(--weight-map);
+  line-height: 1.5;
 }
-:where(.explorer) :where(ul, dl, dd) {
+:where(.explorer) :where(ul, dl, dd, figure) {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 :where(.explorer button) {
+  padding: 0;
   font: inherit;
   color: inherit;
   border: 0;
+  background: none;
   cursor: pointer;
 }
 /* Read aloud, not drawn. */
@@ -27,7 +33,7 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-:where(.explorer) :is(button, .card-body):focus-visible {
+:where(.explorer) :is(a, button, .card-body, .listing):focus-visible {
   outline: var(--focus);
   outline-offset: 2px;
 }
@@ -37,60 +43,91 @@
 .explorer main {
   /* What floats over the map never climbs over the search results. */
   isolation: isolate;
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  overflow: clip;
+  position: absolute;
+  inset: 0;
+}
+.explorer strong {
+  font-weight: var(--weight-action);
+}
+
+/* Light pills over the map. */
+:is(.bar-brand, .bar-saved, .search-field, .views, .controls, .filter-opener, .scale-note) {
+  box-sizing: border-box;
+  border: var(--glass-line);
+  border-radius: var(--radius-label);
+  background: var(--glass);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+/* Blurring a map that moves costs frames. Only named classes, or every marker would restyle too. */
+.explorer[data-moving]
+  :is(.bar-brand, .bar-saved, .search, .views, .filters, .controls, .scale-note) {
+  --glass: var(--glass-solid);
+  --glass-blur: none;
 }
 
 .bar {
-  position: relative;
+  position: absolute;
   z-index: 2;
+  top: 15px;
+  left: 24px;
+  right: 24px;
   display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  min-height: 4.5rem;
-  padding-inline: clamp(1rem, 2vw, 1.75rem);
-  background: var(--card);
+  align-items: flex-start;
+  gap: 10px;
+  /* The map stays within reach between the pills. */
+  pointer-events: none;
 }
-.bar :is(.brand, h1, .bar-saved) {
+.bar > * {
+  pointer-events: auto;
+}
+.bar-brand {
+  display: flex;
   flex: none;
-  margin-right: 0;
+  align-items: center;
+  gap: 13px;
+  min-height: 50px;
+  padding-inline: 10px 22px;
+}
+.bar-brand > * {
   white-space: nowrap;
 }
+.bar .brand {
+  gap: 8px;
+  min-height: 0;
+  font-size: 1.625rem;
+  line-height: 1;
+}
 .bar h1 {
-  padding-left: var(--space-4);
-  border-left: 2px solid var(--line);
-  font-size: 1.25rem;
-  line-height: 1.3;
-  letter-spacing: 0;
+  padding-left: 13px;
+  border-left: 1px solid #10305e38;
+  font: var(--weight-action) 1rem/1.4 var(--sans);
 }
 .bar-saved {
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
+  gap: 8px;
+  min-width: 50px;
+  min-height: 50px;
   margin-left: auto;
-  min-width: 44px;
-  min-height: 44px;
-  background: none;
-  font-weight: var(--weight-display);
+  padding-inline: 20px;
+  font-weight: var(--weight-action);
 }
 .search {
   position: relative;
   flex: 1;
   min-width: 0;
-  max-width: 35rem;
+  max-width: 500px;
   margin-inline: auto;
 }
 .search-field {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  min-height: 48px;
-  padding-inline: 1.25rem;
-  border-radius: var(--radius-label);
-  background: var(--sandstone);
+  gap: 12px;
+  min-height: 50px;
+  padding-inline: 18px;
 }
 .search-field:focus-within {
   outline: var(--focus);
@@ -104,6 +141,7 @@
   background: none;
   color: inherit;
   font: inherit;
+  font-size: 1rem;
 }
 .search input::placeholder {
   color: var(--text);
@@ -111,49 +149,51 @@
 }
 .results {
   position: absolute;
-  inset: calc(100% + var(--space-2)) 0 auto;
-  max-height: min(24rem, 60vh);
+  inset: calc(100% + 8px) 0 auto;
+  max-height: min(21.5rem, 60vh);
   overflow: auto;
-  padding: var(--space-2);
-  border-radius: 1.4rem;
+  padding: 8px;
+  border-radius: 22px;
   background: var(--card);
   box-shadow: var(--shadow-float);
 }
-.results a {
+.results p {
+  padding: 4px 10px 8px;
+  color: var(--text);
+}
+/* Rows of the search and of the list. */
+:is(.results, .listing) a {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  column-gap: var(--space-3);
-  min-height: 48px;
-  padding: 0.3rem 0.9rem;
-  border-radius: 0.9rem;
+  gap: 12px;
+  min-height: 54px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 14px;
   color: var(--ink);
   line-height: 1.25;
   text-decoration: none;
 }
-.results span,
+:is(.results, .listing) a:hover {
+  background: var(--chosen);
+}
+:is(.results, .listing) a img {
+  border-radius: 12px;
+}
+:is(.results, .listing) :is(strong, .where) {
+  display: block;
+}
 .where {
   color: var(--text);
-  font-size: var(--small);
-}
-.results p {
-  padding: 0.5rem 0.9rem;
+  font-size: 0.84375rem;
 }
 .clear-filter {
   min-height: 44px;
-  margin: 0 0.9rem 0.5rem;
-  padding-inline: 1.1rem;
-  border-radius: 1rem;
+  margin: 0 10px 8px;
+  padding-inline: 18px;
+  border-radius: 16px;
   background: var(--action);
   color: var(--card);
-  font-weight: var(--weight-display);
-}
-:is(.results, .listing) a:hover {
-  background: var(--leaf);
-}
-.explorer strong {
-  font-weight: var(--weight-brand);
+  font-weight: var(--weight-action);
 }
 
 .map {
@@ -164,8 +204,6 @@
   touch-action: none;
   user-select: none;
   cursor: grab;
-  /* Sea on the left and land on the right, for when the painting is missing. */
-  background: linear-gradient(118deg, #1f6a8e 34%, #f2d9a6 34.4% 36%, #5c9a62 36.4%);
 }
 .map[data-dragging] {
   cursor: grabbing;
@@ -175,6 +213,7 @@
   --h: var(--wide-h);
   --c: var(--wide-c);
   --unit: max(calc(100cqw / var(--w)), calc(100cqh / var(--h)));
+  --rise: calc((100cqh - var(--h) * var(--unit)) / 2);
   position: absolute;
   top: 0;
   left: 0;
@@ -184,7 +223,7 @@
   /* The same first view as home() in camera.ts. */
   transform: translate(
     clamp(100cqw - var(--w) * var(--unit), 50cqw - var(--c) * var(--unit), 0px),
-    calc((100cqh - var(--h) * var(--unit)) / 2)
+    var(--rise)
   );
 }
 .world[data-glide],
@@ -203,12 +242,20 @@
 .places > li {
   --x: var(--wide-x);
   --y: var(--wide-y);
+  --hit-x: var(--wide-hit-x);
+  --hit-y: var(--wide-hit-y);
+  --hit-w: var(--wide-hit-w);
+  --hit-h: var(--wide-hit-h);
   position: absolute;
   top: calc(var(--y) * var(--unit));
   left: calc(var(--x) * var(--unit));
 }
 /* Nearer things cover farther ones, as in the painting. */
 .landmark {
+  --art-x: var(--wide-art-x);
+  --art-y: var(--wide-art-y);
+  --art-w: var(--wide-art-w);
+  --art-h: var(--wide-art-h);
   z-index: var(--y);
   pointer-events: none;
 }
@@ -219,33 +266,22 @@
   width: calc(var(--art-w) * var(--unit));
   height: calc(var(--art-h) * var(--unit));
 }
-.landmark[data-selected] img {
-  filter: drop-shadow(0 0 2px #fff6d8) drop-shadow(0 0 8px #ffd66b);
+.landmark[data-lit] img {
+  filter: brightness(1.05) drop-shadow(0 0 3px #fffbe8) drop-shadow(0 0 9px #ffeba6)
+    drop-shadow(0 0 20px #ffd768);
 }
-.ring {
-  position: absolute;
-  top: calc(var(--ring-y) * var(--unit));
-  left: calc(var(--ring-x) * var(--unit));
-  width: calc(var(--ring-w) * var(--unit));
-  height: calc(var(--ring-h) * var(--unit));
-  border: 4px solid var(--card);
-  border-radius: 50%;
-  background: #ffe9a855;
-  box-shadow:
-    0 0 0 4px var(--sun),
-    0 0 22px 8px #ffe08a;
+/* A landmark outside the filter stays as scenery, so the map keeps its shape. */
+.landmark[data-out] img {
+  opacity: 0.45;
+  filter: saturate(0.55);
 }
-.ring[data-top] {
-  z-index: 1;
-  background: none;
-}
-/* Every link stays above the miniatures, whose depth is at most the height of a scene. */
+/* Every link stays above the landmarks, whose depth is at most the height of a scene. */
 .places {
   position: absolute;
   inset: 0;
   z-index: 9999;
 }
-/* At least one tap target. extent() in camera.ts mirrors this and the point below. */
+/* At least one tap target. pressArea() in camera.ts mirrors this. */
 .places a {
   --hit-width: max(44px, calc(var(--hit-w) * var(--unit)));
   --hit-height: max(44px, calc(var(--hit-h) * var(--unit)));
@@ -255,64 +291,84 @@
   width: var(--hit-width);
   height: var(--hit-height);
   outline: 0;
+  text-decoration: none;
 }
-/* A point stands on its tip and keeps its size while the map zooms. A group takes its place.
-   Explorer.tsx sets `scale` on each of them and on the names of landmarks. */
+/* Points and groups keep their size while the map zooms. Explorer.tsx sets `scale` on each of
+   them and on the names of landmarks. names.ts knows how much room they take. */
 :is(.point, .group) {
   z-index: var(--y);
 }
-.point a,
-.group button {
+/* A point stands on its tip, 54 pixels down. */
+.point a {
+  top: -54px;
+  left: -24px;
+  width: 48px;
+  height: 56px;
+  transform-origin: 24px 54px;
+}
+.pin {
+  --ring: var(--card);
   position: absolute;
-  top: -49px;
-  left: -22px;
+  top: 1px;
+  left: 2px;
   width: 44px;
-  height: 50px;
-  transform-origin: 22px 49px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ring);
+  box-shadow: 0 5px 14px #0a265066;
+  transform-origin: 22px 53px;
+}
+.pin::before {
+  content: '';
+  position: absolute;
+  top: 37px;
+  left: 16px;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--ring);
+  box-shadow: 2px 2px 6px #0a265059;
+  transform: rotate(45deg);
+}
+.pin img {
+  position: relative;
+  margin: 3px;
+  border-radius: 50%;
+}
+.point a[aria-current] .pin {
+  --ring: var(--sun);
+  transform: scale(1.25);
 }
 .group button {
-  height: 44px;
-  padding: 0;
+  position: absolute;
+  top: -48px;
+  left: -27px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
-  background: none;
-  font-weight: var(--weight-brand);
-  line-height: 1;
+  transform-origin: 27px 48px;
+}
+.group img {
+  position: absolute;
+  top: -9px;
+  left: -18px;
+  width: 90px;
+  max-width: none;
+  height: 58px;
+}
+.group span {
+  position: absolute;
+  inset: 12px 0 auto;
+  font-size: 17px;
+  font-weight: var(--weight-count);
+  line-height: 24px;
+}
+.group[data-waiting] {
+  visibility: hidden;
 }
 /* Grouped or filtered out. That keeps zooming light. Only a reading of their size brings them back. */
 .places:not([data-reading]) :is([data-shared], [data-out]) {
   display: none;
-}
-/* A landmark outside the filter stays as scenery, so the map keeps its shape. */
-.landmark[data-out] img {
-  opacity: 0.45;
-  filter: grayscale(0.55);
-}
-/* The painting covers this disc. It stays behind when the picture cannot load. */
-:is(.point a, .group button)::before {
-  content: '';
-  position: absolute;
-  top: 4px;
-  left: 5px;
-  box-sizing: border-box;
-  width: 34px;
-  height: 34px;
-  border: 3px solid var(--ink);
-  border-radius: 50%;
-  background: var(--card);
-}
-.group img {
-  position: relative;
-  display: block;
-}
-.group span {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-}
-.point img {
-  position: relative;
-  display: block;
 }
 /* Names of landmarks stay above everything else on the map. */
 .label {
@@ -320,58 +376,44 @@
   position: absolute;
   top: 100%;
   left: 50%;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
   width: max-content;
   max-width: 62cqw;
-  padding: 0.4rem 1rem 0.4rem 0.7rem;
-  border: 2px solid var(--card);
-  border-radius: 1.4rem;
-  background: var(--card);
+  padding: 4px 14px;
+  border-radius: 1.1rem;
+  background: var(--veil);
   color: var(--ink);
-  box-shadow: 0 3px 10px #0f3a3355;
-  font-size: 1rem;
-  font-weight: var(--weight-brand);
-  line-height: 1.2;
+  box-shadow: var(--shadow-name);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-action);
+  line-height: 1.45;
   translate: -50% 0;
   transform-origin: 50% 0;
-}
-.label path {
-  fill: #d9502f;
-  fill-rule: evenodd;
-}
-.places a:is(:hover, :focus-visible) .label {
-  border-color: var(--action);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
 }
 .places a:focus-visible .label {
   outline: var(--focus);
   outline-offset: 2px;
 }
 .places a[aria-current] .label {
-  border-color: var(--sun);
   background: var(--ink);
   color: var(--card);
-  text-decoration: none;
-}
-.places a[aria-current] path {
-  fill: var(--sun);
 }
 .point:is([data-named], :hover, :focus-within) {
   z-index: 1999;
 }
+/* A picked place may stand where a landmark name hangs. That name waits until the card closes. */
+.places > [data-hushed] a:not(:hover, :focus-visible) .label {
+  opacity: 0;
+  pointer-events: none;
+}
 .point .label {
-  top: auto;
-  bottom: calc(100% + 2px);
-  max-width: 14rem;
-  padding: 0.25rem 0.75rem;
-  font-size: 0.9rem;
+  top: calc(100% + 3px);
+  max-width: 15rem;
+  padding: 4px 13px;
+  font-size: 0.875rem;
   text-align: center;
   opacity: 0;
   pointer-events: none;
-  /* Without scripts: centred over its point, but never past the edge of the painting. */
+  /* Without scripts: centred under its point, but never past the edge of the painting. */
   translate: clamp(
     6px - var(--x) * var(--unit),
     -50%,
@@ -380,9 +422,8 @@
 }
 /* useMapLayout.ts finds a place that keeps other names clear, in pixels from the ground point. */
 .point[data-named] .label {
-  top: calc(49px + var(--name-y));
-  bottom: auto;
-  left: calc(22px + var(--name-x));
+  top: calc(54px + var(--name-y));
+  left: calc(24px + var(--name-x));
   translate: none;
 }
 /* Short lines, for a name that would not fit beside its point in one. A reading of the usual size
@@ -395,141 +436,141 @@
 .explorer:not([data-ready]) .point a:is(:hover, :focus-visible) .label {
   opacity: 1;
 }
-:is(.point a, .group button):is(:hover, :focus-visible) img {
-  filter: drop-shadow(0 0 1px var(--card)) drop-shadow(0 0 5px var(--card));
-}
-.point a[aria-current] img {
-  filter: drop-shadow(0 0 2px #fff6d8) drop-shadow(0 0 8px #ffd66b);
-}
 
-/* Everything that floats over the map. */
+/* The view switch and the filters. The row of filters opens up wherever it fits beside the card. */
 .tools {
   position: absolute;
   z-index: 2;
-  top: 1.25rem;
-  left: 1.5rem;
-  right: 1.5rem;
+  top: 82px;
+  left: 24px;
+  right: 12px;
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
-  /* The map stays within reach between the buttons. */
+  gap: 10px;
+  container-type: inline-size;
+  font-size: 0.9375rem;
   pointer-events: none;
 }
 .tools > * {
   pointer-events: auto;
 }
-.controls,
-.scale-note,
-.map-failed {
-  position: absolute;
-  left: 1.5rem;
-  background: var(--card);
-  box-shadow: 0 3px 12px #0f3a3333;
+.explorer[data-card='right'] .tools {
+  right: 452px;
 }
 .views,
 .filters {
   flex: none;
   position: relative;
-  border-radius: var(--radius-label);
-  background: var(--card);
-  box-shadow: 0 3px 12px #0f3a3333;
 }
 .views {
   display: flex;
-  padding: 4px;
+  padding: 2px;
 }
 .views a {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
   min-height: 44px;
-  padding-inline: 1.3rem;
+  padding-inline: 19px;
   border-radius: var(--radius-label);
   color: var(--ink);
-  font-weight: var(--weight-display);
+  font-weight: var(--weight-action);
   text-decoration: none;
   white-space: nowrap;
 }
 .views a[aria-current] {
-  background: var(--action);
-  color: var(--card);
-}
-/* A filter in use is dark, like the name of a picked place. Blue stays with the view switch. */
-.filters button {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: 44px;
-  background: none;
-  font-weight: var(--weight-display);
-  text-align: left;
-  white-space: nowrap;
-}
-.filters button:is([aria-pressed='true'], [data-active]) {
   background: var(--ink);
   color: var(--card);
 }
-.filters button:not([aria-pressed='true'], [data-active]):hover {
-  background: var(--leaf);
+.filter-opener {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
 }
-.filters .filter-opener {
-  min-height: 52px;
-  padding: 0.2rem 0.9rem 0.2rem 1.2rem;
-  border-radius: var(--radius-label);
-  line-height: 1.2;
-}
-.filters[data-open] .filter-opener svg {
-  transform: scaleY(-1);
-}
-.filter-opener small {
-  display: block;
-  font-size: 0.8rem;
-  font-weight: 700;
+.filter-opener[data-active] {
+  background: var(--ink);
+  color: var(--card);
 }
 .filter-options {
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
   display: none;
-  min-width: 100%;
-  padding: 0.4rem;
-  border-radius: 1.5rem;
+  width: 300px;
+  padding: 6px;
+  border-radius: 22px;
   background: var(--card);
   box-shadow: var(--shadow-float);
 }
 .filters[data-open] .filter-options {
-  display: grid;
-  gap: 2px;
+  display: block;
 }
-.filters .filter-options button {
-  justify-content: space-between;
-  gap: 1.5rem;
-  min-height: 48px;
-  padding-inline: 1rem;
-  border-radius: 1.1rem;
+.filter-options button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 50px;
+  padding-inline: 10px 14px;
+  border-radius: 15px;
+  font-weight: var(--weight-action);
+  text-align: left;
+}
+.filter-options button:is(:hover, [aria-pressed='true']) {
+  background: var(--chosen);
+}
+.filter-options button > span:first-of-type {
+  flex: 1;
+}
+.filter-options img {
+  border-radius: 50%;
 }
 .count {
-  flex: none;
+  color: var(--text);
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
 }
-/* Wide enough for every filter in one row beside an open card. */
-@media (min-width: 1330px) {
-  .filters .filter-opener {
+@container (min-width: 964px) {
+  .filter-opener {
     display: none;
   }
   .filter-options {
     position: static;
     display: flex;
-    gap: 2px;
-    padding: 4px;
+    width: auto;
+    padding: 2px;
+    border: var(--glass-line);
     border-radius: var(--radius-label);
-    box-shadow: none;
+    background: var(--glass);
+    backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-shadow);
   }
-  .filters .filter-options button {
-    gap: 0.4rem;
+  .filters[data-open] .filter-options {
+    display: flex;
+  }
+  .filter-options button {
+    gap: 8px;
+    width: auto;
     min-height: 44px;
+    padding-inline: 6px 15px;
     border-radius: var(--radius-label);
+    white-space: nowrap;
+  }
+  .filter-options button:first-child {
+    padding-inline: 17px;
+  }
+  .filter-options button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--card);
+  }
+  .filter-options img {
+    width: 30px;
+    height: 30px;
+  }
+  .count {
+    color: inherit;
+  }
+  .filter-options .count {
+    margin-left: -3px;
   }
   /* Only the filter in use shows its number here. The others still say theirs. */
   .filter-options button[aria-pressed='false'] .count {
@@ -537,67 +578,83 @@
     clip-path: inset(50%);
   }
 }
+
 .controls {
-  bottom: 3.75rem;
+  position: absolute;
+  z-index: 2;
+  bottom: 60px;
+  left: 24px;
   display: flex;
   flex-direction: column;
-  border-radius: 1.25rem;
+  border-radius: 20px;
 }
 .controls button {
   display: grid;
   place-items: center;
-  width: 48px;
+  width: 46px;
   height: 46px;
-  border-radius: 1.25rem;
-  background: none;
+  border-radius: 20px;
+}
+.controls button:hover,
+.views a:not([aria-current]):hover {
+  background: var(--tint);
 }
 .scale-note {
-  bottom: var(--space-4);
+  position: absolute;
+  z-index: 2;
+  bottom: 16px;
+  left: 24px;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.3rem 0.4rem 0.3rem 0.9rem;
-  border-radius: var(--radius-label);
-  font-size: 0.875rem;
-  font-weight: 700;
-}
-.scale-note .demo {
-  border: 0;
-  background: #ffd98c;
-  color: #4a2f0e;
+  gap: 10px;
+  min-height: 34px;
+  padding: 3px 5px 3px 14px;
+  font-size: 0.84375rem;
   white-space: nowrap;
 }
+.scale-note[data-away] {
+  visibility: hidden;
+}
+.scale-note .demo {
+  padding: 2px 10px;
+  font-size: inherit;
+}
 .map-failed {
-  top: 5.5rem;
+  position: absolute;
+  z-index: 1;
+  top: 146px;
+  left: 24px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2) var(--space-4);
-  max-width: calc(100% - 3rem);
-  padding: 0.5rem 0.5rem 0.5rem 1rem;
-  border-radius: 1.4rem;
+  gap: 8px 16px;
+  max-width: calc(100% - 48px);
+  padding: 8px 8px 8px 16px;
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: var(--shadow-float);
 }
 .map-failed button {
   min-height: 44px;
-  padding-inline: 1rem;
-  border-radius: 1rem;
+  padding-inline: 16px;
+  border-radius: 16px;
   background: var(--action);
   color: var(--card);
-  font-weight: var(--weight-display);
+  font-weight: var(--weight-action);
 }
 
 .listing {
   position: absolute;
   z-index: 1;
-  top: 5.25rem;
-  left: 1.5rem;
+  top: 144px;
+  left: 24px;
   display: none;
-  width: 22.5rem;
-  max-width: calc(100% - 3rem);
-  max-height: calc(100% - 6.5rem);
+  width: 360px;
+  max-width: calc(100% - 48px);
+  max-height: calc(100% - 172px);
   overflow: auto;
-  padding: 1rem 0.6rem 0.6rem;
-  border-radius: 1.75rem;
+  padding: 18px 10px 10px;
+  border-radius: 26px;
   background: var(--card);
   box-shadow: var(--shadow-float);
 }
@@ -606,65 +663,50 @@
   display: block;
 }
 .listing h2 {
-  margin: 0 0.5rem 0.4rem;
-  font-size: 1.3rem;
-}
-.listing h3 {
-  margin: 0.9rem 0.5rem 0.2rem;
-  font-size: 1rem;
-  font-weight: var(--weight-brand);
+  margin: 0 8px 4px;
+  font-size: 1.625rem;
+  line-height: 1.25;
 }
 .listing a {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 0.5rem;
-  border-radius: 1.1rem;
-  color: var(--ink);
-  text-decoration: none;
+  gap: 13px;
+  min-height: 64px;
+  padding: 4px 8px;
+  border-radius: 16px;
+  line-height: 1.35;
 }
-.listing :is(strong, .where) {
-  display: block;
-  line-height: 1.3;
+.listing a img {
+  border-radius: 14px;
 }
 .listing p {
-  padding: 0.25rem 0.5rem 0.6rem;
+  padding: 0 8px 8px;
   color: var(--text);
 }
-.thumb {
-  flex: none;
-  width: 88px;
-  height: 60px;
-  overflow: hidden;
-  border-radius: 0.9rem;
-  background: var(--mist);
-}
-/* Crops the transparent top and the rounded corners of the card picture. */
-.thumb img {
-  width: 96px;
-  height: auto;
-  margin: -11px 0 0 -4px;
+/* On the left side the list and the card take the corner of the zoom buttons and the note. */
+.explorer:is([data-panel], [data-card='left']) :is(.controls, .scale-note) {
+  right: 24px;
+  left: auto;
 }
 
-.thumb .thumb-pin {
-  width: 44px;
-  margin: 5px auto 0;
-}
-
-/* camera.ts reserves the same width beside the map. */
+/* camera.ts keeps the same room free beside the card. */
 .card {
   position: absolute;
-  z-index: 2;
-  top: 3.6rem;
-  right: 24px;
+  z-index: 3;
+  top: 90px;
+  right: 28px;
   display: flex;
   flex-direction: column;
-  width: 380px;
-  max-height: calc(100% - 5.1rem);
-  padding: 12px 12px 1.1rem;
-  border-radius: 2.1rem;
+  width: 404px;
+  max-height: calc(100% - 112px);
+  overflow: clip;
+  border-radius: 28px;
   background: var(--card);
-  box-shadow: 0 18px 44px #0f3a3359;
+  box-shadow: var(--shadow-float);
+}
+.explorer[data-card='left'] .card {
+  top: 146px;
+  right: auto;
+  left: 24px;
+  max-height: calc(100% - 168px);
 }
 .card[data-entering] {
   animation: card-in var(--duration-panel) ease-out;
@@ -675,338 +717,434 @@
     transform: translateY(14px);
   }
 }
-.card-top {
-  flex: none;
-}
-.card-top figure {
+/* On a low screen the picture gives way before the words do. */
+.card figure {
   position: relative;
-  margin: -45px 0 0;
+  flex: 0 9999 276px;
+  min-height: min(276px, 30.7vh);
+  overflow: hidden;
+  background: var(--sea);
 }
-.card-top img {
-  display: block;
+.card figure img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
 }
-.card-top figcaption {
+.card figcaption {
   position: absolute;
-  bottom: 10px;
-  left: 10px;
-  padding: 0.1rem 0.7rem;
+  bottom: 12px;
+  left: 12px;
+  padding: 4px 11px;
   border-radius: var(--radius-label);
-  background: var(--card);
-  color: var(--text);
-  font-size: 0.85rem;
-}
-.card-title {
-  padding: 0.9rem 0.75rem 0.4rem;
-}
-/* Without a picture above it, the title makes room for the close button. */
-.card-title:first-child {
-  padding-right: 3.75rem;
-}
-.card-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.2rem 0.75rem;
-}
-.card-meta .region {
-  font-size: 1rem;
-}
-.tag {
-  padding: 0.15rem 0.75rem;
-  border-radius: var(--radius-label);
-  background: #ddeed9;
-  color: #1b5644;
-  font-size: 0.875rem;
-  font-weight: var(--weight-display);
-}
-.card h2 {
-  margin-top: 0.4rem;
-  font-size: 2.05rem;
-  font-weight: var(--weight-brand);
-  line-height: 1.08;
+  background: var(--veil);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-action);
+  line-height: 1.4;
 }
 .card-close {
   position: absolute;
-  top: 22px;
-  right: 22px;
+  top: 12px;
+  right: 12px;
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--card);
-  box-shadow: 0 2px 8px #0f3a3340;
+  background: var(--veil);
+  box-shadow: 0 4px 14px #0a265047;
 }
 .card-body {
   min-height: 0;
   overflow: auto;
-  padding-inline: 0.75rem;
-  color: var(--text);
+  padding: 18px 22px 0;
   /* Soft edges that appear only while there is more to scroll. */
   background:
     linear-gradient(var(--card) 40%, transparent) top / 100% 2.5rem local no-repeat,
     linear-gradient(transparent, var(--card) 60%) bottom / 100% 2.5rem local no-repeat,
-    radial-gradient(farthest-side at 50% 0, #0f3a3338, transparent) top / 100% 0.8rem no-repeat,
-    radial-gradient(farthest-side at 50% 100%, #0f3a3338, transparent) bottom / 100% 0.8rem
+    radial-gradient(farthest-side at 50% 0, #0a265038, transparent) top / 100% 0.8rem no-repeat,
+    radial-gradient(farthest-side at 50% 100%, #0a265038, transparent) bottom / 100% 0.8rem
       no-repeat;
 }
 .card-body > * + * {
-  margin-top: 0.6rem;
+  margin-top: 8px;
+}
+.card-region {
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: var(--weight-action);
+  line-height: 1.4;
+}
+.card h2 {
+  margin-top: 4px;
+  font-size: 2.125rem;
+  line-height: 1.12;
+  text-wrap: balance;
 }
 .card-lead {
-  color: var(--ink);
-  font-size: 1.1rem;
+  font-size: 1rem;
+}
+/* Without a picture above them, the first lines make room for the close button. */
+.card-close:first-child + .card-body {
+  padding-right: 66px;
 }
 .card dl {
-  border-top: 2px solid var(--line);
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
 }
 .card dl > div {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0 1rem;
-  padding-block: 0.45rem;
-  border-bottom: 2px solid var(--line);
-  font-size: 0.95rem;
+  gap: 0 16px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.90625rem;
+}
+.card dt {
+  color: var(--text);
 }
 .card dd {
-  color: var(--ink);
-  font-weight: var(--weight-display);
+  font-weight: var(--weight-action);
+}
+.card dd a {
+  display: block;
 }
 .card-page {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 8px;
   min-height: 44px;
-  font-weight: var(--weight-display);
+  font-weight: var(--weight-action);
 }
 .card-actions {
-  flex: none;
   display: flex;
+  flex: none;
   gap: 10px;
-  padding: 0.9rem 0.75rem 0;
+  padding: 16px 22px 22px;
 }
 .card-actions button {
-  min-height: 54px;
-  border-radius: 1.1rem;
+  min-height: 50px;
+  border-radius: 16px;
 }
 .card-more {
   flex: 1;
-  background: var(--sun);
-  font-size: 1.1rem;
-  font-weight: var(--weight-brand);
+  background: var(--action);
+  box-shadow: var(--shadow-action);
+  color: var(--card);
+  font-size: 1rem;
+  font-weight: var(--weight-action);
+}
+.card-more:hover {
+  background: var(--ink);
 }
 .card-save {
   display: grid;
   place-items: center;
-  width: 58px;
-  border: 2px solid var(--ink);
-  background: none;
+  width: 54px;
+  background: var(--tint);
+}
+.card-save[aria-pressed='true'] {
+  background: var(--kept);
 }
 
-/* A place in the east keeps the right side free, so the card opens where the list does. */
-@media (min-width: 700px) {
-  .explorer[data-card='left'] .card {
-    top: 7.25rem;
-    right: auto;
-    left: 1.5rem;
-    max-height: calc(100% - 8.5rem);
+@media (max-width: 999.98px) {
+  .bar-saved {
+    padding: 0;
   }
-  .explorer[data-card='left'] :is(.controls, .scale-note) {
-    right: 1.5rem;
-    left: auto;
+  .bar-saved span {
+    display: none;
   }
 }
-@media (max-width: 860px) {
-  .bar-saved span {
+/* Keep in step with NARROW_WIDTH in camera.ts. */
+@media (max-width: 899.98px) {
+  .card {
+    width: 340px;
+  }
+  .explorer[data-card] :is(.controls, .scale-note) {
     display: none;
   }
 }
 
 /* Keep in step with COMPACT_WIDTH in camera.ts. */
 @media (max-width: 699.98px) {
+  .explorer {
+    /* Top of the search field, and of whatever opens below it. */
+    --second-row: 70px;
+    --below: 132px;
+  }
   .bar {
-    gap: 0.7rem;
-    min-height: 60px;
-    padding-inline: 0.75rem;
+    top: 8px;
+    left: 12px;
+    right: 12px;
+  }
+  .bar-brand {
+    padding-right: 16px;
+  }
+  .bar .brand {
+    font-size: 1.375rem;
+  }
+  .bar .brand img {
+    width: 29px;
+    height: 29px;
   }
   .bar h1 {
-    padding-left: 0.7rem;
-    font-size: 1rem;
+    font-size: 0.90625rem;
   }
   .search {
     position: absolute;
-    inset: calc(100% + 10px) 0.75rem auto;
+    top: calc(var(--second-row) - 8px);
+    left: 0;
+    right: 58px;
+    max-width: none;
   }
   .search-field {
-    padding-inline: 1rem;
-    background: var(--card);
-    box-shadow: 0 3px 12px #0f3a3333;
+    gap: 10px;
+    padding-inline: 16px;
   }
-  /* Shows beside the card where the painting ends: sea on the left, land on the right. */
-  .map {
-    background: linear-gradient(90deg, #1f6a8e 50%, #2f6f4e 50%);
+  /* As wide as the field and the filter button together. */
+  .results {
+    right: -58px;
+    padding: 6px;
   }
   .world {
     --w: var(--tall-w);
     --h: var(--tall-h);
     --c: var(--tall-c);
+    /* The lake, 456 units down, starts right below the search field. */
+    --rise: clamp(100cqh - var(--h) * var(--unit), 126px - 456 * var(--unit), 0px);
   }
   .landmark,
   .places > li {
     --x: var(--tall-x);
     --y: var(--tall-y);
+    --hit-x: var(--tall-hit-x);
+    --hit-y: var(--tall-hit-y);
+    --hit-w: var(--tall-hit-w);
+    --hit-h: var(--tall-hit-h);
+  }
+  .landmark {
+    --art-x: var(--tall-art-x);
+    --art-y: var(--tall-art-y);
+    --art-w: var(--tall-art-w);
+    --art-h: var(--tall-art-h);
   }
   .label {
-    padding: 0.28rem 0.75rem 0.28rem 0.5rem;
-    font-size: 0.875rem;
+    padding: 3px 11px;
+    font-size: 0.84375rem;
+  }
+  .group img {
+    top: -6px;
+    left: -14px;
+    width: 82px;
+    height: 52.5px;
   }
   /* Too many to tell apart here until scripts group them. The list already holds them all. */
   .explorer:not([data-ready]) .point {
     visibility: hidden;
   }
-  .tools,
-  .controls,
-  .scale-note,
-  .map-failed,
-  .listing {
-    left: 0.75rem;
-  }
   .tools {
-    top: 68px;
-    right: 0.75rem;
-    gap: 0.5rem;
+    display: contents;
+    font-size: inherit;
+  }
+  .views {
+    position: absolute;
+    z-index: 2;
+    bottom: 16px;
+    left: 12px;
+    padding: 3px;
   }
   .views a {
-    padding-inline: 0.85rem;
-  }
-  .views svg {
-    display: none;
+    padding-inline: 18px;
   }
   .filters {
-    flex: 1;
-    min-width: 0;
-  }
-  .filters .filter-opener {
-    justify-content: space-between;
-    width: 100%;
-    padding-inline: 1rem 0.8rem;
-  }
-  .filter-opener > span {
-    min-width: 0;
-  }
-  .filter-opener strong {
-    display: block;
-    overflow: hidden;
-    font-size: 0.95rem;
-    text-overflow: ellipsis;
+    position: absolute;
+    z-index: 2;
+    top: var(--second-row);
+    right: 12px;
   }
   .filter-options {
     right: 0;
     left: auto;
   }
+  /* Fingers zoom the map. Only a keyboard brings up the other two buttons. */
   .controls {
-    bottom: 3.5rem;
-    flex-direction: row;
-  }
-  .map-failed,
-  .listing {
-    top: 130px;
-    max-width: calc(100% - 1.5rem);
-  }
-  .listing {
-    width: auto;
-    right: 0.75rem;
-    max-height: calc(100% - 142px);
-  }
-  .explorer:is([data-card], [data-panel]) :is(.controls, .scale-note) {
-    display: none;
-  }
-  .card {
-    inset: auto 8px 8px;
-    width: auto;
-    max-height: 76%;
-    padding: 14px;
-    border-radius: 1.9rem;
-    box-shadow: 0 -6px 34px #0f3a3359;
-  }
-  .card-top {
-    display: flex;
-    align-items: flex-end;
-    gap: 14px;
-  }
-  .card-top figure {
-    flex: none;
-    width: 140px;
-    margin-top: -40px;
-  }
-  /* Below the small picture there is room to read it. */
-  .card-top figcaption {
-    position: static;
-    padding: 2px 0 0;
+    bottom: 16px;
+    left: 188px;
+    border: 0;
     background: none;
-    line-height: 1.3;
-    text-align: center;
-  }
-  .card-title {
-    flex: 1;
-    min-width: 0;
-    padding: 0 44px 0 0;
-  }
-  .card-meta .region {
-    font-size: 0.875rem;
-    line-height: 1.25;
-  }
-  .card-meta :is(.region svg, .tag) {
-    display: none;
-  }
-  .card h2 {
-    margin-top: 0.15rem;
-    font-size: 1.45rem;
-  }
-  .card-close {
-    top: 10px;
-    right: 10px;
-    background: var(--sandstone);
+    backdrop-filter: none;
     box-shadow: none;
   }
-  .card-body {
-    margin-top: 0.75rem;
-    padding-inline: 0;
+  .controls button {
+    box-sizing: border-box;
+    width: 52px;
+    height: 52px;
+    border: var(--glass-line);
+    border-radius: 50%;
+    background: var(--glass);
+    backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-shadow);
   }
+  .controls button:not(.controls-fit, :focus-visible) {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .explorer:not([data-zoomed]) .controls-fit:not(:focus-visible) {
+    display: none;
+  }
+  .scale-note {
+    bottom: 24px;
+    left: 187px;
+    display: block;
+    min-height: 0;
+    padding: 3px 10px;
+    border-radius: 13px;
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+  .explorer[data-zoomed] .scale-note {
+    left: 248px;
+  }
+  .dot {
+    display: block;
+    height: 0;
+    overflow: hidden;
+  }
+  /* A tag on the edge of the note, because the two lines leave no room beside them. */
+  .scale-note .demo {
+    position: absolute;
+    top: -13px;
+    right: 6px;
+    padding: 0 8px;
+    font-size: 0.6875rem;
+    line-height: 1.5;
+  }
+  .map-failed {
+    top: var(--below);
+    left: 12px;
+    max-width: calc(100% - 24px);
+  }
+  .listing {
+    top: var(--below);
+    left: 15px;
+    width: calc(100% - 30px);
+    max-width: none;
+    max-height: calc(100% - var(--below) - 84px);
+  }
+  .explorer[data-panel] .controls {
+    display: none;
+  }
+  .explorer[data-panel] .scale-note {
+    right: auto;
+    left: 187px;
+  }
+  .explorer[data-card] :is(.views, .controls, .scale-note) {
+    display: none;
+  }
+  .explorer[data-card] .card {
+    inset: auto 0 0;
+    width: auto;
+    /* A sheet, but never under the search field. */
+    max-height: min(84%, 100% - var(--below) + 8px);
+    border-radius: 28px 28px 0 0;
+  }
+  .card figure {
+    flex-basis: 176px;
+    min-height: 124px;
+  }
+  .card-body {
+    padding: 13px 18px 0;
+  }
+  .card-body > * + * {
+    margin-top: 6px;
+  }
+  .card-region {
+    font-size: 0.84375rem;
+    line-height: 1.35;
+  }
+  .card h2 {
+    margin-top: 3px;
+    font-size: 1.6875rem;
+  }
+  /* Two lines at least, so cards share one height and the map stays put between them. */
   .card-lead {
-    font-size: 1.05rem;
+    min-height: 3em;
+    font-size: inherit;
   }
   .card-actions {
-    padding: 0.75rem 0 0;
+    padding: 12px 18px calc(18px + env(safe-area-inset-bottom));
   }
-  .card-actions button {
-    min-height: 50px;
+}
+@media (max-width: 389.98px) {
+  .bar-brand {
+    gap: 9px;
+    padding-right: 12px;
+  }
+  .bar .brand {
+    font-size: 1.25rem;
+  }
+  .bar .brand img {
+    width: 26px;
+    height: 26px;
+  }
+  .bar h1 {
+    padding-left: 9px;
+    font-size: 0.8125rem;
+  }
+}
+/* A browser with its bars shown. The note moves up and the picture gets lower. */
+@media (max-width: 699.98px) and (max-height: 789.98px) {
+  .scale-note,
+  .explorer:is([data-zoomed], [data-panel]) .scale-note {
+    bottom: 78px;
+    left: 12px;
+  }
+  .explorer[data-panel] .scale-note {
+    display: none;
+  }
+}
+/* Lower still, one line is all that fits between the switch and the name of the islands. */
+@media (min-width: 18.01rem) and (max-width: 699.98px) and (max-height: 699.98px) {
+  .scale-note,
+  .explorer[data-zoomed] .scale-note {
+    bottom: 73px;
+    display: flex;
+    gap: 6px;
+    padding: 0 2px 0 9px;
+    line-height: 1.6;
+  }
+  .dot {
+    display: inline;
+  }
+  .scale-note .demo {
+    position: static;
+  }
+}
+@media (max-width: 699.98px) and (max-height: 759.98px) {
+  .card figure {
+    flex-basis: 124px;
   }
 }
 
 /* A phone on its side: the story matters more than its picture. */
 @media (min-width: 700px) and (max-height: 32rem) {
   .card {
-    top: 1rem;
-    max-height: calc(100% - 2rem);
+    top: 76px;
+    max-height: calc(100% - 88px);
   }
   .explorer[data-card='left'] .card {
-    top: 5rem;
-    max-height: calc(100% - 6rem);
+    top: 138px;
+    max-height: calc(100% - 150px);
   }
-  .card-top figure {
+  .card figure {
     display: none;
   }
-  .card-title {
-    padding-right: 3.5rem;
+  .card-body {
+    padding-right: 66px;
   }
   .card-close {
-    top: 12px;
-    right: 12px;
+    background: var(--tint);
+    box-shadow: none;
   }
   .controls {
     flex-direction: row;
@@ -1016,76 +1154,60 @@
 /* Enlarged text on a phone. The page may scroll, words stay whole. */
 @media (max-width: 18rem) {
   .explorer {
+    --second-row: 112px;
+    --below: 176px;
     min-height: 30rem;
   }
-  .bar {
-    flex-wrap: wrap;
-    gap: 0 0.7rem;
-    padding-block: 0.4rem;
+  .bar-brand {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 8px 18px;
+    border-radius: 28px;
   }
   .bar .brand {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
   }
-  .bar h1 {
-    order: 1;
-    flex: 1 0 100%;
-    padding: 0;
-    border: 0;
-    font-size: 0.9rem;
-  }
+  .bar .brand img,
   .search-field > svg,
-  .views svg,
-  .card-top figure {
+  .card figure {
     display: none;
   }
-  .search input {
-    font-size: 0.75rem;
-  }
-  .views a {
-    padding-inline: 0.6rem;
+  .bar h1 {
+    padding: 0;
+    border: 0;
     font-size: 0.8rem;
   }
-  /* The filter takes a row of its own, and whatever opens below it moves down. */
-  .tools {
-    flex-wrap: wrap;
-  }
-  .filters {
-    flex-basis: 100%;
-  }
-  .filter-options {
-    right: 0;
-    left: 0;
-  }
-  .filters .filter-opener strong,
-  .filters .filter-options button {
+  .search input {
     font-size: 0.7rem;
-    white-space: normal;
   }
-  .filter-opener small {
-    font-size: 0.6rem;
+  .views a {
+    padding-inline: 14px;
+    font-size: 0.8rem;
   }
-  .listing,
-  .map-failed {
-    top: 200px;
-  }
-  .listing {
-    max-height: calc(100% - 212px);
+  .filter-options button {
+    font-size: 0.7rem;
   }
   .label {
     font-size: 0.65rem;
   }
-  .scale-note {
-    max-width: calc(100% - 1.5rem);
-    border-radius: 1rem;
+  .scale-note,
+  .explorer:is([data-zoomed], [data-panel]) .scale-note {
+    bottom: 90px;
+    left: 12px;
     font-size: 0.6rem;
   }
   .controls {
-    bottom: 4rem;
+    left: auto;
+    right: 12px;
   }
-  .card-title {
-    padding-right: 52px;
+  .card-body {
+    padding-right: 66px;
   }
   .card h2 {
     font-size: 1.1rem;
+  }
+  .card-more {
+    font-size: 0.8rem;
   }
 }

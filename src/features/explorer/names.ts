@@ -1,3 +1,4 @@
+import type { SceneName } from '../../catalog/map';
 import type { Size } from './camera';
 
 export interface Rect {
@@ -14,8 +15,15 @@ export interface Offset {
   narrow?: boolean;
 }
 
-/** A point covers 44×50 pixels and stands on its tip. Keep in step with `.point a` in explorer.css. */
-export const PIN: Rect = { left: -22, top: -49, right: 22, bottom: 1 };
+// What markers cover around their ground point. Keep in step with `.point` and `.group` in explorer.css.
+export const PIN: Rect = { left: -24, top: -54, right: 24, bottom: 2 };
+/** The picked point is drawn larger. */
+export const PICKED: Rect = { left: -30, top: -68, right: 30, bottom: 3 };
+/** The cloud of a group. */
+export const CLOUD: Record<SceneName, Rect> = {
+  wide: { left: -45, top: -57, right: 45, bottom: 1 },
+  tall: { left: -41, top: -54, right: 41, bottom: -1 },
+};
 const GAP = 3;
 
 export const place = (box: Rect, x: number, y: number): Rect => ({
@@ -24,7 +32,7 @@ export const place = (box: Rect, x: number, y: number): Rect => ({
   right: box.right + x,
   bottom: box.bottom + y,
 });
-const overlap = (a: Rect, b: Rect) =>
+export const overlap = (a: Rect, b: Rect) =>
   Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) *
   Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
 export const sized = ({ left, top }: Offset, { width, height }: Size): Rect => ({
@@ -34,14 +42,14 @@ export const sized = ({ left, top }: Offset, { width, height }: Size): Rect => (
   bottom: top + height,
 });
 
-/** Above, below, right and left of a point. */
-function sides({ width, height }: Size): Offset[] {
-  const middle = (PIN.top + PIN.bottom - height) / 2;
+/** Below a point like the names of landmarks, then above, right and left of it. */
+function sides({ width, height }: Size, pin: Rect = PIN): Offset[] {
+  const middle = (pin.top + pin.bottom - height) / 2;
   return [
-    { left: -width / 2, top: PIN.top - GAP - height },
-    { left: -width / 2, top: PIN.bottom + GAP },
-    { left: PIN.right + GAP, top: middle },
-    { left: PIN.left - GAP - width, top: middle },
+    { left: -width / 2, top: pin.bottom + GAP },
+    { left: -width / 2, top: pin.top - GAP - height },
+    { left: pin.right + GAP, top: middle },
+    { left: pin.left - GAP - width, top: middle },
   ];
 }
 
@@ -49,10 +57,10 @@ function sides({ width, height }: Size): Offset[] {
  * The same four sides, plus steps along each side that keep the name against its own point. The
  * steps marked `far` go on around the corners, where a name may seem to belong to a neighbour.
  */
-function positions(size: Size): (Offset & { far: boolean })[] {
+function positions(size: Size, pin: Rect): (Offset & { far: boolean })[] {
   const across = Math.max(0, size.width / 2 - 14);
-  const along = Math.max(0, (PIN.bottom - PIN.top - size.height) / 2);
-  const [above, below, right, left] = sides(size) as [Offset, Offset, Offset, Offset];
+  const along = Math.max(0, (pin.bottom - pin.top - size.height) / 2);
+  const [below, above, right, left] = sides(size, pin) as [Offset, Offset, Offset, Offset];
   const near = Array.from({ length: 17 }, (_, i) => i / 8 - 1);
   const slide = (axis: 'left' | 'top', side: Offset, reach: number, corner: number) => [
     ...near.map((step) => ({ ...side, [axis]: side[axis] + step * reach, far: false })),
@@ -63,7 +71,7 @@ function positions(size: Size): (Offset & { far: boolean })[] {
     })),
   ];
   return [
-    ...[above, below].flatMap((side) => slide('left', side, across, 28)),
+    ...[below, above].flatMap((side) => slide('left', side, across, 28)),
     ...[right, left].flatMap((side) => slide('top', side, along, size.height - 4)),
   ];
 }
@@ -86,13 +94,14 @@ export function placeAsked(
   open: Rect,
   covers: readonly Rect[] = [],
   narrow: Size = size,
+  pin: Rect = PIN,
 ): Offset {
   let best: Offset | undefined;
   let least = Infinity;
   for (const shape of new Set([size, narrow])) {
     const area = shape.width * shape.height;
-    const usual = sides(shape)[0]!;
-    for (const { left, top, far } of positions(shape)) {
+    const usual = sides(shape, pin)[0]!;
+    for (const { left, top, far } of positions(shape, pin)) {
       const box = place(sized({ left, top }, shape), x, y);
       const sum = (others: readonly Rect[]) =>
         others.reduce((total, other) => total + overlap(box, other), 0);

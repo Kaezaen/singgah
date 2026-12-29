@@ -2,6 +2,7 @@ import { readdirSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { DestinationArt } from '../../src/components/DestinationArt';
+import { FILTERS } from '../../src/features/explorer/filters';
 import { DestinationList } from '../../src/features/explorer/DestinationList';
 import { categorySchema, destinationSchema, provinceSchema } from '../../src/catalog/schema';
 import { buildCatalog } from '../../src/catalog/validate';
@@ -55,10 +56,15 @@ describe('destination artwork', () => {
     }
   });
 
-  it('has a general scene and a point for every category', () => {
+  it('has a general scene and a small picture for every category and filter', () => {
     const categories = readdirSync('src/content/categories').map((file) => file.slice(0, -5));
     expect(Object.keys(demo.general).sort()).toEqual(categories.sort());
-    expect(Object.keys(demoMaps.sumbar!.pins).sort()).toEqual(categories);
+    const { thumbs, filters } = demoMaps.sumbar!;
+    // Places with a painting of their own have a small picture of their own too.
+    expect(Object.keys(thumbs).sort()).toEqual(
+      [...categories, ...Object.keys(demo.artwork)].sort(),
+    );
+    expect(Object.keys(filters)).toEqual(FILTERS.map(({ id }) => id));
   });
 
   it('shows a plain landscape without a caption when a category has no scene either', () => {

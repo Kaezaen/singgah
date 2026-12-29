@@ -9,14 +9,13 @@ import { destinationPath } from '../../utils/routes';
 export interface Place {
   id: string;
   name: string;
-  kind: 'Tempat' | 'Kawasan';
   region: string;
   summary: string;
   story: string;
   href: string;
   picture?: Picture;
   categoryId: string;
-  /** A place stands on the map as a miniature or as a point, never both. */
+  /** A place stands on the map as a landmark or as a point, never both. */
   landmark?: Landmark;
   point?: MapPoint;
   facts: { label: string; value: string }[];
@@ -45,7 +44,6 @@ export function explorerPlaces(
   return byRegion(destinations).map((entry) => ({
     id: entry.id,
     name: entry.name,
-    kind: entry.kind === 'place' ? 'Tempat' : 'Kawasan',
     region: entry.region,
     summary: entry.summary,
     story: entry.story,

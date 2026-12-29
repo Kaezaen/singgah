@@ -44,30 +44,30 @@ pnpm check
 
 `pnpm check` runs the read-only formatting check, lint, type check, unit tests, both builds and browser tests in sequence. Playwright starts isolated static previews on loopback ports 4331 and 4332. Keep those ports free. Screenshots and failure traces go to `test-results/`.
 
-| Command             | Purpose                                                                                                                                |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm format`       | Rewrite project code with Prettier. Preserve supplied planning files.                                                                  |
-| `pnpm format:check` | Report formatting drift without edits.                                                                                                 |
-| `pnpm lint`         | Run ESLint on Astro, TypeScript, TSX and configuration files.                                                                          |
-| `pnpm typecheck`    | Generate Astro types and check strict TypeScript.                                                                                      |
-| `pnpm test`         | Run Vitest on schemas, relationships, editions and routes.                                                                             |
-| `pnpm art`          | Repaint the artwork in headless Chromium and overwrite its WebP exports. Add scene names, such as `cover-wide`, to repaint only those. |
-| `pnpm test:browser` | Test existing builds with Chromium and scan files in both output directories for hidden records. Run both builds first.                |
+| Command             | Purpose                                                                                                                                     |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm format`       | Rewrite project code with Prettier. Preserve supplied planning files.                                                                       |
+| `pnpm format:check` | Report formatting drift without edits.                                                                                                      |
+| `pnpm lint`         | Run ESLint on Astro, TypeScript, TSX and configuration files.                                                                               |
+| `pnpm typecheck`    | Generate Astro types and check strict TypeScript.                                                                                           |
+| `pnpm test`         | Run Vitest on schemas, relationships, editions and routes.                                                                                  |
+| `pnpm art`          | Repaint the public cover in headless Chromium and overwrite its WebP exports. Add scene names, such as `cover-wide`, to repaint only those. |
+| `pnpm test:browser` | Test existing builds with Chromium and scan files in both output directories for hidden records. Run both builds first.                     |
 
 For a manual check, disable JavaScript, open the demo, press Tab and Enter on the skip link and open a story. Use **Kembali ke peta** and open Danau Maninjau from **Daftar**. Its member section explains that there are no individual places yet. Switch to public preview and confirm the five detail URLs return 404.
 
 ## Stack and structure
 
-[Astro](https://docs.astro.build/en/install-and-setup/) generates static pages. The [React integration](https://docs.astro.build/en/guides/integrations-guide/react/) renders the map at build time and hydrates it as one island. Story pages ship no script. [Astro Content Collections](https://docs.astro.build/en/guides/content-collections/) use Zod through `astro/zod`. TypeScript extends Astro’s strict preset. Local CSS, original painted WebP and SVG artwork and a bundled Nunito Latin font require no third-party requests. The [font notice](public/licenses/nunito.txt) ships with both builds.
+[Astro](https://docs.astro.build/en/install-and-setup/) generates static pages. The [React integration](https://docs.astro.build/en/guides/integrations-guide/react/) renders the map at build time and hydrates it as one island. Story pages ship no script. [Astro Content Collections](https://docs.astro.build/en/guides/content-collections/) use Zod through `astro/zod`. TypeScript extends Astro’s strict preset. Local CSS, WebP and SVG artwork and two bundled Latin fonts, Marcellus and Plus Jakarta Sans, require no third-party requests. Their notices ship with both builds: [Marcellus](public/licenses/marcellus.txt), [Plus Jakarta Sans](public/licenses/plus-jakarta-sans.txt).
 
 The project uses TypeScript 6 to satisfy [Astro Check](https://www.npmjs.com/package/@astrojs/check) and [typescript-eslint](https://typescript-eslint.io/users/dependency-versions/). See [package.json](package.json) for direct versions and [pnpm-lock.yaml](pnpm-lock.yaml) for exact resolutions.
 
 ```text
-art/                   Source code of the paintings and their WebP export
-  atlas/               Map, landmarks, points, place scenes and general scenes
+art/                   Source code of the public cover and its WebP export
+  atlas-2d/            Record of how the pictures of the map were made, not a build step
 src/
   assets/cover/        Province cover in three compositions, both editions
-  assets/demo/         Map, landmark and place paintings, demo edition only
+  assets/demo/         Map, landmark and place pictures, demo edition only
   assets/              Logo and neutral fallback SVGs
   catalog/             Record schemas, relationship checks, artwork and map registries
   components/          Reusable region label and destination artwork
@@ -86,9 +86,9 @@ docs/singgah/          Product decisions, storyboard, asset plan and evidence
 
 ## Artwork
 
-`art/` paints every scene from code with a seeded brush engine, so a scene can be edited and exported again. Scene names, delivery widths and folders are listed in `art/scenes.js`. The [asset manifest](docs/singgah/assets.md#phase-01a-paintings) records sizes and status.
+The map and its five landmarks were supplied by Adit and made with ChatGPT. The pictures on cards and stories were rendered in Blender by code from Claude. [art/atlas-2d](art/atlas-2d/README.md) keeps the record. `pnpm art` paints the public cover only, from code with a seeded brush engine. Its scenes are listed in `art/scenes.js`. The [asset manifest](docs/singgah/assets.md) records origin, sizes and status.
 
-`src/components/DestinationArt.tsx` looks artwork up by entry ID first. An entry without its own artwork gets the general scene of its category with the caption “Ilustrasi umum”, and never the painting of another place. Without either it gets `neutral.svg`. A new category needs a point in `art/atlas/pins.js`, a scene in `art/atlas/general.js`, an export with `pnpm art pin-<category> scene-<category>-card scene-<category>-story` and a line each in `src/catalog/map.demo.ts` and `art.demo.ts`. A unit test names what is missing. Demo paintings are registered in `src/catalog/art.demo.ts`, and the map with its landmark positions in `src/catalog/map.demo.ts`. Aliases in `astro.config.mjs` resolve both files in demo mode only, so the public build never loads or emits them. Register approved artwork for published entries in `art.public.ts` and `map.public.ts`.
+`src/components/DestinationArt.tsx` looks artwork up by entry ID first. An entry without its own artwork gets the general scene of its category with the caption “Ilustrasi umum”, and never the painting of another place. Without either it gets `neutral.svg`. A new category needs `thumb-<category>` (52, 104 and 156 px), `scene-<category>-card` (420, 840 and 1120 px) and `scene-<category>-story` (480 and 960 px) in `src/assets/demo/` and a line each in `src/catalog/map.demo.ts` and `art.demo.ts`. A unit test names what is missing. Demo pictures are registered in `src/catalog/art.demo.ts`, and the map with its landmark positions in `src/catalog/map.demo.ts`. Aliases in `astro.config.mjs` resolve both files in demo mode only, so the public build never loads or emits them. Register approved artwork for published entries in `art.public.ts` and `map.public.ts`.
 
 ## Content rules
 

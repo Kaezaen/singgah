@@ -10,7 +10,7 @@ import {
 } from 'react';
 import type { Picture } from '../../catalog/art';
 import type { ProvinceMap } from '../../catalog/map';
-import { eastern, MAX_ZOOM, spotOf, TAP } from './camera';
+import { MAX_ZOOM, spotOf } from './camera';
 import './explorer.css';
 import { FilterBar } from './FilterBar';
 import { passes, readAddress, writeAddress, type Filter } from './filters';
@@ -22,6 +22,7 @@ import { PlaceList } from './PlaceList';
 import type { Place } from './places';
 import { readSaved, writeSaved } from './saved';
 import { SearchBox } from './SearchBox';
+import { spacing } from './settle';
 import { useMapCamera } from './useMapCamera';
 import { useMapLayout, type Shared } from './useMapLayout';
 
@@ -29,7 +30,7 @@ interface Props {
   province: string;
   /** Logo URL. */
   mark: string;
-  map: Pick<ProvinceMap, 'scenes' | 'pins' | 'ring'>;
+  map: Pick<ProvinceMap, 'scenes' | 'thumbs' | 'filters' | 'clouds' | 'shore'>;
   places: Place[];
   /** Card scenes for places without a painting of their own, keyed by category ID. */
   general: Record<string, Picture | undefined>;
@@ -41,7 +42,7 @@ const COMPACT = '(max-width: 699.98px)';
 type Panel = 'list' | 'saved' | 'near' | null;
 
 export function Explorer({ province, mark, map, places, general, demo }: Props) {
-  const { scenes, pins } = map;
+  const { scenes, thumbs, shore } = map;
   const [selected, setSelected] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter>();
   const [entering, setEntering] = useState(false);
@@ -64,8 +65,9 @@ export function Explorer({ province, mark, map, places, general, demo }: Props) 
   const spot = current && spotOf(current);
   const view = useMapCamera(scenes, spot);
   const { open: openView, close: closeView, show: showSpot, fitCard, visit, rest } = view;
-  const { points, shared, names } = useMapLayout(
+  const { points, shared, aside, names, hushed, noted } = useMapLayout(
     view.map,
+    shore,
     shownOnMap,
     rest,
     current,
@@ -229,9 +231,12 @@ export function Explorer({ province, mark, map, places, general, demo }: Props) 
   const openGroup = useCallback(
     ({ places: members }: Shared) => {
       if (!rest) return;
-      const { camera, zoom } = rest;
+      const { scene, camera, zoom } = rest;
+      const low = camera.k / zoom;
       const ids = members.map(({ id }) => id);
-      const scale = splitScale(points, ids, camera.k, (camera.k / zoom) * MAX_ZOOM, TAP);
+      const scale = splitScale(points, ids, camera.k, low * MAX_ZOOM, (k) =>
+        spacing(scene, k / low),
+      );
       if (scale)
         visit(
           members.map((place) => spotOf(place)!),
@@ -304,16 +309,25 @@ export function Explorer({ province, mark, map, places, general, demo }: Props) 
     <div
       className="explorer"
       data-ready={ready || undefined}
-      data-card={spot && (eastern(spot) ? 'left' : 'right')}
+      data-card={spot && rest?.card?.side}
       data-panel={panel ?? undefined}
+      data-zoomed={view.zoom > 1.02 || undefined}
     >
       <header className="bar">
-        <span className="brand">
-          <img src={mark} width="52" height="42" alt="" />
-          Singgah
-        </span>
-        <h1>{province}</h1>
-        <SearchBox places={passing} filter={filter} onClearFilter={clearFilter} onChoose={choose} />
+        <div className="bar-brand">
+          <span className="brand">
+            <img src={mark} width="33" height="33" alt="" />
+            Singgah
+          </span>
+          <h1>{province}</h1>
+        </div>
+        <SearchBox
+          places={passing}
+          thumbs={thumbs}
+          filter={filter}
+          onClearFilter={clearFilter}
+          onChoose={choose}
+        />
         <button
           type="button"
           className="bar-saved needs-script"
@@ -321,7 +335,7 @@ export function Explorer({ province, mark, map, places, general, demo }: Props) 
           aria-pressed={panel === 'saved'}
           onClick={openPanel(panel === 'saved' ? null : 'saved')}
         >
-          <Icon name="save" size={24} filled={panel === 'saved'} />
+          <Icon name="save" filled={panel === 'saved'} />
           <span>Simpanan</span>
         </button>
       </header>
@@ -339,7 +353,7 @@ export function Explorer({ province, mark, map, places, general, demo }: Props) 
               <source
                 media={COMPACT}
                 srcSet={tall.picture.srcSet}
-                sizes="max(100vw, 47vh)"
+                sizes="max(100vw, 46vh)"
                 width={tall.picture.width}
                 height={tall.picture.height}
               />
@@ -348,7 +362,7 @@ export function Explorer({ province, mark, map, places, general, demo }: Props) 
                 ref={painting}
                 src={wide.picture.src}
                 srcSet={wide.picture.srcSet}
-                sizes="max(100vw, 164vh)"
+                sizes="max(100vw, 176vh)"
                 width={wide.picture.width}
                 height={wide.picture.height}
                 alt=""
@@ -363,8 +377,12 @@ export function Explorer({ province, mark, map, places, general, demo }: Props) 
               places={standing}
               shown={shown}
               shared={shared}
+              aside={aside}
               names={names}
+              hushed={hushed}
               selected={selected}
+              hovered={hovered}
+              focused={focused}
               close={view.zoom > 1.3}
               keep={keep}
               onChoose={choose}
@@ -386,11 +404,15 @@ export function Explorer({ province, mark, map, places, general, demo }: Props) 
               aria-current={panel === 'list' || undefined}
               onClick={openPanel('list')}
             >
-              <Icon name="list" size={19} />
               Daftar
             </a>
           </div>
-          <FilterBar places={places} active={filter} onChange={changeFilter} />
+          <FilterBar
+            places={places}
+            pictures={map.filters}
+            active={filter}
+            onChange={changeFilter}
+          />
         </div>
 
         <PlaceList
@@ -409,7 +431,7 @@ export function Explorer({ province, mark, map, places, general, demo }: Props) 
                 ? `${filter.name}: ${passing.length} dari ${places.length} tempat`
                 : `${places.length} tempat`
           }
-          pins={pins}
+          thumbs={thumbs}
           listRef={list}
           note={panel === 'saved' ? savedNote : undefined}
           open={panel !== null}
@@ -432,12 +454,19 @@ export function Explorer({ province, mark, map, places, general, demo }: Props) 
           <button type="button" aria-label="Perkecil" onClick={() => view.zoomBy(1 / 1.45, null)}>
             <Icon name="minus" />
           </button>
-          <button type="button" aria-label="Lihat seluruh peta" onClick={view.fit}>
-            <Icon name="fit" />
+          <button
+            type="button"
+            className="controls-fit"
+            aria-label="Lihat seluruh peta"
+            onClick={view.fit}
+          >
+            <Icon name="fit" size={20} />
           </button>
         </div>
-        <p className="scale-note">
-          Peta ilustrasi · Tidak berskala
+        <p className="scale-note" data-away={!noted || undefined}>
+          <span>
+            Peta ilustrasi<span className="dot"> · </span>Tidak berskala
+          </span>
           {demo && <span className="demo">Demo</span>}
         </p>
 

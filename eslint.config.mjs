@@ -11,6 +11,8 @@ export default [
       'test-results/**',
       'playwright-report/**',
       'coverage/**',
+      // A record of how the atlas was made. Kept as delivered, never run here.
+      'art/atlas-2d/**',
     ],
   },
   js.configs.recommended,

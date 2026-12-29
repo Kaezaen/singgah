@@ -7,9 +7,10 @@ Use the [acceptance criteria](product.md#phase-gates) to judge each phase. **PAS
 | 00 · Planning | PASS | [Brief](product.md), [storyboard](storyboard.md), [manifest](assets.md), [architecture](architecture.md) and [repository guidance](../../AGENTS.md). See checks below. |
 | 01 · Foundation | PASS | [Setup and commands](../../README.md), [validation](../../src/catalog/validate.ts), [unit tests](../../tests/unit/catalog.test.ts) and [browser journeys](../../tests/browser/navigation.spec.ts). See Phase 01 evidence below. |
 | 01A · Illustration and colour | Closed | Adit found the first result short of the concept. The atlas style that followed was approved on 27 December and replaced its destination paintings. |
-| 02 · Map | PARTIAL | Every automated check passed. A physical phone, other browser engines and a cultural review are open. See Phase 02 evidence below. |
+| 02 · Map | PARTIAL | Every automated check passed. Adit has since opened the map on an iPhone 17, see Phase 04C. Automated checks in other browser engines and a cultural review are open. See Phase 02 evidence below. |
 | 04A · Points | PASS, one exception | All seven steps are built, every automated check passes and Adit approved the points and the 15 scenes. He accepted that 21 hovered names cover part of a neighbouring point at 1440 px. See [the closing note](#phase-04a-closed) below. |
-| 04B · Filters | PARTIAL | All five steps are built. Open: Adit's eye on the four new scenes. See Phase 04B evidence below. |
+| 04B · Filters | PASS for the filters | All five steps are built. Adit never judged the four new scenes. Phase 04C replaced them. See Phase 04B evidence below. |
+| 04C · Painted 2D atlas | PASS | Adit's own map and landmarks, the light glass controls and the card with the large picture. Every point of the brief is met in emulated Chromium. Adit approved the phase on 29 December 2026 and saw the same result on his iPhone 17. See Phase 04C evidence below. |
 | 03 · Response | Not started | Interaction captures, [idle traces](storyboard.md#idle-test), reduced-motion checks and a blank five-person study sheet. |
 | 04 · Visit | Started early | Shared search and list results, saves, groups and category filters exist. Sharing and reviewed entrances remain. |
 | 05 · Beta | Research started | [Seventy-two places](research/sumatera-barat-places.md) from search excerpts, demo only. None is verified. |
@@ -270,7 +271,7 @@ Adit accepted the filter bar on 28 December 2026 and asked to continue.
 - **Caption.** These four no longer say “Ilustrasi umum”. The other 68 places still do.
 - **Review.** What is simplified or invented, and what to ask, is listed in the [asset manifest](assets.md#waiting-for-a-cultural-review).
 - **Names cut off on a phone.** A capture showed the name of Masjid Raya Sumatera Barat running off the screen. A check of all 77 places then found four such names at 360 px, up to 60 px outside, and two at 390 px. They had been there since the names of Phase 04A, whose checks missed them. Long names may now break into two lines. A second capture then showed one still cut off from a direct link, because the size of a name in two lines was read as its usual size. That is fixed too, and all 77 places were opened from their own address at 360, 390 and 1440 px without a fault. The browser tests hold names inside the screen from the list, from a direct link and after a new size.
-- **Shared tools.** The helpers of the general scenes moved to [scenery.js](../../art/atlas/scenery.js). A new export left all 143 earlier files byte for byte the same.
+- **Shared tools.** The helpers of the general scenes moved to `art/atlas/scenery.js`, which left the project in Phase 04C. A new export left all 143 earlier files byte for byte the same.
 
 | Check | Observed result |
 | --- | --- |
@@ -290,10 +291,63 @@ Adit accepted the filter bar on 28 December 2026 and asked to continue.
 
 **Repository rules.** `.claude/settings.json` turns the attribution lines off, and `CLAUDE.md` forbids them.
 
+## Phase 04C evidence
+
+The [brief](prompts/phase-04c.md) replaces the paintings by code with Adit's own 2D set and gives the explorer the design “Atlas 2D”. Places, copy, links, addresses, filters and rules stay as they are.
+
+**Approved.** Adit approved this phase on 29 December 2026. He also opened the demo on his iPhone 17 over the local network, through `--host`, and found the same result as on the laptop. That was a look by eye. Which browser he used, and which places and gestures he tried, was not recorded.
+
+- **Map.** It fills the window. The header, search, filters, zoom and note float on it as light glass. On a phone the lake starts right below the search field.
+- **Markers.** Single places show a small round picture. Crowded ones share a cloud with their number, 12 at 390 px and 21 at 1440 px in the first view. Clouds step aside for landmarks, names and controls and stay on their side of the shoreline.
+- **Card.** The large picture stands on top with its caption on it, then region, name, lead and two buttons. “Lihat detail” opens the story, the facts, the sources and the link to the full page inside the card.
+- **Pages.** Stories and the public edition take the new type and colours and keep their layout. The public cover is unchanged.
+- **Files.** 224 pictures replace 159. `art/atlas/` left the project, and `art/atlas-2d/` keeps the record. Marcellus and Plus Jakarta Sans replace Nunito.
+
+**Where the work differs from the brief or the design.**
+
+- **Two places do step aside.** The brief says no single place has to move in the first view. At 1280×720 the picture of Museum Rumah Kelahiran Buya Hamka touched the name of Danau Maninjau, and at 412×915 Nagari Tuo Pariangan touched Jam Gadang. The checks of the package did not include 1280×720. A single place now moves for a landmark or a name, and for nothing else.
+- **Names and the note give way.** On a phone the picked marker often stood on a landmark name, for 32 of 72 points at 360 px. That name now waits until the card closes. The note in the corner does the same for places it would cover.
+- **Demo tag on phones.** The design leaves it out. It stays, as a small tag on the edge of the note.
+- **Zoom on phones.** The design shows no “Perbesar” and “Perkecil”. They remain for the keyboard and appear when it reaches them.
+- **List.** Rows name their region, as in the design. The headings per region are still there for screen readers, and so is the order. The words “Tempat” and “Kawasan” now stand on the story page only.
+- **Targets.** View switch and filters are 44 px high instead of 42, the smallest target this project allows. Their pills keep the 50 px of the design.
+- **Low screens.** Below 700 px in height the note on a phone takes one line, because two would cover the name of the islands.
+
+| Check | Observed result |
+| --- | --- |
+| `pnpm format:check`, `pnpm lint`, `pnpm typecheck` | Passed with zero errors, warnings or hints. |
+| `pnpm test` | 321 Vitest checks passed. The 25 of the package are among them, now at ten sizes, plus new ones for stepping aside. |
+| `pnpm build:demo`, `pnpm build` | Both editions built. No demo record, picture or name in public output. |
+| `pnpm test:browser` | 104 Playwright checks passed in 1.6 minutes. |
+| First view at the nine sizes of the brief | No marker covers a landmark name or a control, and no name lies under a control. At 1024×768 the soft edges of two clouds touch. |
+| All 77 places from the search, at the nine sizes | Each opened its own card. The marker and its name stay clear of the card, of every control and of the screen edge. No bare edge of the map. No card needs scrolling before “Lihat detail”. |
+| Closest zoom at the nine sizes | No group is left. |
+| 231 direct addresses at 360, 390 and 1440 px | Each showed its card and its name in full, clear of the card and of every visible landmark name. |
+| First view with and without scripts | All five landmarks stand on the same spot at 360×740, 402×714, 402×874, 768×1024 and 1440×900. |
+
+**Transfer.** Cold load of the map with uncompressed text: 1,471,188 B on a 390 px phone at 3x, 1,000,167 B at 2x, 1,034,453 B on a 1440 px desktop at 1x and 1,608,638 B at 2x. The phone target of 1.5 MB holds with 29 KB to spare. Loading speed was not measured.
+
+**One drag on a 4x slowed CPU.** Four rounds each, blurred and solid glass in turn. A frame counts as late above 25 ms.
+
+| Size | Glass always blurred | Glass solid while the map moves, as shipped |
+| --- | --- | --- |
+| 390×844 at 3x | 1 late frame of 579 | 0 of 564 |
+| 1440×900 at 1x | 40 late frames of 602 | 3 of 612 |
+
+No task over 50 ms while dragging. On release, regrouping takes 50 to 87 ms at this speed. Pinch, wheel and zoom buttons were compared with the build before this phase under the same conditions. Pinch and wheel had no long task in 72 steps, against one before. The buttons still cause tasks up to 99 ms, against 100 before. The first version of the solid glass restyled the whole map at every step, which this comparison found.
+
+**Expectations that changed with the picture.** Paintings from 159 to 224, the tall height from 1560 to 1700, the colours, the sizes of points and groups, and “no groups on a desktop of 1440×900”, which now has 21 groups and ten single places.
+
+**Captures from emulated Chromium.** First view: [360×740](evidence/phase-04c/rest-360x740.webp), [390×844](evidence/phase-04c/rest-390x844.webp), [402×714](evidence/phase-04c/rest-402x714.webp), [402×874](evidence/phase-04c/rest-402x874.webp), [768×1024](evidence/phase-04c/rest-768x1024.webp), [1024×768](evidence/phase-04c/rest-1024x768.webp), [1280×720](evidence/phase-04c/rest-1280x720.webp), [1440×900](evidence/phase-04c/rest-1440x900.webp), [1920×1080](evidence/phase-04c/rest-1920x1080.webp). At 390 px: [card](evidence/phase-04c/card-390.webp), [landmark](evidence/phase-04c/landmark-390.webp), [detail](evidence/phase-04c/detail-390.webp), [filter](evidence/phase-04c/filter-390.webp), [filter menu](evidence/phase-04c/filter-menu-390.webp), [list](evidence/phase-04c/list-390.webp), [search](evidence/phase-04c/search-390.webp), [zoomed](evidence/phase-04c/zoomed-390.webp), [short phone](evidence/phase-04c/card-short-402.webp). At 1440 px: [card](evidence/phase-04c/card-1440.webp), [card on the left](evidence/phase-04c/card-left-1440.webp), [landmark](evidence/phase-04c/landmark-1440.webp), [detail](evidence/phase-04c/detail-1440.webp), [filter](evidence/phase-04c/filter-1440.webp), [list](evidence/phase-04c/list-1440.webp), [search](evidence/phase-04c/search-1440.webp), [zoomed](evidence/phase-04c/zoomed-1440.webp).
+
+**Known gaps.** One physical phone so far, Adit's iPhone 17, by eye only. No Android phone, no measurement on a device, no automated check in another browser engine and no real screen reader. No cultural review. The map and the card show two different Jam Gadang and two different palaces. The card of Pulau Belibis, a bird park, shows a sea turtle as its general picture. On screens from 500 to 699 px that are nearly as wide as high, and on a phone held sideways, Kepulauan Mentawai starts under a control. At 375×667 one cloud touches the name of Danau Maninjau, and at 320×568 three clouds touch a name. With text at 200% on a small phone, names on the map still crowd each other.
+
 ## Open work
 
 - Who will supply original art, review cultural details and document permissions? Use labeled demo stand-ins while these are pending.
 - Which entrances and area members can an editor substantiate? Hold directions and unsupported claims until reviewed. Confirm beta coverage from evidence. Domain and trademark availability remain unchecked.
 - Validate proposed framing, anchors and drag threshold on small screens. Collect actual task observations after Phase 03 before expanding the art.
+- The answers to the [review questions](assets.md#waiting-for-a-cultural-review), first of all which Jam Gadang and which palace is closer to the real one.
+- The rights to publish pictures made with ChatGPT.
 
-**Next task.** Adit judges the four new scenes, which settles [Phase 04B](prompts/phase-04b.md). Phase 03 follows, so responses are designed once for the full set. Meanwhile, let two or three people try the map on their own phones.
+**Next task.** [Phase 04C](prompts/phase-04c.md) is settled. Phase 03 follows. It needs the clock hands, the ripples and the foam as separate parts, and they are still painted into the landmarks.

@@ -20,7 +20,7 @@ const home = provincePath(province);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#faf8f1" />
+    <meta name="theme-color" content={map ? '#4ba3e6' : '#ffffff'} />
     {isDemo && <meta name="robots" content="noindex,nofollow" />}
     <link rel="icon" type="image/svg+xml" href={mark} />
     <title>{title} · Singgah{isDemo?' (Demo)':''}</title>
@@ -36,7 +36,7 @@ const home = provincePath(province);
         <header class="masthead">
           <nav class="wrap nav" aria-label="Navigasi utama">
             <a class="brand" href={home}>
-              <img src={mark} width="52" height="42" alt="" />
+              <img src={mark} width="44" height="44" alt="" />
               Singgah
             </a>
             <a class="nav-list" href={home + '#destinasi'}>

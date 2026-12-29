@@ -47,18 +47,21 @@ export function groupPoints(points: Standing, scale: number, size: number): Mark
   }
 }
 
-/** The smallest larger scale at which these places no longer share one marker, if there is one. */
+/**
+ * The smallest larger scale at which these places no longer share one marker, if there is one.
+ * `size` tells how far apart markers stand at a scale.
+ */
 export function splitScale(
   points: Standing,
   ids: readonly string[],
   scale: number,
   closest: number,
-  size: number,
+  size: (scale: number) => number,
 ): number | undefined {
   let next = scale;
   while (next < closest) {
     next = Math.min(next * 1.05, closest);
-    const together = groupPoints(points, next, size).some((marker) =>
+    const together = groupPoints(points, next, size(next)).some((marker) =>
       ids.every((id) => marker.ids.includes(id)),
     );
     if (!together) return next;

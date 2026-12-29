@@ -1,27 +1,33 @@
 :root {
-  /* Text and controls. Contrast is checked against paper, card and leaf. */
-  --ink: #193f38;
-  --text: #3c5658;
-  --action: #1c6085;
+  /* Text and controls. Contrast is checked against paper, tint and glass over the map. */
+  --ink: #10305e;
+  --text: #44618a;
+  --action: #1257be;
   /* Surfaces */
-  --paper: #faf8f1;
-  --card: #fffefa;
-  --mist: #e2f0f5;
-  --leaf: #e3eee6;
-  --line: #dde3d9;
-  --sandstone: #efebdc;
-  /* Primary action and selection. Always with ink on top. */
-  --sun: #ffc857;
-  /* Paint only, never text. The artwork in art/ starts from the same values. */
-  --ocean: #4c92b8;
-  --forest: #28614d;
-  --sage: #85ac91;
-  --terracotta: #c67959;
-  --sans: 'Nunito Variable', 'Trebuchet MS', sans-serif;
-  --weight-body: 525;
-  --weight-action: 750;
-  --weight-display: 800;
-  --weight-brand: 850;
+  --paper: #ffffff;
+  --card: #ffffff;
+  --tint: #e6effa;
+  --chosen: #e1edfb;
+  --kept: #fff1cc;
+  --line: #10305e1f;
+  --sea: #4ba3e6;
+  /* Ring of a picked point and the filled save icon. Never text. */
+  --sun: #ffc64f;
+  --peach: #ffc9a4;
+  /* Pills that float on the map. Solid where a visitor or a browser does without the blur. */
+  --glass: #ffffffe0;
+  --glass-solid: #fffffff5;
+  --glass-blur: blur(14px) saturate(1.4);
+  --glass-line: 1px solid #fffffff2;
+  --glass-shadow: 0 6px 22px #0a265038;
+  /* Names, and what lies on a card picture. */
+  --veil: #ffffffeb;
+  --sans: 'Plus Jakarta Sans Variable', 'Segoe UI', sans-serif;
+  --display: 'Marcellus', 'Times New Roman', serif;
+  --weight-body: 500;
+  --weight-map: 600;
+  --weight-action: 700;
+  --weight-count: 800;
   --small: 0.9rem;
   --body: 1.0625rem;
   --title: clamp(2.4rem, 5vw, 4.25rem);
@@ -36,9 +42,11 @@
   --radius-card: 1.5rem;
   --radius-small: 0.85rem;
   --radius-label: 99rem;
-  --shadow-card: 0 1px 2px #193f3812, 0 6px 16px #193f380d;
-  --shadow-label: 0 1px 4px #193f381f;
-  --shadow-float: 0 14px 34px #0f3a3345;
+  --shadow-card: 0 1px 2px #0a265012, 0 6px 16px #0a26500d;
+  --shadow-label: 0 1px 4px #0a26501f;
+  --shadow-name: 0 5px 16px #0a265047;
+  --shadow-action: 0 8px 20px #1257be4d;
+  --shadow-float: 0 18px 54px #0a265066;
   --focus: 3px solid var(--action);
   --focus-offset: 4px;
   --duration-instant: 0ms;
@@ -79,5 +87,16 @@
     --duration-panel: 0ms;
     --duration-camera: 0ms;
     --duration-response: 0ms;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: var(--glass-solid);
+    --glass-blur: none;
+  }
+}
+@supports not (backdrop-filter: blur(1px)) {
+  :root {
+    --glass: var(--glass-solid);
   }
 }

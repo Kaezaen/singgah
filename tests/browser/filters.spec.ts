@@ -60,7 +60,7 @@ async function expectFilter(page: Page, id: string | null, name: string, count: 
   await expect.poll(async () => (await results(page)).map).toBe(count);
   const { list, dimmed, landmarks } = await results(page);
   expect(list).toBe(count);
-  // All five miniatures stay. Those outside the filter lose their name and their link.
+  // All five landmarks stay. Those outside the filter lose their name and their link.
   expect(dimmed + landmarks).toBe(5);
   await expect(page.locator('.landmark img')).toHaveCount(5);
   const search = page.getByRole('searchbox');
@@ -77,7 +77,8 @@ async function expectFilter(page: Page, id: string | null, name: string, count: 
 for (const size of sizes) {
   const [width, height] = size;
   const phone = width < 700;
-  const wide = width >= 1330;
+  // The row of filters fits from here, as long as no card stands beside it.
+  const wide = width >= 1000;
 
   test.describe(`pointer at ${width}x${height}`, () => {
     test.use({ hasTouch: phone });
@@ -121,7 +122,7 @@ for (const size of sizes) {
       await expect(option(page, 'Pantai dan pulau')).toBeFocused();
     } else {
       await expect(opener(page)).toBeFocused();
-      await expect(opener(page)).toHaveAccessibleName('Saring tempat: Semua 77 tempat');
+      await expect(opener(page)).toHaveAccessibleName('Saring tempat: Semua, 77 tempat');
       await expect(opener(page)).toHaveAttribute('aria-expanded', 'false');
       await expect(option(page, 'Alam')).toBeHidden();
       // Escape closes the choices and nothing else.
@@ -138,7 +139,7 @@ for (const size of sizes) {
       await page.keyboard.press('Enter');
       await expect(option(page, 'Alam')).toBeHidden();
       await expect(opener(page)).toBeFocused();
-      await expect(opener(page)).toHaveAccessibleName('Saring tempat: Pantai dan pulau 16 tempat');
+      await expect(opener(page)).toHaveAccessibleName('Saring tempat: Pantai dan pulau, 16 tempat');
       await page.keyboard.press('Enter');
     }
     await expect(option(page, 'Pantai dan pulau')).toHaveAttribute('aria-pressed', 'true');
@@ -207,7 +208,7 @@ test.describe('with an open card', () => {
     [1440, 900],
   ] as const) {
     const choose = async (page: Page, name: string) => {
-      if (size[0] < 1330) await opener(page).click();
+      if (size[0] < 1440) await opener(page).click();
       await option(page, name).click();
     };
 
@@ -262,9 +263,8 @@ test('with doubled text every filter still fits a small phone', async ({ page })
       .filter((button) => {
         const box = button.getBoundingClientRect();
         // The words a visitor sees, one by one. The number must stay in one piece.
-        const texts = [...button.querySelectorAll('strong, small, .count'), button].flatMap(
-          (item) =>
-            [...item.childNodes].filter((node) => node.nodeType === 3 && node.textContent!.trim()),
+        const texts = [...button.querySelectorAll('span:not(.unseen)'), button].flatMap((item) =>
+          [...item.childNodes].filter((node) => node.nodeType === 3 && node.textContent!.trim()),
         );
         const spills = texts.some((node) => {
           const range = document.createRange();
@@ -281,7 +281,7 @@ test('with doubled text every filter still fits a small phone', async ({ page })
   await option(page, 'Budaya dan sejarah').click();
   await page.getByRole('link', { name: 'Daftar', exact: true }).click();
   const [bar, list] = [
-    await page.locator('.tools').boundingBox(),
+    await page.locator('.filters').boundingBox(),
     await page.locator('.listing').boundingBox(),
   ];
   expect(bar!.y + bar!.height).toBeLessThanOrEqual(list!.y);

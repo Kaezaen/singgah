@@ -19,9 +19,9 @@ Keep editable groups in the source. Use a three-quarter view, warm upper-left li
 
 **Original record.** Painted for Singgah on 27 December 2026 by code in [art/](../../art/), written by Claude Code from the Phase 01A brief. No image generator, photograph, traced reference or third-party file was used. The seeded scripts are the editable source. Run `pnpm art` to export again. The corrected blue-ocean concept image named in the brief was not supplied, so the written direction was followed and that comparison is still open.
 
-**Superseded.** The six destination paintings from this phase were replaced by the atlas paintings below. They are kept in [evidence/phase-01a/artwork](evidence/phase-01a/artwork/). The public cover still uses this phase.
+**Superseded.** The six destination paintings from this phase were replaced by atlas paintings, and those by the [2D atlas](#atlas-2d) below. They are kept in [evidence/phase-01a/artwork](evidence/phase-01a/artwork/). The public cover still uses this phase.
 
-**Status.** Illustrations, not photographs. Decorative, with empty alt text. Destination paintings are demo stand-ins. The forms of the Rumah Gadang, Jam Gadang, boats and landscapes are simplified and have had **no cultural or site review**. Adit's visual review is pending.
+**Status.** Illustrations, not photographs. Decorative, with empty alt text. The forms of the Rumah Gadang, boats and landscapes are simplified and have had **no cultural or site review**. It keeps the older style by decision.
 
 | Scene | Used by | Source | Small file | Large file | Edition |
 | --- | --- | --- | --- | --- | --- |
@@ -29,109 +29,104 @@ Keep editable groups in the source. Use a three-quarter view, warm upper-left li
 | `cover-mid` | Province cover, 40 to 60rem | [cover.js](../../art/cover.js) | 960×351, 45,818 B | 1920×702, 155,200 B | Both |
 | `cover-phone` | Province cover, below 40rem | [cover.js](../../art/cover.js) | 640×492, 40,020 B | 1170×900, 114,304 B | Both |
 
-[mark.svg](../../src/assets/mark.svg) keeps its Phase 01 shape in the new palette. [neutral.svg](../../src/assets/neutral.svg) (535 B) is a landscape without a landmark for entries that have no artwork of their own. The five Phase 01 vectors and the component that chose them by category are kept unchanged for comparison in [evidence/phase-01/artwork](evidence/phase-01/artwork/).
+[neutral.svg](../../src/assets/neutral.svg) (535 B) is a landscape without a landmark for entries that have no artwork of their own. The five Phase 01 vectors and the component that chose them by category are kept unchanged for comparison in [evidence/phase-01/artwork](evidence/phase-01/artwork/).
 
 
-## Atlas paintings
+## Atlas 2D
 
-**Original record.** Painted for Singgah on 27 December 2026 by code in [art/atlas/](../../art/atlas/), written by Claude. No image generator, photograph, traced reference or third-party file was used. The supplied [map concept](../../Singgah_%20Illustrated%20West%20Sumatra%20travel%20atlas.png) guided composition only. Adit approved the style and the map as landing page the same day.
+Since Phase 04C. Demo edition only, decorative, with empty alt text. [art/atlas-2d](../../art/atlas-2d/README.md) records how the files were made. The scripts there are not part of the build. The paintings by code that this set replaces, and their scripts in `art/atlas/`, are in the Git history before Phase 04C.
 
-**Status.** Demo edition only, decorative, with empty alt text. Building forms, carvings, boats, landscapes and relative placement are simplified and have had **no cultural or site review**. The palace shows eleven roof points, matching the count in a [published study](https://journal.isi-padangpanjang.ac.id/index.php/artchive/article/download/1733/723). Their arrangement is simplified.
+| Part | Origin |
+| --- | --- |
+| Both maps and the five landmarks | Supplied by Adit and made with ChatGPT, as the content credentials in his originals say. Then sharpened with Real-ESRGAN x4plus anime 6B. The phone map got 140 more units of sky, and the landmarks a soft contact shadow. |
+| Card and story pictures, small pictures and clouds | Rendered in Blender 5.3.1 by code from Claude. |
+| [mark.svg](../../src/assets/mark.svg) | New logo from the same design, 48×48, 931 B. Both editions. |
 
-Landmarks are separate from the scenery, so each can be highlighted now and animated later. Clock hands, ripples and foam are still painted into their miniatures. Phase 03 needs them as separate parts.
+**Status.** Adit chose the set on 29 December 2026. Buildings, carvings, boats, people, landscapes and relative placement are simplified and have had **no cultural or site review**. See [the questions](#waiting-for-a-cultural-review). The rights to publish pictures made with ChatGPT have not been checked here. Settle that before anything leaves the demo edition.
+
+Landmarks are separate from the scenery. Clock hands, ripples and foam are painted into them. Phase 03 needs them as separate parts.
+
+### Map and landmarks
 
 | Scene | Used by | Files |
 | --- | --- | --- |
-| `map-wide` | Map from 700 px | 1760×1000 (235,662 B), 3080×1750 (727,950 B) |
-| `map-tall` | Map on phones | 780×1560 (157,820 B), 1170×2340 (283,978 B), 1560×3120 (575,886 B) |
-| `jam-gadang-mark` | Miniature on the map | 250×300 (13,784 B), 500×600 (33,516 B) |
-| `jam-gadang-card` | Place card and list | 420×310 (22,302 B), 840×620 (62,484 B) |
-| `jam-gadang-story` | Story page | 480×354 (24,262 B), 960×709 (74,552 B) |
-| `danau-maninjau-mark` | Miniature on the map | 460×250 (20,804 B), 920×500 (61,058 B) |
-| `danau-maninjau-card` | Place card and list | 420×310 (22,382 B), 840×620 (66,714 B) |
-| `danau-maninjau-story` | Story page | 480×354 (23,938 B), 960×709 (73,576 B) |
-| `pantai-air-manis-mark` | Miniature on the map | 370×240 (24,670 B), 740×480 (64,480 B) |
-| `pantai-air-manis-card` | Place card and list | 420×310 (24,192 B), 840×620 (72,066 B) |
-| `pantai-air-manis-story` | Story page | 480×354 (25,282 B), 960×709 (83,256 B) |
-| `istano-basa-pagaruyung-mark` | Miniature on the map | 360×300 (23,206 B), 720×600 (57,736 B) |
-| `istano-basa-pagaruyung-card` | Place card and list | 420×310 (25,458 B), 840×620 (71,912 B) |
-| `istano-basa-pagaruyung-story` | Story page | 480×354 (28,526 B), 960×709 (88,296 B) |
-| `mentawai-mark` | Miniature on the map | 300×170 (11,342 B), 600×340 (26,506 B) |
-| `mentawai-card` | Place card and list | 420×310 (22,538 B), 840×620 (67,994 B) |
-| `mentawai-story` | Story page | 480×354 (23,680 B), 960×709 (79,608 B) |
+| `map-wide` | Map from 700 px | 1760×1000 (316,236 B), 3080×1750 (601,108 B) |
+| `map-tall` | Map on phones | 780×1700 (220,230 B), 1170×2550 (377,382 B), 1560×3400 (492,330 B) |
+| `danau-maninjau-mark` | Danau Maninjau | 460×250 (30,710 B), 920×500 (89,750 B), 1380×750 (176,138 B) |
+| `jam-gadang-mark` | Jam Gadang | 250×300 (19,940 B), 500×600 (55,608 B), 750×900 (105,424 B) |
+| `istano-basa-pagaruyung-mark` | Istano Basa Pagaruyung | 360×300 (32,288 B), 720×600 (93,966 B), 1080×900 (189,234 B) |
+| `mentawai-mark` | Kepulauan Mentawai | 300×170 (13,616 B), 600×340 (38,492 B), 900×510 (72,958 B) |
+| `pantai-air-manis-mark` | Pantai Air Manis | 370×240 (25,096 B), 740×480 (71,424 B), 1110×720 (140,280 B) |
 
-**Size on the map.** Since Phase 04A the five miniatures stand at 62% of their painted size, set in [map.demo.ts](../../src/catalog/map.demo.ts). Their files are unchanged. The larger file loads only after a visitor zooms in.
+The largest landmark file loads only after a visitor zooms in. A browser test holds that.
 
-## Category points
+### Small pictures and clouds
 
-[pins.js](../../art/atlas/pins.js) paints 15 location points, one per category, and a songket ring for groups. Painted by code for Singgah on 27 and 28 December 2026 by Claude, with no third-party file. Demo edition only, decorative, with empty alt text. [On the map](evidence/phase-04a/points-closeup.webp). Adit approved the size and look of the first 13 on 28 December. He approved the [turtle and colonial facade](evidence/phase-04a/new-points.webp) the same day. The mosque roof, rumah gadang, carved stone, facade and songket ring have had no cultural review.
+25 square pictures in 52, 104 and 156 px: one per category, one for each of the nine places with a scene of their own, and `thumb-rumah-gadang` for the filter “Budaya dan sejarah”. The points, the list and the search all use them. Together they weigh 27,248 B, 83,040 B and 163,136 B. A category picture stands for a kind of place, never for the place itself. Some pairs are loose. The street of old houses also marks a fort.
 
-A point stands for a category, never for the place itself. Some pairs are loose. The turtle also marks Pulau Belibis, a park known for its birds. The facade also marks a bridge and a fort.
+Three clouds mark places that share one marker. The page writes the number on them.
 
-| Scene | Files at 1x, 2x and 3x |
+| Scene | Files |
 | --- | --- |
-| `pin-building` | 44×50 (2,262 B), 88×100 (4,468 B), 132×150 (6,710 B) |
-| `pin-cave` | 44×50 (2,152 B), 88×100 (4,180 B), 132×150 (6,196 B) |
-| `pin-coast` | 44×50 (2,172 B), 88×100 (4,166 B), 132×150 (6,366 B) |
-| `pin-farm` | 44×50 (2,156 B), 88×100 (4,376 B), 132×150 (6,798 B) |
-| `pin-forest` | 44×50 (2,228 B), 88×100 (4,634 B), 132×150 (7,084 B) |
-| `pin-group` | 44×44 (2,138 B), 88×88 (4,292 B), 132×132 (6,476 B) |
-| `pin-heritage` | 44×50 (2,084 B), 88×100 (4,102 B), 132×150 (6,104 B) |
-| `pin-island` | 44×50 (2,230 B), 88×100 (4,404 B), 132×150 (6,922 B) |
-| `pin-lake` | 44×50 (2,134 B), 88×100 (4,274 B), 132×150 (6,444 B) |
-| `pin-landscape` | 44×50 (2,192 B), 88×100 (4,380 B), 132×150 (6,782 B) |
-| `pin-museum` | 44×50 (2,116 B), 88×100 (3,992 B), 132×150 (5,896 B) |
-| `pin-spring` | 44×50 (2,220 B), 88×100 (4,432 B), 132×150 (6,880 B) |
-| `pin-village` | 44×50 (2,202 B), 88×100 (4,442 B), 132×150 (6,808 B) |
-| `pin-waterfall` | 44×50 (2,090 B), 88×100 (4,278 B), 132×150 (6,374 B) |
-| `pin-wildlife` | 44×50 (2,342 B), 88×100 (4,814 B), 132×150 (7,594 B) |
-| `pin-worship` | 44×50 (2,198 B), 88×100 (4,116 B), 132×150 (6,124 B) |
+| `cloud-0` | 100×64 (3,658 B), 200×128 (8,614 B), 300×192 (11,544 B) |
+| `cloud-1` | 100×64 (3,482 B), 200×128 (8,006 B), 300×192 (10,824 B) |
+| `cloud-2` | 100×64 (3,596 B), 200×128 (8,144 B), 300×192 (10,906 B) |
 
-## Category scenes
+### Places with their own scene
 
-[general.js](../../art/atlas/general.js) paints [one scene per category](evidence/phase-04a/category-scenes.webp) for the places without a painting of their own, 68 since Phase 04B. Painted by code for Singgah on 28 December 2026 by Claude, with no third-party file. Demo edition only, decorative, with empty alt text. A visible caption always reads “Ilustrasi umum”. No scene repeats the painting of a landmark. Adit approved all 15 on 28 December. Buildings, carvings, dress, plants and animals have had no cultural or expert review.
+They carry no caption.
 
-The turtle scene also shows whistling ducks, because the category holds a turtle centre and a park known for its ducks.
-
-| Scene | Shows | Card, 420×310 and 840×620 | Story, 480×354 and 960×709 |
+| Scene | Shows | Card, 420×310, 840×620 and 1120×827 | Story, 480×354 and 960×709 |
 | --- | --- | --- | --- |
-| `scene-building` | Three old trading houses on a street | 18,868 B, 50,554 B | 20,484 B, 58,720 B |
-| `scene-cave` | Limestone cave with a lantern inside | 19,012 B, 53,926 B | 19,932 B, 62,636 B |
-| `scene-coast` | Beach with an umbrella and a boat | 21,520 B, 63,220 B | 21,600 B, 69,944 B |
-| `scene-farm` | Tea rows with a picker | 26,422 B, 74,408 B | 29,076 B, 87,762 B |
-| `scene-forest` | Rafflesia on the forest floor | 20,280 B, 54,620 B | 23,920 B, 70,144 B |
-| `scene-heritage` | Standing stones with fern curls | 17,878 B, 50,790 B | 19,652 B, 62,304 B |
-| `scene-island` | Small island with palms | 24,104 B, 76,812 B | 26,072 B, 89,796 B |
-| `scene-lake` | Jetty and canoe | 17,834 B, 51,776 B | 19,330 B, 60,614 B |
-| `scene-landscape` | Valley between cliffs | 22,722 B, 65,882 B | 24,612 B, 73,774 B |
-| `scene-museum` | Hall with columns and a flag | 15,428 B, 42,870 B | 16,604 B, 52,276 B |
-| `scene-spring` | Stone pool with steam | 21,582 B, 63,170 B | 23,560 B, 75,532 B |
-| `scene-village` | Two rumah gadang by a rice field | 26,894 B, 83,102 B | 29,020 B, 96,430 B |
-| `scene-waterfall` | Fall between dark rocks | 22,942 B, 66,172 B | 23,756 B, 75,484 B |
-| `scene-wildlife` | Sea turtle and whistling ducks | 20,460 B, 60,828 B | 21,126 B, 69,122 B |
-| `scene-worship` | Mosque with stacked roofs | 21,066 B, 62,600 B | 22,720 B, 72,600 B |
+| `jam-gadang` | Clock tower on a wet square | 18,234 B, 52,434 B, 84,848 B | 22,340 B, 63,142 B |
+| `danau-maninjau` | Lake below green crater walls | 17,242 B, 54,200 B, 90,892 B | 21,502 B, 66,176 B |
+| `istano-basa-pagaruyung` | Palace at the end of a path | 23,520 B, 77,306 B, 135,002 B | 30,136 B, 95,032 B |
+| `mentawai` | Surfer in a wave, island behind | 14,020 B, 46,310 B, 79,760 B | 17,914 B, 58,020 B |
+| `pantai-air-manis` | Beach with rocks, an umbrella and a boat | 8,702 B, 23,736 B, 36,400 B | 10,382 B, 28,752 B |
+| `masjid-raya-sumatera-barat` | Mosque with a sagging roof edge and a tower | 19,770 B, 59,330 B, 97,944 B | 24,542 B, 71,768 B |
+| `jembatan-siti-nurbaya` | Bridge over the river with boats at dusk | 16,438 B, 50,264 B, 84,210 B | 20,148 B, 61,760 B |
+| `candi-padang-roco` | Brick remains under a metal shelter | 26,468 B, 93,292 B, 167,968 B | 34,128 B, 115,772 B |
+| `kelok-sembilan` | Winding road on piers between green cliffs | 34,924 B, 119,322 B, 219,708 B | 44,082 B, 148,326 B |
 
-## Places with their own scene
+### General scenes
 
-[places.js](../../art/atlas/places.js) paints a card and a story scene for [four places that keep their small point on the map](evidence/phase-04b/own-scenes.webp). Painted by code for Singgah on 28 December 2026 by Claude, with no third-party file. Public photographs were looked at for the shape only. None was stored, traced or copied. Demo edition only, decorative, with empty alt text and without the caption “Ilustrasi umum”. Adit has not judged them yet.
+One per category, for the 68 places without a scene of their own. A visible caption always reads “Ilustrasi umum”.
 
-| Scene | Card, 420×310 and 840×620 | Story, 480×354 and 960×709 |
-| --- | --- | --- |
-| `masjid-raya-sumatera-barat` | 22,938 B, 61,708 B | 24,302 B, 74,810 B |
-| `jembatan-siti-nurbaya` | 24,070 B, 67,204 B | 26,264 B, 81,600 B |
-| `candi-padang-roco` | 24,460 B, 72,476 B | 26,854 B, 86,066 B |
-| `kelok-sembilan` | 28,210 B, 84,778 B | 32,036 B, 100,220 B |
+| Scene | Shows | Card, 420×310, 840×620 and 1120×827 | Story, 480×354 and 960×709 |
+| --- | --- | --- | --- |
+| `scene-building` | Street of old shophouses | 20,608 B, 53,754 B, 83,294 B | 24,568 B, 63,862 B |
+| `scene-cave` | Flooded cave with dripstones | 9,428 B, 29,614 B, 50,474 B | 11,692 B, 36,588 B |
+| `scene-coast` | Bay with green islands | 18,770 B, 59,070 B, 98,826 B | 23,652 B, 72,904 B |
+| `scene-farm` | Tea rows below a mountain | 33,418 B, 116,126 B, 200,606 B | 42,454 B, 143,182 B |
+| `scene-forest` | Path between tall trees | 24,010 B, 79,004 B, 137,346 B | 30,502 B, 96,972 B |
+| `scene-heritage` | Standing stones on a meadow | 26,406 B, 92,596 B, 165,554 B | 34,022 B, 115,200 B |
+| `scene-island` | Palm island with a jetty | 16,620 B, 47,474 B, 79,054 B | 20,430 B, 58,738 B |
+| `scene-lake` | Jetty and boats at dusk | 13,182 B, 40,936 B, 66,206 B | 16,130 B, 49,474 B |
+| `scene-landscape` | River valley between cliffs | 25,176 B, 78,192 B, 131,066 B | 31,740 B, 94,664 B |
+| `scene-museum` | Building in the style of a rumah gadang, with a flag | 19,514 B, 59,460 B, 99,796 B | 24,218 B, 73,192 B |
+| `scene-spring` | Pool with a small fall | 25,390 B, 81,562 B, 140,472 B | 31,928 B, 101,238 B |
+| `scene-village` | Row of rumah gadang by rice fields | 27,180 B, 93,972 B, 166,878 B | 34,514 B, 116,972 B |
+| `scene-waterfall` | Fall in a green rock wall | 20,212 B, 61,194 B, 100,650 B | 24,796 B, 73,442 B |
+| `scene-wildlife` | Sea turtle on a beach at dusk | 11,644 B, 34,082 B, 54,616 B | 14,292 B, 41,762 B |
+| `scene-worship` | Mosque with a stacked roof by a pond | 20,974 B, 66,218 B, 112,972 B | 26,122 B, 80,974 B |
+
+`scene-wildlife` shows a sea turtle only. Pulau Belibis, a park known for its birds, uses it too. The scene it replaces showed whistling ducks for that reason.
 
 ### Waiting for a cultural review
 
-All four are simplified. Someone who knows the place should answer these questions before any of them is published.
+Someone who knows the place should answer these questions before a picture is published.
 
-| Place | What the painting keeps | What it simplifies or invents | Ask the reviewer |
-| --- | --- | --- | --- |
-| Masjid Raya Sumatera Barat | A roof edge that sags between tall corners, a patterned brown wall and a separate tower, as in the photograph on [Wikipedia](https://en.wikipedia.org/wiki/Grand_Mosque_of_West_Sumatra) | The wall pattern is plain rows of triangles. The lower floor, steps, tower and garden are free. No calligraphy is painted. | Is the triangle pattern acceptable, or does it misread a motif with a name and meaning? May the calligraphy be left out? Is the clothing of the visitors fitting? |
-| Jembatan Siti Nurbaya | A low yellow girder, a red railing with gilded posts, dark street lamps, boats and the green hill, as in photographs on [Wikimedia Commons](https://commons.wikimedia.org/w/index.php?search=Jembatan+Siti+Nurbaya+Padang&title=Special:MediaSearch&type=image) | Two piers, the lamp heads, the houses and the boat type are free. | Do boats of this kind belong on the Batang Arau? Is the hill in the right place seen from this bank? |
-| Candi Padang Roco | Low brick remains with a moulding under a metal shelter on blue posts, as in photographs on [Wikimedia Commons](https://commons.wikimedia.org/w/index.php?search=Candi+Padang+Roco&title=Special:MediaSearch&type=image) | One structure only, since sources disagree on their number. Its height, the single stair and the roof shape are free. The river stands closer than it may be. | Does it stand for the right structure? Is the stair on a true side? Is it respectful to show visitors this close? |
-| Kelok Sembilan | A looping road on concrete piers between steep green hills, as in photographs on [Wikimedia Commons](https://commons.wikimedia.org/w/index.php?search=Kelok+Sembilan&title=Special:MediaSearch&type=image) | One loop instead of all bends and bridges. The old road below is left out. | Does a single loop still read as Kelok Sembilan? Should the old road appear? |
+| Picture | What it shows | Ask the reviewer |
+| --- | --- | --- |
+| Jam Gadang, map and card | Two different towers. The map tower has rows of plain windows and strokes on its dial. The card tower has red bands, balconies and arched windows. Both have a roof with pointed corners. | Which of the two is closer? Are the number of floors, the windows and the roof right? What belongs on the dial? |
+| Istano Basa Pagaruyung, map and card | Two different palaces. The number of roof points and storeys, the carvings and the stairs differ. | How many roof points and storeys should both show? Do the carvings misread a motif with a name and meaning? Is the entrance on the right side? |
+| Masjid Raya Sumatera Barat | A roof edge that sags between tall corners, a red wall with rows of triangles, a white base and a red and white tower. No calligraphy. | Is the triangle pattern acceptable, or does it misread a motif? May the calligraphy be left out? Is the tower shaped and placed correctly? |
+| Jembatan Siti Nurbaya | A smooth arched deck without piers in view, passenger boats and houses at dusk. | Does it still read as this bridge? Do boats of this kind belong on the Batang Arau? |
+| Candi Padang Roco | One brick structure on open grass under a metal shelter on blue posts. | Does it stand for the right structure? Are the steps and the shelter true to the site? |
+| Kelok Sembilan | One road that winds on piers above a stream between steep cliffs. | Does it still read as Kelok Sembilan? Should the old road appear? |
+| Standing stones, `scene-heritage` | Leaning, curved stones of different heights on a meadow. | Do shape and arrangement fit the menhirs of Lima Puluh Kota? The scene also stands for other heritage places. Is that misleading? |
+| Museum, village and mosque scenes | A museum in the style of a rumah gadang, a row of rumah gadang and a mosque with a stacked roof. | Are roofs, carvings and proportions acceptable as general pictures? |
+| Kepulauan Mentawai | A surfer in shirt and shorts on a large wave. | Is surfing alone a fair picture of the islands? |
 
 ## Demo
 

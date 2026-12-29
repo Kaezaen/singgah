@@ -1,7 +1,6 @@
 import type { Ref } from 'react';
 import type { Picture } from '../../catalog/art';
 import { GENERAL } from '../../components/general';
-import { Region } from '../../components/Region';
 import { Icon } from './Icon';
 import type { Place } from './places';
 
@@ -31,29 +30,21 @@ export function PlaceCard({
   const picture = place.picture ?? general;
   return (
     <aside className="card" aria-label={place.name} data-entering={entering || undefined}>
-      <div className="card-top">
-        {picture && (
-          <figure>
-            <img
-              key={picture.src}
-              src={picture.src}
-              srcSet={picture.srcSet}
-              sizes="(min-width: 700px) 356px, 140px"
-              width={picture.width}
-              height={picture.height}
-              alt=""
-            />
-            {!place.picture && <figcaption>{GENERAL}</figcaption>}
-          </figure>
-        )}
-        <div className="card-title">
-          <div className="card-meta">
-            <Region name={place.region} />
-            <span className="tag">{place.kind}</span>
-          </div>
-          <h2>{place.name}</h2>
-        </div>
-      </div>
+      {picture && (
+        <figure>
+          <img
+            key={picture.src}
+            src={picture.src}
+            srcSet={picture.srcSet}
+            sizes="(min-width: 900px) 404px, (min-width: 700px) 340px, 100vw"
+            width={picture.width}
+            height={picture.height}
+            style={{ objectPosition: `50% ${picture.aim ?? 50}%` }}
+            alt=""
+          />
+          {!place.picture && <figcaption>{GENERAL}</figcaption>}
+        </figure>
+      )}
       <button
         type="button"
         className="card-close"
@@ -65,6 +56,8 @@ export function PlaceCard({
       </button>
       {/* Focusable, because a long story scrolls inside the card. */}
       <div className="card-body" id="isi-kartu" tabIndex={expanded ? 0 : undefined}>
+        <p className="card-region">{place.region}</p>
+        <h2>{place.name}</h2>
         <p className="card-lead">{place.summary}</p>
         {expanded && (
           <>
@@ -112,7 +105,7 @@ export function PlaceCard({
           aria-pressed={saved}
           onClick={actions.onSave}
         >
-          <Icon name="save" size={24} filled={saved} />
+          <Icon name="save" filled={saved} />
         </button>
       </div>
     </aside>

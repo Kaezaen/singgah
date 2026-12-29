@@ -1,24 +1,29 @@
 import { memo, useEffect, useRef, useState } from 'react';
+import type { ProvinceMap } from '../../catalog/map';
 import { FILTERS, passes, type Filter } from './filters';
 import { Icon } from './Icon';
 import type { Place } from './places';
 
 interface Props {
   places: Place[];
+  /** Round pictures, keyed by filter ID. */
+  pictures: ProvinceMap['filters'];
   active?: Filter;
   onChange: (filter?: Filter) => void;
 }
 
 const ALL = 'Semua';
 
-/** One row of buttons on a wide screen. On a narrow one the same buttons open from a single one. */
-export const FilterBar = memo(function FilterBar({ places, active, onChange }: Props) {
+/** One row of buttons where it fits. Elsewhere the same buttons open from a single round one. */
+export const FilterBar = memo(function FilterBar(props: Props) {
+  const { places, pictures, active, onChange } = props;
   const [open, setOpen] = useState(false);
   const bar = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const options = [undefined, ...FILTERS].map((filter) => ({
     filter,
     name: filter?.name ?? ALL,
+    picture: filter && pictures[filter.id],
     count: places.filter((place) => passes(place, filter)).length,
   }));
   const current = options.find(({ filter }) => filter === active)!;
@@ -58,14 +63,13 @@ export const FilterBar = memo(function FilterBar({ places, active, onChange }: P
         ref={opener}
         onClick={() => setOpen(!open)}
       >
-        <span>
-          <span className="unseen">Saring tempat: </span>
-          <strong>{current.name}</strong> <small>{current.count} tempat</small>
+        <Icon name="filter" />
+        <span className="unseen">
+          Saring tempat: {current.name}, {current.count} tempat
         </span>
-        <Icon name="down" size={18} />
       </button>
       <div className="filter-options" id="saringan" role="group" aria-label="Saring tempat">
-        {options.map(({ filter, name, count }) => (
+        {options.map(({ filter, name, picture, count }) => (
           <button
             key={name}
             type="button"
@@ -77,7 +81,17 @@ export const FilterBar = memo(function FilterBar({ places, active, onChange }: P
               opener.current?.focus();
             }}
           >
-            {name}{' '}
+            {picture && (
+              <img
+                src={picture.src}
+                srcSet={picture.srcSet}
+                sizes="32px"
+                width="32"
+                height="32"
+                alt=""
+              />
+            )}
+            <span>{name}</span>{' '}
             <span className="count">
               {count}
               <span className="unseen"> tempat</span>
